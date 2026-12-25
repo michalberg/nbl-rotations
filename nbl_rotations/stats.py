@@ -188,10 +188,10 @@ def merge_transfers(players: dict) -> dict:
     The result is keyed by the slug of the player's latest team, which is where
     the player page lives. "teams" lists all teams in chronological order.
     """
-    from .generator import _slugify
+    from .generator import player_key
     by_name: dict[str, list] = {}
     for pdata in players.values():
-        key = _slugify(f"{pdata['firstName']} {pdata['familyName']}")
+        key = player_key(pdata["firstName"], pdata["familyName"])
         by_name.setdefault(key, []).append(pdata)
 
     merged = {}

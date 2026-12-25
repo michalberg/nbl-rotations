@@ -27,11 +27,6 @@ _GAME_KEYS = [
 ]
 
 
-def _name_key(first: str, family: str) -> str:
-    from .generator import _slugify
-    return _slugify(f"{first} {family}")
-
-
 class PreviousSeason:
     """Data of the season before `season`, or falsy when there is none."""
 
@@ -40,6 +35,8 @@ class PreviousSeason:
         self._teams: dict = {}
         self._players: dict = {}
         self._predecessors = TEAM_PREDECESSORS.get(season, {})
+        from .generator import player_key
+        self._key = player_key
         if not season[:4].isdigit() or not last_date:
             return
         year = int(season[:4])
@@ -51,7 +48,7 @@ class PreviousSeason:
         # "Same date" last year; ISO dates compare as strings
         self.cutoff = f"{int(last_date[:4]) - 1}{last_date[4:]}"
         self._teams = log["teams"]
-        self._players = {_name_key(p["firstName"], p["familyName"]): p
+        self._players = {player_key(p["firstName"], p["familyName"]): p
                          for p in merge_transfers(log["players"]).values()}
 
     def __bool__(self) -> bool:
@@ -80,7 +77,7 @@ class PreviousSeason:
             return None
         out = {}
         for slug, pdata in players.items():
-            prev = self._players.get(_name_key(pdata["firstName"], pdata["familyName"]))
+            prev = self._players.get(self._key(pdata["firstName"], pdata["familyName"]))
             if not prev:
                 continue
             entry = {}
@@ -97,7 +94,7 @@ class PreviousSeason:
         """Games played by one player last season."""
         if not self:
             return None
-        prev = self._players.get(_name_key(first, family), {"games": []})
+        prev = self._players.get(self._key(first, family), {"games": []})
         games = [{k: g.get(k, 0) for k in _GAME_KEYS}
                  for g in prev["games"] if not g.get("isDNP")]
         return {**self._meta(), "games": games}

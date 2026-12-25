@@ -670,11 +670,26 @@ def _slugify(text: str) -> str:
     ascii_text = "".join(c for c in nfkd if not unicodedata.combining(c))
     # Lowercase, replace non-alphanumeric with hyphens
     slug = ascii_text.lower()
-    slug = "".join(c if c.isalnum() else "-" for c in slug)
+    slug = "".join(c if c.isascii() and c.isalnum() else "-" for c in slug)
     # Collapse multiple hyphens, strip leading/trailing
     while "--" in slug:
         slug = slug.replace("--", "-")
     return slug.strip("-")
+
+
+# Different names LiveStats uses for one player: {name slug: slug of the name to show}.
+# Variants differing only in accents, punctuation or first/family split need no entry.
+PLAYER_ALIASES = {
+    "samuel-clarence-wangle": "samuel-wangle",
+    "jaden-bryce-dewar": "jaden-dewar-edwards",
+    "zachary-kurt-smith": "zachary-court-smith",
+}
+
+
+def player_key(first: str, family: str) -> str:
+    """Identity of a player regardless of how the source spells the name."""
+    slug = _slugify(f"{first} {family}")
+    return PLAYER_ALIASES.get(slug, slug)
 
 
 def unify_player_names(games_data: list[dict]) -> None:
@@ -689,15 +704,19 @@ def unify_player_names(games_data: list[dict]) -> None:
         for tno in ("1", "2"):
             for p in game["players"][tno]:
                 if p.get("firstName") and p.get("familyName"):
-                    key = _slugify(f"{p['firstName']} {p['familyName']}")
+                    key = player_key(p["firstName"], p["familyName"])
                     name = (p["firstName"], p["familyName"], p.get("name", ""))
                     variants.setdefault(key, Counter())[name] += 1
                     entries.append((game, tno, p, key, name))
 
     for game, tno, p, key, name in entries:
-        best = variants[key].most_common(1)[0][0]
+        # Prefer the spelling the alias points to, then the most frequent one
+        best = max(variants[key], key=lambda n: (_slugify(f"{n[0]} {n[1]}") == key, variants[key][n]))
+        # A caron typed instead of an apostrophe ("D\u02c7amico")
+        best = tuple(s.replace("\u02c7", "\u2019") for s in best)
         if name == best:
             continue
+        p["sourceName"] = f"{name[0]} {name[1]}"
         p["firstName"], p["familyName"], p["name"] = best
         lineups = game.get("lineups", {}).get(tno, [])
         for i, lineup in enumerate(lineups):
@@ -959,11 +978,14 @@ def generate_player_pages(all_games_data: list[dict]):
                         "shortName": player.get("name", ""),
                         "teams": [],
                         "teamNames": [],
+                        "formerSlugs": set(),
                         "games": [],
                     }
 
                 pi = players_index[player_key]
                 team_name = team_info["name"]
+                source_name = player.get("sourceName", f"{first_name} {family_name}")
+                pi["formerSlugs"].add(f"{_slugify(team_name)}-{_slugify(source_name)}")
                 if team_name not in pi["teamNames"]:
                     pi["teamNames"].append(team_name)
                     pi["teams"].append({
@@ -1321,11 +1343,8 @@ def generate_player_pages(all_games_data: list[dict]):
         with open(html_path, "w") as f:
             f.write(html)
 
-        # Links made before a transfer use the former team's slug
-        for former_team in pi["teamNames"]:
-            former_slug = (f"{_slugify(former_team)}-"
-                           f"{_slugify(pi['firstName'])}-"
-                           f"{_slugify(pi['familyName'])}")
+        # Game pages link to the team and name spelling of that game
+        for former_slug in sorted(pi["formerSlugs"]):
             if former_slug != slug:
                 with open(html_dir / f"{former_slug}.html", "w") as f:
                     f.write('<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8">'
@@ -1703,7 +1722,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
 
         # Aggregate per-player shot stats for shot profile tab
         player_shots: dict[str, dict] = {}
-        current_slugs = {_slugify(f"{p['firstName']} {p['familyName']}"): s
+        current_slugs = {player_key(p["firstName"], p["familyName"]): s
                          for s, p in sdata["players"].items()}
         for slug, tg_data in teams_games.items():
             team_name = tg_data["name"]
@@ -1721,7 +1740,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
                     _family = _p.get("familyName", "")
                     if not _first or not _family:
                         continue
-                    _pslug = _pkey = current_slugs[_slugify(f"{_first} {_family}")]
+                    _pslug = _pkey = current_slugs[player_key(_first, _family)]
                     if _pkey not in player_shots[slug]["players"]:
                         player_shots[slug]["players"][_pkey] = {
                             "name": f"{_first} {_family}",
