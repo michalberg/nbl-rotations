@@ -151,6 +151,8 @@
         <button class="tab-btn" data-tab="strelba-cmp">Srovnání střelby</button>
     </div>
 
+    <div id="season-compare" class="season-compare"></div>
+
     <div class="time-filter">
         <div class="tf-row" id="tf-months"></div>
         <div class="tf-row">
@@ -389,7 +391,9 @@
     </div>
 </div>
 
+<script src="../../js/season-compare.js"></script>
 <script>
+const COMPARE = {{ compare_json }};
 const TEAMS_GAMES = {{ teams_games_json }};
 const ASSIST_PAIRS = {{ assist_pairs_json }};
 const SHOT_PROFILE = {{ shot_profile_json }};
@@ -510,6 +514,33 @@ function computeAllTeamStats(filter) {
 
 let TEAMS = computeAllTeamStats(teamFilter);
 
+// ── Comparison with the previous season ──────────────────────────────────────
+const CMP_KEYS = new Set(['pace', 'ortg', 'drtg', 'netRtg',
+    ...['pts','reb','oreb','dreb','ast','stl','blk','tov','pf','pfd','fg2m','fg3m','ftm','fta'].map(k => k + 'PerGame'),
+    ...['pts','reb','oreb','ast','stl','blk','tov','pf'].map(k => `opp_${k}PerGame`),
+    'fgPct','fg2Pct','fg3Pct','ftPct','opp_fgPct','opp_fg3Pct','opp_ftPct']);
+const CMP_TABS = new Set(['basic', 'shooting', 'fouls', 'opponent', 'advanced']);
+let PREV = {};  // slug -> last season's stats for the period matching teamFilter
+
+function computePrev() {
+    PREV = {};
+    if (!COMPARE) return;
+    for (const [slug, info] of Object.entries(COMPARE.teams)) {
+        let games = info.games;
+        if (teamFilter.type === 'month') games = games.filter(g => g.date.startsWith(SeasonCompare.yearBefore(teamFilter.val)));
+        else if (teamFilter.type === 'first') games = games.slice(0, teamFilter.n);
+        else if (SeasonCompare.state.mode === 'datum') games = games.filter(g => g.date <= COMPARE.cutoff);
+        PREV[slug] = computeTeamStats(slug, info, games);
+    }
+}
+const prevOf = t => PREV[t.slug];
+const _norm = s => s.replace(/\s+/g, ' ');
+function prevNote(t) {
+    const info = COMPARE.teams[t.slug];
+    if (!info) return `bez dat ${COMPARE.season}`;
+    return _norm(info.name) === _norm(t.name) ? '' : `${COMPARE.season}: ${info.name}`;
+}
+
 let currentTab = 'basic';
 let sortKey = 'ptsPerGame';
 let sortDesc = true;
@@ -611,7 +642,8 @@ function renderRow(t, rank, tab) {
 
 function render() {
     let sorted = [...TEAMS];
-    sorted.sort((a, b) => {
+    if (SeasonCompare.sortByChange() && CMP_KEYS.has(sortKey)) sorted.sort(SeasonCompare.compareByChange(sortKey, sortDesc, prevOf));
+    else sorted.sort((a, b) => {
         let va = a[sortKey], vb = b[sortKey];
         if (typeof va === 'string') va = va.toLowerCase();
         if (typeof vb === 'string') vb = vb.toLowerCase();
@@ -623,6 +655,7 @@ function render() {
     tbody.innerHTML = sorted.map((t, i) =>
         `<tr>${renderRow(t, i + 1, currentTab)}</tr>`
     ).join('');
+    if (CMP_TABS.has(currentTab)) SeasonCompare.decorate(tbody.closest('table'), sorted, CMP_KEYS, prevOf, prevNote);
 }
 
 function updateFilterButtons() {
@@ -648,6 +681,8 @@ function updateFilterButtons() {
 
 function applyFilter() {
     TEAMS = computeAllTeamStats(teamFilter);
+    computePrev();
+    SeasonCompare.refresh();
     updateFilterButtons();
     render();
 }
@@ -726,6 +761,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         document.getElementById(`tab-${currentTab}`)?.classList.remove('hidden');
         document.getElementById('advanced-legend').classList.toggle('hidden', currentTab !== 'advanced');
         const tf = document.querySelector('.time-filter');
+        SeasonCompare.show(CMP_TABS.has(currentTab));
         const noFilter = ['dvojice','situacni','shotprofile','strelba-cmp'];
         if (tf) tf.style.display = noFilter.includes(currentTab) ? 'none' : '';
         if (currentTab === 'dvojice') { renderDvojice(); return; }
@@ -739,6 +775,18 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         render();
     });
 });
+
+if (COMPARE) SeasonCompare.init({
+    mount: document.getElementById('season-compare'),
+    season: COMPARE.season, cutoff: COMPARE.cutoff, hasData: true, sortable: true,
+    override: () => {
+        const f = teamFilter;
+        if (f.type === 'month') return `${MONTH_CS[f.val.slice(5)].toLowerCase()} ${SeasonCompare.yearBefore(f.val).slice(0, 4)}`;
+        return f.type === 'first' ? `prvních ${f.n} zápasů ${COMPARE.season}` : '';
+    },
+    onChange: () => { computePrev(); render(); },
+});
+computePrev();
 
 // ── Dvojice (assist pairs) ───────────────────────────────────────────────────
 const byTeam = (ASSIST_PAIRS && ASSIST_PAIRS.by_team) ? ASSIST_PAIRS.by_team : {};

@@ -144,6 +144,8 @@
         <button class="tab-btn" data-tab="situace">Situace</button>
     </div>
 
+    <div id="season-compare" class="season-compare"></div>
+
     <div class="stats-controls">
         <label>Min. zápasů:</label>
         <div class="min-btns">
@@ -406,7 +408,9 @@
     </div>
 </div>
 
+<script src="../../js/season-compare.js"></script>
 <script>
+const COMPARE = {{ compare_json }};
 const PLAYERS = {{ players_json }};
 const GAME_META = {{ game_meta_json }};
 const RATINGS = {{ ratings_json }};
@@ -435,6 +439,20 @@ PLAYERS.forEach(p => {
 // Build lookup: slug -> ratings entry
 const RATINGS_BY_SLUG = {};
 RATINGS.forEach(r => { RATINGS_BY_SLUG[r.slug] = r; });
+
+// ── Comparison with the previous season ──────────────────────────────────────
+const CMP_KEYS = new Set(['minPerGame', 'plusMinusPerGame', 'per', 'tsPct', 'efgPct', 'usagePct',
+    ...['pts','reb','oreb','dreb','ast','stl','blk','tov','pf','pfd','fg2','fg3','ft','ftm','h1','h2','q1','q2','q3','q4'].map(k => k + 'PerGame'),
+    'fgPct','fg2Pct','fg3Pct','ftPct']);
+const CMP_TABS = new Set(['basic', 'shooting', 'fouls', 'ft', 'advanced', 'quarters']);
+const prevOf = p => COMPARE?.players[p.slug]?.[SeasonCompare.state.mode === 'datum' ? 'date' : 'full'];
+const _norm = s => s.replace(/\s+/g, ' ');
+function prevNote(p) {
+    const prev = COMPARE.players[p.slug];
+    if (!prevOf(p)) return `bez dat ${COMPARE.season}`;
+    const team = _norm(prev.teams[prev.teams.length - 1]);
+    return team === _norm(p.teams[0]) ? '' : `${COMPARE.season}: ${team}`;
+}
 
 let currentTab = 'basic';
 let sortKey = 'ptsPerGame';
@@ -643,7 +661,8 @@ function render() {
     }
 
     const _dunkSortKeys = new Set(['dunkMade','dunkFGPct','dunkPerGame']);
-    filtered.sort((a, b) => {
+    if (SeasonCompare.sortByChange() && CMP_KEYS.has(sortKey)) filtered.sort(SeasonCompare.compareByChange(sortKey, sortDesc, prevOf));
+    else filtered.sort((a, b) => {
         if (_dunkSortKeys.has(sortKey)) {
             if (!a.dunkAtt && !b.dunkAtt) return 0;
             if (!a.dunkAtt) return 1;
@@ -659,6 +678,7 @@ function render() {
     tbody.innerHTML = filtered.map((p, i) =>
         `<tr>${renderRow(p, i + 1, currentTab)}</tr>`
     ).join('');
+    if (CMP_TABS.has(currentTab)) SeasonCompare.decorate(tbody.closest('table'), filtered, CMP_KEYS, prevOf, prevNote);
 }
 
 // Tab switching
@@ -674,6 +694,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         document.getElementById(`tab-${currentTab}`)?.classList.remove('hidden');
 
         const sc = document.querySelector('.stats-controls');
+        SeasonCompare.show(CMP_TABS.has(currentTab));
         const noControls = ['dvojice', 'situace'];
         if (sc) sc.style.display = noControls.includes(currentTab) ? 'none' : '';
 
@@ -685,6 +706,12 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
         sortDesc = true;
         render();
     });
+});
+
+if (COMPARE) SeasonCompare.init({
+    mount: document.getElementById('season-compare'),
+    season: COMPARE.season, cutoff: COMPARE.cutoff, hasData: true, sortable: true,
+    onChange: () => render(),
 });
 
 // ── Dvojice tab (stats players) ──────────────────────────────────────────────

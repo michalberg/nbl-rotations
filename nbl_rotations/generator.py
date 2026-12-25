@@ -13,6 +13,7 @@ from .parser import GameData, Player, parse_time_to_seconds
 from .rotations import PlayerRotation
 from .ratings import PlayerRating
 from .lineups import aggregate_season_lineups, compute_season_onoff
+from .compare import PreviousSeason
 
 PROJECT_DIR = Path(__file__).parent.parent
 TEMPLATES_DIR = PROJECT_DIR / "templates"
@@ -789,7 +790,7 @@ def generate_site(games_data: list[dict]):
     (DOCS_DIR / "css").mkdir(exist_ok=True)
 
     # Copy static files
-    for js_name in ["rotations-chart.js", "player-chart.js"]:
+    for js_name in ["rotations-chart.js", "player-chart.js", "season-compare.js"]:
         js_src = STATIC_DIR / "js" / js_name
         if js_src.exists():
             shutil.copy2(js_src, DOCS_DIR / "js" / js_name)
@@ -1059,6 +1060,9 @@ def generate_player_pages(all_games_data: list[dict]):
         if pi_tmp["games"]:
             player_last_team_lookup[pk] = pi_tmp["games"][-1]["teamName"]
 
+    last_date = max((g.get("date", "") for g in all_games_data), default="")
+    previous = PreviousSeason(_date_to_season(last_date), last_date, DOCS_DIR)
+
     count = 0
     for player_key, pi in players_index.items():
         # Sort games by date (oldest first for chart, newest for display)
@@ -1309,6 +1313,8 @@ def generate_player_pages(all_games_data: list[dict]):
             best_quintets_json=json.dumps(best_quintets, ensure_ascii=False),
             top_stints_json=json.dumps(top_stints, ensure_ascii=False),
             player_pairs_json=json.dumps(player_pairs_out, ensure_ascii=False),
+            compare_json=json.dumps(
+                previous.for_player(pi["firstName"], pi["familyName"]), ensure_ascii=False),
             nav_base="../../", nav_active="players", nav_season=season,
         )
         html_path = html_dir / f"{slug}.html"
@@ -1570,6 +1576,8 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
     for season, sdata in seasons.items():
         out_dir = base / "stats" / season
         out_dir.mkdir(parents=True, exist_ok=True)
+        last_date = max((m["date"] for m in log["game_meta"].values()), default="")
+        previous = PreviousSeason(season, last_date, base)
 
         player_stats = [
             compute_player_season_stats(slug, pdata)
@@ -1780,6 +1788,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
             ratings_json=json.dumps(player_ratings, ensure_ascii=False),
             assist_pairs_json=json.dumps(assist_pairs, ensure_ascii=False),
             shot_profile_json=json.dumps(shot_profile, ensure_ascii=False),
+            compare_json=json.dumps(previous.for_players(sdata["players"]), ensure_ascii=False),
             nav_base="../../", nav_active="stats-players", nav_season=season,
         )
         with open(out_dir / "players.html", "w") as f:
@@ -1792,6 +1801,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
             teams_games_json=json.dumps(teams_games, ensure_ascii=False),
             assist_pairs_json=json.dumps(assist_pairs, ensure_ascii=False),
             shot_profile_json=json.dumps(shot_profile, ensure_ascii=False),
+            compare_json=json.dumps(previous.for_teams(sdata["teams"]), ensure_ascii=False),
             nav_base="../../", nav_active="stats-teams", nav_season=season,
         )
         with open(out_dir / "teams.html", "w") as f:
