@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from .stats import (
-    _TEAM_STAT_KEYS, compute_player_season_stats, load_season_log, merge_transfers,
+    _TEAM_STAT_KEYS, compute_player_season_stats, compute_team_season_stats, load_season_log, merge_transfers,
 )
 
 # Teams that continue under another name: {season: {slug: slug in the previous season}}.
@@ -19,12 +19,21 @@ _PLAYER_KEYS = [
     "fgPct", "fg2Pct", "fg3Pct", "ftPct", "tsPct", "efgPct", "usagePct", "per",
     "h1PerGame", "h2PerGame", "q1PerGame", "q2PerGame", "q3PerGame", "q4PerGame",
     "fga", "fg2a", "fg3a", "fta",  # attempts, to skip percentages of nothing
+    "totalMinutes", "pts", "reb", "ast",  # for per-36 rates
 ]
 _GAME_KEYS = [
     "date", "team", "minutes_seconds", "plus_minus",
     "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "tov", "pf", "pfd",
     "fgm", "fga", "fg2m", "fg2a", "fg3m", "fg3a", "ftm", "fta", "q1", "q2", "q3", "q4",
 ]
+
+
+def previous_season(season: str) -> str:
+    """"2026-27" -> "2025-26"; empty for an unknown season."""
+    if not season[:4].isdigit():
+        return ""
+    year = int(season[:4])
+    return f"{year - 1}-{str(year)[-2:]}"
 
 
 class PreviousSeason:
@@ -37,10 +46,9 @@ class PreviousSeason:
         self._predecessors = TEAM_PREDECESSORS.get(season, {})
         from .generator import player_key
         self._key = player_key
-        if not season[:4].isdigit() or not last_date:
+        prev = previous_season(season)
+        if not prev or not last_date:
             return
-        year = int(season[:4])
-        prev = f"{year - 1}-{str(year)[-2:]}"
         log = load_season_log(docs_path, prev)
         if not log["players"]:
             return
@@ -98,3 +106,53 @@ class PreviousSeason:
         games = [{k: g.get(k, 0) for k in _GAME_KEYS}
                  for g in prev["games"] if not g.get("isDNP")]
         return {**self._meta(), "games": games}
+
+    def comparison(self, players: dict, teams: dict) -> dict:
+        """Both seasons side by side, for players and teams present in both."""
+        from .generator import _slugify
+
+        prev_players = self.for_players(players)["players"]
+        out_players = []
+        for slug, prev in prev_players.items():
+            stats = compute_player_season_stats(slug, players[slug])
+            if not stats["gp"]:
+                continue
+            left, joined = prev["teams"][-1], players[slug]["teams"][0]
+            joined_slug = _slugify(joined)
+            out_players.append({
+                "slug": slug,
+                "name": f"{players[slug]['firstName']} {players[slug]['familyName']}",
+                "teams": players[slug]["teams"],
+                "from": left,
+                # A renamed club is not a move
+                "moved": self._predecessors.get(joined_slug, joined_slug) != _slugify(left),
+                "cur": {k: stats[k] for k in _PLAYER_KEYS},
+                "full": prev.get("full"), "date": prev.get("date"),
+            })
+
+        keys = ("gp", "wins", "ortg", "drtg", "netRtg")
+        out_teams = []
+        for slug, team in teams.items():
+            prev = self._teams.get(self._predecessors.get(slug, slug))
+            if not prev:
+                continue
+            entry = {"name": team["name"], "prevName": prev["name"],
+                     "returning": self._returning_share(players, team["name"], prev["name"])}
+            to_date = [g for g in prev["games"] if g["date"] <= self.cutoff]
+            for mode, games in (("cur", team["games"]), ("full", prev["games"]), ("date", to_date)):
+                stats = compute_team_season_stats(slug, {**team, "games": games})
+                entry[mode] = {k: stats[k] for k in keys} if stats["gp"] else None
+            out_teams.append(entry)
+        return {**self._meta(), "players": out_players, "teams": out_teams}
+
+    def _returning_share(self, players: dict, team: str, prev_team: str) -> int:
+        """Percentage of the team's minutes played by last season's players of the club."""
+        total = returning = 0
+        for pdata in players.values():
+            seconds = sum(g["minutes_seconds"] for g in pdata["games"]
+                          if g["team"] == team and not g["isDNP"])
+            total += seconds
+            prev = self._players.get(self._key(pdata["firstName"], pdata["familyName"]))
+            if prev and any(g["team"] == prev_team and not g["isDNP"] for g in prev["games"]):
+                returning += seconds
+        return round(100 * returning / total) if total else 0

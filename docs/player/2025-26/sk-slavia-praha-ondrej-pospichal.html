@@ -61,6 +61,7 @@
             <a href="../../stats/2025-26/top_performances.html" class="nav-link">TOP výkony</a>
             <a href="../../stats/2025-26/milestones.html" class="nav-link">Milníky</a>
             <a href="../../stats/2025-26/ratings.html" class="nav-link">Ratings</a>
+            
         </div>
     </div>
 </nav>
@@ -83,7 +84,9 @@
     });
 })();
 </script>
-<script>const PLAYER_GAMES = [{"date": "2026-02-15", "isDNP": true, "won": true, "team": "SK Slavia Praha"}, {"date": "2026-02-17", "isDNP": false, "won": true, "team": "SK Slavia Praha", "game_id": "2805264", "plus_minus": 1, "opponent": "BK GAPA Hradec Králové", "score": "79:68", "isHome": true, "q1": 0, "q2": 0, "q3": 0, "q4": 2, "shotStats": {"groups": {"layup": {"made": 0, "att": 0, "pts": 0}, "dunk": {"made": 0, "att": 0, "pts": 0}, "midrange": {"made": 1, "att": 1, "pts": 2}, "3pt": {"made": 0, "att": 0, "pts": 0}}, "qualifiers": {"fastbreak": {"pts": 0, "fg_made": 0, "fg_att": 0}, "secondchance": {"pts": 0, "fg_made": 0, "fg_att": 0}, "fromturnover": {"pts": 0, "fg_made": 0, "fg_att": 0}, "paint": {"pts": 2, "made": 1, "att": 1}, "blocked": {"att": 0}, "blocked2": {"att": 0}, "blocked3": {"att": 0}}}, "pts": 2, "reb": 0, "oreb": 0, "dreb": 0, "ast": 0, "stl": 0, "blk": 0, "tov": 0, "pf": 0, "pfd": 0, "technical": 0, "fgm": 1, "fga": 1, "fg2m": 1, "fg2a": 1, "fg3m": 0, "fg3a": 0, "ftm": 0, "fta": 0}, {"date": "2026-03-25", "isDNP": true, "won": false, "team": "SK Slavia Praha"}, {"date": "2026-04-04", "isDNP": true, "won": false, "team": "SK Slavia Praha"}, {"date": "2026-04-11", "isDNP": true, "won": true, "team": "SK Slavia Praha"}];
+<script src="../../js/season-compare.js"></script>
+<script>const COMPARE = null;
+const PLAYER_GAMES = [{"date": "2026-02-15", "isDNP": true, "won": true, "team": "SK Slavia Praha"}, {"date": "2026-02-17", "isDNP": false, "won": true, "team": "SK Slavia Praha", "game_id": "2805264", "plus_minus": 1, "opponent": "BK GAPA Hradec Králové", "score": "79:68", "isHome": true, "q1": 0, "q2": 0, "q3": 0, "q4": 2, "shotStats": {"groups": {"layup": {"made": 0, "att": 0, "pts": 0}, "dunk": {"made": 0, "att": 0, "pts": 0}, "midrange": {"made": 1, "att": 1, "pts": 2}, "3pt": {"made": 0, "att": 0, "pts": 0}}, "qualifiers": {"fastbreak": {"pts": 0, "fg_made": 0, "fg_att": 0}, "secondchance": {"pts": 0, "fg_made": 0, "fg_att": 0}, "fromturnover": {"pts": 0, "fg_made": 0, "fg_att": 0}, "paint": {"pts": 2, "made": 1, "att": 1}, "blocked": {"att": 0}, "blocked2": {"att": 0}, "blocked3": {"att": 0}}}, "pts": 2, "reb": 0, "oreb": 0, "dreb": 0, "ast": 0, "stl": 0, "blk": 0, "tov": 0, "pf": 0, "pfd": 0, "technical": 0, "fgm": 1, "fga": 1, "fg2m": 1, "fg2a": 1, "fg3m": 0, "fg3a": 0, "ftm": 0, "fta": 0}, {"date": "2026-03-25", "isDNP": true, "won": false, "team": "SK Slavia Praha"}, {"date": "2026-04-04", "isDNP": true, "won": false, "team": "SK Slavia Praha"}, {"date": "2026-04-11", "isDNP": true, "won": true, "team": "SK Slavia Praha"}];
 const TEAM_RECORDS = {"BK Olomoucko": {"gp": 36, "wins": 14}, "BK GAPA Hradec Králové": {"gp": 36, "wins": 10}, "BK Opava": {"gp": 49, "wins": 24}, "BK KVIS Pardubice": {"gp": 53, "wins": 38}, "USK Praha": {"gp": 36, "wins": 12}, "BK ARMEX ENERGY Děčín": {"gp": 43, "wins": 21}, "SK Slavia Praha": {"gp": 34, "wins": 11}, "ERA Basketball Nymburk": {"gp": 51, "wins": 44}, "Sršni Photomate Písek": {"gp": 42, "wins": 20}, "NH Ostrava": {"gp": 42, "wins": 12}, "SLUNETA  Ústí nad Labem": {"gp": 42, "wins": 23}, "PUMPA Basket Brno": {"gp": 52, "wins": 30}, "SKB FASTAV Zlín": {"gp": 1, "wins": 0}, "STRABAG Zlín": {"gp": 1, "wins": 0}};
 const ONOFF_DATA = [{"team": "SK Slavia Praha", "on_ortg": 200.0, "on_drtg": 163.9, "on_net": 36.1, "off_ortg": 124.5, "off_drtg": 100.0, "off_net": 24.5, "delta_ortg": 75.5, "delta_drtg": 63.9, "delta_net": 11.6, "on_minutes": 1, "off_minutes": 39, "has_off": true}];
 const BEST_QUINTETS = [];
@@ -98,19 +101,21 @@ const PLAYER_PAIRS = {};</script>
 
         <div class="season-averages">
             <div class="stat-item"><span class="stat-label">GP</span><span class="stat-value">1</span></div>
-            <div class="stat-item"><span class="stat-label">MIN</span><span class="stat-value">0:45</span></div>
-            <div class="stat-item"><span class="stat-label">PTS</span><span class="stat-value">2.0</span></div>
-            <div class="stat-item"><span class="stat-label">REB</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">AST</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">FG%</span><span class="stat-value">100.0</span></div>
-            <div class="stat-item"><span class="stat-label">3P%</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">FT%</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">STL</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">BLK</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">TO</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">PF</span><span class="stat-value">0.0</span></div>
-            <div class="stat-item"><span class="stat-label">+/&minus;</span><span class="stat-value">1.0</span></div>
+            <div class="stat-item" data-cmp="minPerGame"><span class="stat-label">MIN</span><span class="stat-value">0:45</span></div>
+            <div class="stat-item" data-cmp="ptsPerGame"><span class="stat-label">PTS</span><span class="stat-value">2.0</span></div>
+            <div class="stat-item" data-cmp="rebPerGame"><span class="stat-label">REB</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="astPerGame"><span class="stat-label">AST</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="fgPct"><span class="stat-label">FG%</span><span class="stat-value">100.0</span></div>
+            <div class="stat-item" data-cmp="fg3Pct"><span class="stat-label">3P%</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="ftPct"><span class="stat-label">FT%</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="stlPerGame"><span class="stat-label">STL</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="blkPerGame"><span class="stat-label">BLK</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="tovPerGame"><span class="stat-label">TO</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="pfPerGame"><span class="stat-label">PF</span><span class="stat-value">0.0</span></div>
+            <div class="stat-item" data-cmp="plusMinusPerGame"><span class="stat-label">+/&minus;</span><span class="stat-value">1.0</span></div>
         </div>
+
+        <div id="season-compare" class="season-compare player-compare"></div>
 
         <div class="tab-nav" id="player-tab-nav">
             <button class="tab-btn active" data-tab="statistiky">Statistiky</button>
@@ -452,6 +457,64 @@ function renderWinsSection() {
         </div>`;
 }
 
+// ── Comparison with the previous season ──────────────────────────────────────
+const CMP_LABELS = {
+    'PTS': 'ptsPerGame', 'REB': 'rebPerGame', 'OREB': 'orebPerGame', 'DREB': 'drebPerGame',
+    'AST': 'astPerGame', 'STL': 'stlPerGame', 'BLK': 'blkPerGame', 'TOV': 'tovPerGame',
+    '+/-': 'plusMinusPerGame', 'PER': 'per', 'FG%': 'fgPct', '2P%': 'fg2Pct', '3P%': 'fg3Pct',
+    'FT%': 'ftPct', 'TS%': 'tsPct', 'eFG%': 'efgPct', 'PF/G': 'pfPerGame', 'PFD/G': 'pfdPerGame',
+    'Q1': 'q1PerGame', 'Q2': 'q2PerGame', 'Q3': 'q3PerGame', 'Q4': 'q4PerGame',
+};
+
+function prevGames(filter) {
+    if (!COMPARE) return [];
+    if (filter.type === 'month') return COMPARE.games.filter(g => g.date.startsWith(SeasonCompare.yearBefore(filter.val)));
+    if (filter.type === 'first') return COMPARE.games.slice(0, filter.n);
+    return SeasonCompare.state.mode === 'datum' ? COMPARE.games.filter(g => g.date <= COMPARE.cutoff) : COMPARE.games;
+}
+
+function cmpStats(games) {
+    const s = computeStats(games);
+    if (!s) return null;
+    const {gp, t, pm} = s;
+    const p = (made, att) => +pct(made, att).replace('%', '');
+    const r = v => +v.toFixed(1);  // rounds like the Python side, so all pages show the same change
+    const out = {gp, fga: t.fga, fg2a: t.fg2a, fg3a: t.fg3a, fta: t.fta,
+        fgPct: p(t.fgm, t.fga), fg2Pct: p(t.fg2m, t.fg2a), fg3Pct: p(t.fg3m, t.fg3a), ftPct: p(t.ftm, t.fta),
+        tsPct: +s.tsPct, efgPct: +s.efgPct, per: +s.per, plusMinusPerGame: r(pm / gp)};
+    for (const k of ['pts','reb','oreb','dreb','ast','stl','blk','tov','pf','pfd','q1','q2','q3','q4'])
+        out[k + 'PerGame'] = r(t[k] / gp);
+    const sec = games.reduce((a, g) => a + (g.minutes_seconds || 0), 0) / gp;
+    out.minPerGame = `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+    return out;
+}
+
+function decorateTiles() {
+    document.querySelectorAll('.stat-item .cmp-badge').forEach(b => b.remove());
+    if (!SeasonCompare.active()) return;
+    const cur = cmpStats(_playedGames), prev = cmpStats(prevGames({type: 'all'}));
+    if (!cur) return;
+    cur.minPerGame = document.querySelector('[data-cmp="minPerGame"] .stat-value').textContent;
+    document.querySelectorAll('.stat-item[data-cmp]').forEach(el =>
+        el.insertAdjacentHTML('beforeend', SeasonCompare.badge(el.dataset.cmp, cur, prev)));
+}
+
+function decorateBlocks(root, games) {
+    if (!SeasonCompare.active()) return;
+    const cur = cmpStats(games), prev = cmpStats(prevGames(activeFilter));
+    root.querySelectorAll('.pse-table tbody tr').forEach(tr => {
+        const key = CMP_LABELS[tr.cells[0].textContent];
+        if (key) tr.querySelector('td.val').insertAdjacentHTML('beforeend', SeasonCompare.badge(key, cur, prev));
+    });
+}
+
+function prevPeriodLabel() {
+    const f = activeFilter;
+    if (f.type === 'month') return `${MONTH_CS[f.val.slice(5)].toLowerCase()} ${SeasonCompare.yearBefore(f.val).slice(0, 4)}`;
+    if (f.type === 'first') return `prvních ${f.n} zápasů ${COMPARE.season}`;
+    return SeasonCompare.state.mode === 'datum' ? `${COMPARE.season} ke stejnému datu` : `celá sezona ${COMPARE.season}`;
+}
+
 function setFilter(filter) {
     activeFilter = filter;
     renderAll();
@@ -522,11 +585,19 @@ function renderAll() {
     const s = computeStats(games);
     const label = filterLabel(activeFilter);
     const container = document.getElementById('player-stats-section');
-    container.innerHTML = `<div class="filtered-stats-section">${renderFilter()}<div class="stats-filter-label">Statistiky · Vybrané období: <span>${label}</span></div>${renderStatsHTML(s)}</div>`;
+    container.innerHTML = `<div class="filtered-stats-section">${renderFilter()}<div class="stats-filter-label">Statistiky · Vybrané období: <span>${label}</span>${SeasonCompare.active() ? ` · proti: <span>${prevPeriodLabel()} (zápasy: ${prevGames(activeFilter).length})</span>` : ''}</div>${renderStatsHTML(s)}</div>`;
     attachFilterListeners();
     initTooltips(container);
+    decorateBlocks(container, games);
 }
 
+if (COMPARE) SeasonCompare.init({
+    mount: document.getElementById('season-compare'),
+    season: COMPARE.season, cutoff: COMPARE.cutoff, hasData: COMPARE.games.length > 0,
+    note: () => `${COMPARE.season}: ${[...new Set(COMPARE.games.map(g => g.team))].join(' → ')}`,
+    onChange: () => { decorateTiles(); renderAll(); window.redrawForm?.(); },
+});
+decorateTiles();
 renderAll();
 renderWinsSection();
     </script>
@@ -746,7 +817,10 @@ renderWinsSection();
         document.querySelectorAll('#player-tab-nav .tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('tab-' + tab)?.classList.remove('hidden');
         document.querySelector(`#player-tab-nav .tab-btn[data-tab="${tab}"]`)?.classList.add('active');
-        if (tab === 'forma' && !formRendered) { formRendered = true; renderFormChart(); }
+        if (tab === 'forma') {
+            if (!formRendered) { formRendered = true; renderFormChart(); }
+            else window.redrawForm?.();  // width is only known while the tab is visible
+        }
         if (tab === 'nejlepsi' && !bestRendered) { bestRendered = true; renderBestPerformances(); }
         if (tab === 'strelba' && !strelbaRendered) { strelbaRendered = true; renderStrelbaProfil(); }
     }
@@ -818,7 +892,9 @@ function renderFormChart() {
 
         const [minDate, maxDate] = d3.extent(rawData, d => d.date);
         const xScale = d3.scaleTime().domain([minDate, maxDate]).range([0, plotW]);
-        const maxV = stat.pct ? 100 : Math.max(...data.map(d => d.v), 1);
+        const prevVals = SeasonCompare.active() ? prevGames({type: 'all'}).map(stat.getValue).filter(v => v !== null) : [];
+        const prevAvg = prevVals.length ? prevVals.reduce((s, v) => s + v, 0) / prevVals.length : null;
+        const maxV = stat.pct ? 100 : Math.max(...data.map(d => d.v), prevAvg || 0, 1);
         const yScale = d3.scaleLinear().domain([0, maxV]).range([plotH, 0]).nice();
 
         // Gaussian kernel smoother (bandwidth = 7 days)
@@ -866,6 +942,15 @@ function renderFormChart() {
         g.append('line').attr('x1', 0).attr('x2', plotW).attr('y1', yScale(avg)).attr('y2', yScale(avg))
             .attr('stroke', '#2e3a50').attr('stroke-width', 1).attr('stroke-dasharray', '4,3');
 
+        if (prevAvg !== null) {
+            g.append('line').attr('x1', 0).attr('x2', plotW).attr('y1', yScale(prevAvg)).attr('y2', yScale(prevAvg))
+                .attr('stroke', '#e0e0e0').attr('stroke-opacity', 0.7).attr('stroke-width', 1.2).attr('stroke-dasharray', '6,4');
+            const above = yScale(prevAvg) > 14;
+            g.append('text').attr('x', plotW - 6).attr('y', yScale(prevAvg) + (above ? -4 : 12)).attr('text-anchor', 'end')
+                .attr('fill', '#e0e0e0').attr('font-size', '10px')
+                .text(`průměr ${COMPARE.season}: ${prevAvg.toFixed(1)}${stat.pct ? ' %' : ''}`);
+        }
+
         g.selectAll('circle').data(data).enter().append('circle')
             .attr('cx', d => xScale(d.date)).attr('cy', d => yScale(d.v))
             .attr('r', 3).attr('fill', stat.color).attr('fill-opacity', 0.45);
@@ -877,6 +962,7 @@ function renderFormChart() {
 
     renderButtons();
     renderChart();
+    window.redrawForm = renderChart;
 }
 
 // ── Best performances tab ────────────────────────────────────────────────────

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srovnání {{ season }} a {{ prev_season }} | NBL Rotations</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .cp-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 14px 0 8px; }
+        .cp-group { display: inline-flex; align-items: center; gap: 4px; }
+        .cp-section { margin-top: 34px; }
+        .cp-section h2 { font-size: 1.05rem; color: #ccc; margin-bottom: 4px; }
+        .cp-limit { color: #777; font-size: 0.78rem; margin-bottom: 10px; }
+        .cp-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+        .cp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        @media (max-width: 800px) { .cp-cols { grid-template-columns: 1fr; } }
+        .cp-cols h3 { font-size: 0.82rem; font-weight: normal; color: #888; margin-bottom: 6px; }
+        .cp-wrap { overflow-x: auto; }
+        .cp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        .cp-table th { background: #16213e; color: #888; font-weight: normal; font-size: 0.74rem; padding: 7px 10px; text-align: right; white-space: nowrap; }
+        .cp-table td { padding: 7px 10px; text-align: right; color: #ccc; white-space: nowrap; border-bottom: 1px solid #222; }
+        .cp-table th.l, .cp-table td.l { text-align: left; }
+        .cp-table tbody tr:hover { background: #16213e; }
+        .cp-table a { color: #6a9fd8; text-decoration: none; }
+        .cp-table a:hover { text-decoration: underline; }
+        .cp-sub { display: block; color: #777; font-size: 0.72rem; }
+        .cp-prev { color: #888; }
+        .cp-cur { color: #e0e0e0; font-weight: bold; }
+        .cp-table .positive { color: #4caf50; }
+        .cp-table .negative { color: #ef5350; }
+        .cp-table .neutral { color: #888; }
+        .cp-empty { color: #777; font-size: 0.82rem; padding: 8px 0; }
+    </style>
+</head>
+<body>
+{% include '_nav.html' %}
+<div class="container">
+    <h1>Srovnání NBL {{ season }} a&nbsp;{{ prev_season }}</h1>
+
+    <div class="cp-controls">
+        <span class="cp-group" id="ctl-mode">
+            <span class="tf-label">Proti:</span>
+            <button class="tf-btn" data-mode="celek">celé sezoně {{ prev_season }}</button>
+            <button class="tf-btn" data-mode="datum" id="btn-date">stejnému datu</button>
+        </span>
+        <span class="cp-group" id="ctl-gp">
+            <span class="tf-label">Hráči, min. zápasů v&nbsp;obou sezonách:</span>
+            <button class="tf-btn" data-gp="5">5</button>
+            <button class="tf-btn" data-gp="8">8</button>
+            <button class="tf-btn" data-gp="10">10</button>
+        </span>
+    </div>
+
+    <div class="cp-section">
+        <h2>Týmy: kdo se zlepšil a&nbsp;kdo propadl</h2>
+        <div class="cp-wrap"><table class="cp-table" id="teams"></table></div>
+    </div>
+    <div class="cp-section" data-section="role"><h2>Hráči: větší a&nbsp;menší role</h2></div>
+    <div class="cp-section" data-section="rate"><h2>Hráči: výkon přepočtený na 36&nbsp;minut</h2></div>
+    <div class="cp-section" data-section="shot"><h2>Hráči: střelba</h2></div>
+    <div class="cp-section">
+        <h2>Hráči po změně klubu</h2>
+        <div class="cp-limit" id="moved-limit"></div>
+        <div class="cp-wrap"><table class="cp-table" id="moved"></table></div>
+    </div>
+</div>
+
+<script src="../../js/season-compare.js"></script>
+<script>
+const DATA = {{ data_json }};
+const TOP = 5;
+const MIN_MINUTES = 10;
+
+let mode = SeasonCompare.state.mode;
+let minGp = 8;
+
+const minutes = s => s.totalMinutes / s.gp / 60;  // totalMinutes is in seconds
+const per36 = key => s => s[key] / s.totalMinutes * 2160;
+const f1 = v => v.toFixed(1);
+const fTime = v => { const s = Math.round(v * 60); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const fPct = v => f1(v) + '\u00a0%';
+
+const inBoth = p => p.prev && p.cur.gp >= minGp && p.prev.gp >= minGp;
+const usedOnce = p => inBoth(p) && Math.max(minutes(p.cur), minutes(p.prev)) >= MIN_MINUTES;
+const usedTwice = p => inBoth(p) && Math.min(minutes(p.cur), minutes(p.prev)) >= MIN_MINUTES;
+const attempts = (key, n) => p => usedOnce(p) && p.cur[key] >= n && p.prev[key] >= n;
+
+const once = () => `Aspoň ${minGp} zápasů v\u00a0obou sezonách a\u00a0${MIN_MINUTES} minut na zápas aspoň v\u00a0jedné`;
+const SECTIONS = {
+    role: {
+        limit: once,
+        stats: [
+            {label: 'Minuty na zápas', get: minutes, fmt: fTime, ok: usedOnce},
+            {label: 'Body na zápas', get: s => s.pts / s.gp, fmt: f1, ok: usedOnce},
+            {label: 'USG%', get: s => s.usagePct, fmt: fPct, unit: 'p.\u00a0b.', ok: usedOnce},
+        ],
+    },
+    rate: {
+        limit: () => `Aspoň ${minGp} zápasů a\u00a0${MIN_MINUTES} minut na zápas v\u00a0obou sezonách`,
+        stats: [
+            {label: 'Body', get: per36('pts'), fmt: f1, ok: usedTwice},
+            {label: 'Doskoky', get: per36('reb'), fmt: f1, ok: usedTwice},
+            {label: 'Asistence', get: per36('ast'), fmt: f1, ok: usedTwice},
+            {label: 'PER', get: s => s.per * s.gp / s.totalMinutes * 2160, fmt: f1, ok: usedTwice},
+        ],
+    },
+    shot: {
+        limit: st => `${once()}, k\u00a0tomu ${st.attempts} v\u00a0obou sezonách`,
+        stats: [
+            {label: '3P%', get: s => s.fg3Pct, fmt: fPct, unit: 'p.\u00a0b.', ok: attempts('fg3a', 30), attempts: '30 pokusů za tři'},
+            {label: 'FT%', get: s => s.ftPct, fmt: fPct, unit: 'p.\u00a0b.', ok: attempts('fta', 25), attempts: '25 trestných hodů'},
+            {label: 'TS%', get: s => s.tsPct, fmt: fPct, unit: 'p.\u00a0b.', ok: attempts('fga', 80), attempts: '80 střel z\u00a0pole'},
+        ],
+    },
+};
+const chosen = {role: 0, rate: 0, shot: 0};
+
+function delta(diff, fmt, {unit = '', lowerIsBetter = false} = {}) {
+    const text = fmt(Math.abs(diff)).replace('\u00a0%', '');
+    if (!/[1-9]/.test(text)) return `<span class="neutral">${text}</span>`;
+    const good = lowerIsBetter ? diff < 0 : diff > 0;
+    return `<span class="${good ? 'positive' : 'negative'}">${diff > 0 ? '+' : '\u2212'}${text}${unit ? '\u00a0' + unit : ''}</span>`;
+}
+const change = (prev, cur, fmt) => `<span class="cp-prev">${fmt(prev)}</span> → <span class="cp-cur">${fmt(cur)}</span>`;
+// Differences are taken from the displayed (rounded) values so that every row adds up
+const shown = (v, fmt) => fmt === fTime ? Math.round(v * 60) / 60 : +v.toFixed(1);
+const diffOf = (a, b, fmt) => shown(b, fmt) - shown(a, fmt);
+const signed = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + f1(Math.abs(v));
+const playerLink = p => `<a href="../../player/{{ season }}/${p.slug}.html?srovnani=${mode}">${p.name}</a>`;
+
+function players() {
+    return DATA.players.map(p => ({...p, prev: mode === 'datum' ? p.date : p.full}));
+}
+
+function renderTeams() {
+    const rows = DATA.teams
+        .map(t => ({...t, prev: mode === 'datum' ? t.date : t.full}))
+        .filter(t => t.cur && t.prev)
+        .sort((a, b) => (b.cur.netRtg - b.prev.netRtg) - (a.cur.netRtg - a.prev.netRtg));
+    const win = s => Math.round(s.wins / s.gp * 100);
+    const norm = s => s.replace(/\s+/g, ' ');
+    document.getElementById('teams').innerHTML = `<thead><tr>
+        <th class="l">Tým</th><th>Výhry</th><th>Net rating</th><th>Změna</th>
+        <th>Útok (ORTG)</th><th>Obrana (DRTG)</th>
+        <th data-cmp-tip="Podíl letošních minut, které odehráli loňští hráči klubu">Minuty loňských hráčů</th>
+    </tr></thead><tbody>` + rows.map(t => `<tr>
+        <td class="l">${t.name}${norm(t.name) === norm(t.prevName) ? '' : `<span class="cp-sub">${DATA.season}: ${t.prevName}</span>`}</td>
+        <td>${change(win(t.prev), win(t.cur), v => v + '\u00a0%')}</td>
+        <td>${change(t.prev.netRtg, t.cur.netRtg, signed)}</td>
+        <td>${delta(t.cur.netRtg - t.prev.netRtg, f1)}</td>
+        <td>${delta(t.cur.ortg - t.prev.ortg, f1)}</td>
+        <td>${delta(t.cur.drtg - t.prev.drtg, f1, {lowerIsBetter: true})}</td>
+        <td>${t.returning}\u00a0%</td></tr>`).join('') + '</tbody>';
+}
+
+function moverTable(title, rows, st) {
+    const body = rows.length ? `<div class="cp-wrap"><table class="cp-table"><tbody>` + rows.map(r => `<tr>
+        <td class="l">${playerLink(r.p)}<span class="cp-sub">${r.p.teams.join(' → ')}</span></td>
+        <td>${change(r.a, r.b, st.fmt)}</td>
+        <td>${delta(diffOf(r.a, r.b, st.fmt), st.fmt, st)}</td></tr>`).join('') + '</tbody></table></div>'
+        : '<div class="cp-empty">Limitu zatím nikdo neodpovídá.</div>';
+    return `<div><h3>${title}</h3>${body}</div>`;
+}
+
+function renderSection(name) {
+    const sec = SECTIONS[name], st = sec.stats[chosen[name]];
+    const rows = players().filter(st.ok)
+        .map(p => ({p, a: st.get(p.prev), b: st.get(p.cur)}))
+        .sort((x, y) => (y.b - y.a) - (x.b - x.a));
+    const up = rows.filter(r => r.b > r.a).slice(0, TOP);
+    const down = rows.filter(r => r.b < r.a).slice(-TOP).reverse();
+    const el = document.querySelector(`[data-section="${name}"]`);
+    el.innerHTML = el.querySelector('h2').outerHTML +
+        `<div class="cp-limit">${sec.limit(st)} (hráčů: ${rows.length})</div>
+        <div class="cp-tabs">${sec.stats.map((s, i) =>
+            `<button class="tf-btn${i === chosen[name] ? ' active' : ''}" data-i="${i}">${s.label}</button>`).join('')}</div>
+        <div class="cp-cols">${moverTable('Největší nárůst', up, st)}${moverTable('Největší pokles', down, st)}</div>`;
+    el.querySelectorAll('[data-i]').forEach(b =>
+        b.addEventListener('click', () => { chosen[name] = +b.dataset.i; renderSection(name); }));
+}
+
+function renderMoved() {
+    const rows = players().filter(p => p.moved && usedOnce(p))
+        .sort((a, b) => (minutes(b.cur) - minutes(b.prev)) - (minutes(a.cur) - minutes(a.prev)));
+    document.getElementById('moved-limit').textContent = `${once()} (hráčů: ${rows.length})`;
+    const cell = (p, get, fmt) => `<td>${change(get(p.prev), get(p.cur), fmt)}</td><td>${delta(diffOf(get(p.prev), get(p.cur), fmt), fmt)}</td>`;
+    document.getElementById('moved').innerHTML = `<thead><tr>
+        <th class="l">Hráč</th><th class="l">Odkud a&nbsp;kam</th><th>Minuty</th><th></th><th>Body</th><th></th><th>PER</th><th></th>
+    </tr></thead><tbody>` + rows.map(p => `<tr>
+        <td class="l">${playerLink(p)}</td>
+        <td class="l"><span class="cp-prev">${[p.from, ...p.teams].join(' → ')}</span></td>
+        ${cell(p, minutes, fTime)}${cell(p, s => s.pts / s.gp, f1)}${cell(p, s => s.per, f1)}</tr>`).join('') + '</tbody>';
+}
+
+function render() {
+    document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+    document.querySelectorAll('[data-gp]').forEach(b => b.classList.toggle('active', +b.dataset.gp === minGp));
+    renderTeams();
+    Object.keys(SECTIONS).forEach(renderSection);
+    renderMoved();
+}
+
+const [cy, cm, cd] = DATA.cutoff.split('-').map(Number);
+document.getElementById('btn-date').dataset.cmpTip = `Zápasy do ${cd}.\u00a0${cm}.\u00a0${cy}`;
+document.querySelectorAll('[data-mode]').forEach(b =>
+    b.addEventListener('click', () => { mode = b.dataset.mode; SeasonCompare.setMode(mode); render(); }));
+document.querySelectorAll('[data-gp]').forEach(b =>
+    b.addEventListener('click', () => { minGp = +b.dataset.gp; render(); }));
+render();
+</script>
+</body>
+</html>

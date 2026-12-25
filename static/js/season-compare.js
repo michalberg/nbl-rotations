@@ -142,6 +142,8 @@ const SeasonCompare = (() => {
         refresh() { if (cfg) renderControls(); },
         show(visible) { if (cfg) cfg.mount.classList.toggle('hidden', !visible); },
         sortByChange: () => active() && state.sort === 'zmena',
+        // For pages that always compare: remember the baseline without switching badges on
+        setMode(mode) { state.mode = mode; try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* private mode */ } },
         yearBefore: d => (+d.slice(0, 4) - 1) + d.slice(4),
     };
 })();

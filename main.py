@@ -15,7 +15,7 @@ from nbl_rotations.generator import (
     generate_stats_pages, generate_leaderboard_pages,
     generate_top_games_page, generate_milestones_page,
     generate_ratings_pages, generate_assist_pairs_data,
-    generate_top_performances_page,
+    generate_top_performances_page, generate_comparison_page,
     unify_player_names,
     _date_to_season as date_to_season,
 )
@@ -227,6 +227,8 @@ def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict], s
     generate_milestones_page(season, docs_path)
     print("Generating top performances page...")
     generate_top_performances_page(season, docs_path)
+    print("Generating comparison page...")
+    generate_comparison_page(season, docs_path)
 
 
 def _load_and_build_games(season: str | None = None) -> list[dict]:

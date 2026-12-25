@@ -13,7 +13,7 @@ from .parser import GameData, Player, parse_time_to_seconds
 from .rotations import PlayerRotation
 from .ratings import PlayerRating
 from .lineups import aggregate_season_lineups, compute_season_onoff
-from .compare import PreviousSeason
+from .compare import PreviousSeason, previous_season
 
 PROJECT_DIR = Path(__file__).parent.parent
 TEMPLATES_DIR = PROJECT_DIR / "templates"
@@ -663,6 +663,17 @@ def _build_assist_pairs(game: "GameData") -> list[dict]:
     return result
 
 
+def _has_comparison(season: str) -> bool:
+    """Whether the season before is available, i.e. the comparison page exists."""
+    return (DOCS_DIR / "data" / f"season_log_{previous_season(season)}.json").exists()
+
+
+def _template_env() -> Environment:
+    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env.globals["has_comparison"] = _has_comparison  # used by _nav.html
+    return env
+
+
 def _slugify(text: str) -> str:
     """Convert text to URL-friendly slug: lowercase, no diacritics, hyphens."""
     # Normalize unicode and strip diacritics
@@ -818,7 +829,7 @@ def generate_site(games_data: list[dict]):
         shutil.copy2(css_src, DOCS_DIR / "css" / "style.css")
 
     # Set up Jinja2
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     # Generate per-game pages
     games_index = []
@@ -916,7 +927,7 @@ def generate_index(all_games_meta: list[dict]):
     # Sort by date descending
     games_index.sort(key=lambda x: x["date"], reverse=True)
 
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
     nav_season = _date_to_season(games_index[0]["date"]) if games_index else "2025-26"
     template = env.get_template("index.html")
     html = template.render(
@@ -1018,7 +1029,7 @@ def generate_player_pages(all_games_data: list[dict]):
         print("  No player data to generate.")
         return
 
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     # Precompute lineup / on-off data for player pages
     print("  Computing lineup/on-off stats for player pages…")
@@ -1569,7 +1580,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
         print("  No season log data yet.")
         return
 
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     # Group by season
     seasons: dict[str, dict] = {}
@@ -1842,7 +1853,7 @@ def generate_leaderboard_pages(season: str, docs_path: Path | None = None):
         print("  No season log data for leaderboards.")
         return
 
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     seasons: dict[str, dict] = {}
     for slug, pdata in merge_transfers(log["players"]).items():
@@ -1915,7 +1926,7 @@ def generate_leaderboard_pages(season: str, docs_path: Path | None = None):
 def generate_top_games_page(all_games_data: list[dict], docs_path: Path | None = None):
     """Generate top game records page."""
     base = docs_path or DOCS_DIR
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     if not all_games_data:
         print("  No game data for top games page.")
@@ -2204,10 +2215,35 @@ _MILESTONE_CATEGORIES = [
 ]
 
 
+def generate_comparison_page(season: str, docs_path: Path | None = None):
+    """Generate the page with the biggest changes against the previous season."""
+    from .stats import load_season_log, merge_transfers
+
+    base = docs_path or DOCS_DIR
+    log = load_season_log(base, season)
+    last_date = max((m["date"] for m in log["game_meta"].values()), default="")
+    previous = PreviousSeason(season, last_date, base)
+    if not previous:
+        print(f"  No season before {season}, comparison page skipped.")
+        return
+
+    data = previous.comparison(merge_transfers(log["players"]), log["teams"])
+    html = _template_env().get_template("comparison.html").render(
+        season=season, prev_season=previous.season,
+        data_json=json.dumps(data, ensure_ascii=False),
+        nav_base="../../", nav_active="comparison", nav_season=season,
+    )
+    out_dir = base / "stats" / season
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "comparison.html", "w") as f:
+        f.write(html)
+    print(f"  Generated: stats/{season}/comparison.html")
+
+
 def generate_milestones_page(season: str, docs_path: Path | None = None):
     """Generate expected milestones page."""
     base = docs_path or DOCS_DIR
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     log_path = base / "data" / f"season_log_{season}.json"
     if not log_path.exists():
@@ -2301,7 +2337,7 @@ _MIN_MINUTES: dict[int, int] = {2: 20, 3: 15, 4: 12, 5: 10}
 def generate_top_performances_page(season: str, docs_path: Path | None = None):
     """Generate league-wide TOP5 performances per stat category + triple doubles."""
     base = docs_path or DOCS_DIR
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     log_path = base / "data" / f"season_log_{season}.json"
     if not log_path.exists():
@@ -2480,7 +2516,7 @@ def generate_top_performances_page(season: str, docs_path: Path | None = None):
 def generate_ratings_pages(all_games_data: list[dict], docs_path: Path | None = None):
     """Generate ratings.html and per-team ratings pages."""
     base = docs_path or DOCS_DIR
-    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    env = _template_env()
 
     if not all_games_data:
         print("  No game data for ratings pages.")

@@ -15,6 +15,9 @@
             <a href="{{ nav_base }}stats/{{ nav_season }}/top_performances.html" class="nav-link{% if nav_active == 'top-performances' %} active{% endif %}">TOP výkony</a>
             <a href="{{ nav_base }}stats/{{ nav_season }}/milestones.html" class="nav-link{% if nav_active == 'milestones' %} active{% endif %}">Milníky</a>
             <a href="{{ nav_base }}stats/{{ nav_season }}/ratings.html" class="nav-link{% if nav_active == 'ratings' %} active{% endif %}">Ratings</a>
+            {% if has_comparison(nav_season) %}
+            <a href="{{ nav_base }}stats/{{ nav_season }}/comparison.html" class="nav-link{% if nav_active == 'comparison' %} active{% endif %}">Srovnání</a>
+            {% endif %}
         </div>
     </div>
 </nav>
