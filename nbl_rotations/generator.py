@@ -622,35 +622,38 @@ def _compute_shared_seconds(stints1: list, stints2: list) -> float:
 
 
 def _build_assist_pairs(game: "GameData") -> list[dict]:
-    """Extract passer→scorer assist pairs from PBP events (sequential matching).
+    """Extract passer→scorer assist pairs from PBP events.
 
-    Each assist event follows the made shot it belongs to in the PBP stream.
-    We track the last successful field goal per team and link it to the next assist.
+    Each assist refers (previous_action) to the score it belongs to: a made field
+    goal, or a made free throw when the assisted shooter was fouled. Free throw
+    assists count into "ast" and "pts" (all points of that trip to the line),
+    but not into "ast2"/"ast3".
     """
-    from .parser import Event as _Event
-    last_made: dict[int, _Event | None] = {1: None, 2: None}
+    by_number = {e.action_number: e for e in game.events}
     pairs: dict[tuple, dict] = {}  # (tno, passer_shirt, scorer_shirt) -> stats
 
-    for event in game.events:  # already sorted ascending by actionNumber
-        tno = event.team_number
-        if tno not in (1, 2):
+    for event in game.events:
+        if event.action_type != "assist" or event.team_number not in (1, 2):
             continue
-        if event.action_type in ("2pt", "3pt") and event.success == 1:
-            last_made[tno] = event
-        elif event.action_type == "assist":
-            shot = last_made[tno]
-            if shot and shot.shirt_number and event.shirt_number:
-                key = (tno, event.shirt_number, shot.shirt_number)
-                if key not in pairs:
-                    pairs[key] = {"ast": 0, "ast2": 0, "ast3": 0, "pts": 0}
-                p = pairs[key]
-                p["ast"] += 1
-                pts = 3 if shot.action_type == "3pt" else 2
-                p["pts"] += pts
-                if shot.action_type == "3pt":
-                    p["ast3"] += 1
-                else:
-                    p["ast2"] += 1
+        shot = by_number.get(event.previous_action)
+        if not shot or not shot.shirt_number or not event.shirt_number:
+            continue
+        key = (event.team_number, event.shirt_number, shot.shirt_number)
+        p = pairs.setdefault(key, {"ast": 0, "ast2": 0, "ast3": 0, "pts": 0})
+        p["ast"] += 1
+        if shot.action_type == "3pt":
+            p["ast3"] += 1
+            p["pts"] += 3
+        elif shot.action_type == "2pt":
+            p["ast2"] += 1
+            p["pts"] += 2
+        else:
+            p["pts"] += sum(
+                1 for e in game.events
+                if e.action_type == "freethrow" and e.success == 1
+                and (e.team_number, e.shirt_number, e.period, e.game_time)
+                == (shot.team_number, shot.shirt_number, shot.period, shot.game_time)
+            )
 
     result = []
     for (tno, passer_shirt, scorer_shirt), stats in pairs.items():

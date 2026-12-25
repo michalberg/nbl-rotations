@@ -28,6 +28,7 @@ class Event:
     shirt_number: str = ""
     player_name: str = ""
     qualifier: list = field(default_factory=list)
+    previous_action: int = 0  # action_number of the event this one belongs to
 
 
 @dataclass
@@ -173,6 +174,7 @@ def parse_game(raw: dict, game_id: str = "") -> GameData:
             shirt_number=str(e.get("shirtNumber", "")),
             player_name=e.get("scoreboardName", e.get("name", "")),
             qualifier=e.get("qualifier") or [],
+            previous_action=int(e.get("previousAction") or 0),
         )
         game.events.append(event)
 
