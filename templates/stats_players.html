@@ -413,15 +413,18 @@ const RATINGS = {{ ratings_json }};
 const ASSIST_PAIRS_DATA = {{ assist_pairs_json }};
 const SHOT_PROFILE = {{ shot_profile_json }};
 
-// Merge dunk data from SHOT_PROFILE into PLAYERS by slug
-const _dunkBySlug = {};
+// SHOT_PROFILE is per team; sum up players who changed teams (same slug)
+const SHOTS_BY_SLUG = {};
 for (const tdata of Object.values(SHOT_PROFILE.by_team || {})) {
     for (const pl of tdata.players) {
-        _dunkBySlug[pl.slug] = pl;
+        const s = SHOTS_BY_SLUG[pl.slug];
+        if (!s) { SHOTS_BY_SLUG[pl.slug] = {...pl}; continue; }
+        for (const k in pl) if (typeof pl[k] === 'number') s[k] += pl[k];
     }
 }
+// Merge dunk data into PLAYERS by slug
 PLAYERS.forEach(p => {
-    const d = _dunkBySlug[p.slug] || {};
+    const d = SHOTS_BY_SLUG[p.slug] || {};
     const gp = d.gp || p.gp || 1;
     p.dunkMade    = d.dunk_made || 0;
     p.dunkAtt     = d.dunk_att  || 0;
@@ -456,7 +459,8 @@ function gameTooltip(gid, playerTeam) {
     const meta = GAME_META[gid];
     if (!meta) return '';
     const date = fmtDate(meta.date);
-    const isHome = meta.team1 === playerTeam;
+    const norm = s => s.replace(/\s+/g, ' ');
+    const isHome = norm(meta.team1) === norm(playerTeam);
     const opp = isHome ? meta.team2 : meta.team1;
     const score = isHome ? `${meta.score1}:${meta.score2}` : `${meta.score2}:${meta.score1}`;
     const loc = isHome ? 'vs' : '@';
@@ -467,7 +471,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'basic') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td>${p.minPerGame}</td>
         <td class="col-group-sep">${fmt(p.ptsPerGame)}</td>
@@ -485,7 +489,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'shooting') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td class="col-group-sep">${fmt(p.fgPct)}%</td>
         <td>${p.fgm}</td>
@@ -501,7 +505,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'fouls') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td class="col-group-sep">${fmt(p.tovPerGame)}</td>
         <td>${p.tov}</td>
@@ -516,7 +520,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'ft') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td class="col-group-sep">${fmt(p.ftPct)}%</td>
         <td>${p.ftm}</td>
@@ -526,7 +530,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'advanced') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td>${p.minPerGame}</td>
         <td class="col-group-sep">${fmt(p.per, 2)}</td>
@@ -538,7 +542,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'milestones') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td class="col-group-sep">${p.doubleDoubles}</td>
         <td>${p.tripleDoubles}</td>
@@ -550,7 +554,7 @@ function renderRow(p, rank, tab) {
     if (tab === 'quarters') return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td>${p.minPerGame}</td>
         <td class="col-group-sep">${fmt(p.h1PerGame)}</td>
@@ -570,13 +574,13 @@ function renderRow(p, rank, tab) {
         if (!r) return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td colspan="8" style="color:#555;text-align:center">–</td>
         <td class="col-group-sep">–</td>`;
         return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${r.on_min}</td>
         <td>${fmtR(r.on_ortg)}</td>
         <td>${fmtR(r.on_drtg)}</td>
@@ -591,19 +595,19 @@ function renderRow(p, rank, tab) {
         function bestLink(key) {
             const b = p.best?.[key];
             if (!b || !b.game_id || !b.value) return b?.value || '-';
-            const tip = gameTooltip(b.game_id, p.team);
+            const tip = gameTooltip(b.game_id, b.team);
             return `<a href="../../game/${b.game_id}.html"${tip ? ` data-tip="${tip}"` : ''}>${b.value}</a>`;
         }
         const pm = p.best?.plus_minus;
         const pmVal = pm?.value != null && pm.value !== -9999 ? pm.value : 0;
-        const pmTip = pm?.game_id ? gameTooltip(pm.game_id, p.team) : '';
+        const pmTip = pm?.game_id ? gameTooltip(pm.game_id, pm.team) : '';
         const pmCell = (pmVal && pm?.game_id)
             ? `<a href="../../game/${pm.game_id}.html"${pmTip ? ` data-tip="${pmTip}"` : ''}>${pmVal}</a>`
             : pmVal || '-';
         return `
         <td>${rank}</td>
         <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-        <td>${p.team}</td>
+        <td>${p.teams.join(' → ')}</td>
         <td>${p.gp}</td>
         <td class="col-group-sep">${bestLink('pts')}</td>
         <td class="col-group-sep">${bestLink('reb')}</td>
@@ -620,7 +624,7 @@ function render() {
     let filtered = PLAYERS.filter(p =>
         p.gp > 0 &&
         p.gp >= minGP &&
-        (!teamFilter || p.team === teamFilter)
+        (!teamFilter || p.teams.includes(teamFilter))
     );
 
     function toSortVal(p, key) {
@@ -856,33 +860,31 @@ function initSituace() {
 
     const pct = (a, b) => b ? a / b * 100 : 0;
     const allPlayers = [];
-    for (const [, tdata] of Object.entries(SHOT_PROFILE.by_team || {})) {
-        for (const pl of tdata.players) {
-            const fga = pl.total_fga || 0;
-            if (!fga) continue;
-            const atRimAtt = pl.atrim_att || 0, atRimMade = pl.atrim_made || 0;
-            const gp = pl.gp || 1;
-            allPlayers.push({
-                name: pl.name, slug: pl.slug, team: tdata.name,
-                total_fga: fga, gp,
-                atRimRate:    pct(atRimAtt, fga),
-                atRimFGPct:   pct(atRimMade, atRimAtt),
-                midrangeRate: pct(pl.midrange_att, fga),
-                midrangeFGPct:pct(pl.midrange_made, pl.midrange_att),
-                fg3Rate:      pct(pl.fg3_att, fga),
-                fg3Pct:       pct(pl.fg3_made, pl.fg3_att),
-                dunkMade:     pl.dunk_made || 0,
-                dunkMadeAtt:  `${pl.dunk_made||0}/${pl.dunk_att||0}`,
-                dunkFGPct:    pct(pl.dunk_made, pl.dunk_att),
-                dunkPerGame:  (pl.dunk_made || 0) / gp,
-                hasDunk:      (pl.dunk_att || 0) > 0,
-                blockedRate:  pct(pl.blocked_att, fga),
-                fbRate:       pct(pl.fastbreak_fg_att,   fga),
-                scRate:       pct(pl.secondchance_fg_att, fga),
-                ftoRate:      pct(pl.fromturnover_fg_att, fga),
-                paintRate:    pct(pl.paint_att, fga),
-            });
-        }
+    for (const pl of Object.values(SHOTS_BY_SLUG)) {
+        const fga = pl.total_fga || 0;
+        if (!fga) continue;
+        const atRimAtt = pl.atrim_att || 0, atRimMade = pl.atrim_made || 0;
+        const gp = pl.gp || 1;
+        allPlayers.push({
+            name: pl.name, slug: pl.slug, team: (PLAYERS.find(p => p.slug === pl.slug)?.teams || []).join(' → '),
+            total_fga: fga, gp,
+            atRimRate:    pct(atRimAtt, fga),
+            atRimFGPct:   pct(atRimMade, atRimAtt),
+            midrangeRate: pct(pl.midrange_att, fga),
+            midrangeFGPct:pct(pl.midrange_made, pl.midrange_att),
+            fg3Rate:      pct(pl.fg3_att, fga),
+            fg3Pct:       pct(pl.fg3_made, pl.fg3_att),
+            dunkMade:     pl.dunk_made || 0,
+            dunkMadeAtt:  `${pl.dunk_made||0}/${pl.dunk_att||0}`,
+            dunkFGPct:    pct(pl.dunk_made, pl.dunk_att),
+            dunkPerGame:  (pl.dunk_made || 0) / gp,
+            hasDunk:      (pl.dunk_att || 0) > 0,
+            blockedRate:  pct(pl.blocked_att, fga),
+            fbRate:       pct(pl.fastbreak_fg_att,   fga),
+            scRate:       pct(pl.secondchance_fg_att, fga),
+            ftoRate:      pct(pl.fromturnover_fg_att, fga),
+            paintRate:    pct(pl.paint_att, fga),
+        });
     }
 
     const fgas = allPlayers.map(p => p.total_fga).sort((a,b) => a-b);

@@ -268,7 +268,7 @@ function renderStandard() {
         return `<tr class="${rankClass}">
             <td>${rank}</td>
             <td><a href="../../player/{{ season }}/${p.slug}.html">${p.firstName} ${p.familyName}</a></td>
-            <td>${p.team}</td>
+            <td>${p.teams.join(' → ')}</td>
             <td>${p.gp}</td>
             <td><span class="val-main">${valFmt}</span></td>
             <td class="val-best">${bestVal}</td>

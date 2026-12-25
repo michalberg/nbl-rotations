@@ -1,6 +1,7 @@
 """Generate static HTML pages and JSON data for the visualization."""
 
 import json
+from collections import Counter
 import shutil
 import unicodedata
 from dataclasses import dataclass, field
@@ -672,6 +673,33 @@ def _slugify(text: str) -> str:
     return slug.strip("-")
 
 
+def unify_player_names(games_data: list[dict]) -> None:
+    """Rewrite spelling variants of a player's name to the most frequent one, in place.
+
+    LiveStats is inconsistent between games ("Matej"/"Matěj", or a different split
+    into first and family name), which would make one player look like two.
+    """
+    variants: dict[str, Counter] = {}
+    entries = []
+    for game in games_data:
+        for tno in ("1", "2"):
+            for p in game["players"][tno]:
+                if p.get("firstName") and p.get("familyName"):
+                    key = _slugify(f"{p['firstName']} {p['familyName']}")
+                    name = (p["firstName"], p["familyName"], p.get("name", ""))
+                    variants.setdefault(key, Counter())[name] += 1
+                    entries.append((game, tno, p, key, name))
+
+    for game, tno, p, key, name in entries:
+        best = variants[key].most_common(1)[0][0]
+        if name == best:
+            continue
+        p["firstName"], p["familyName"], p["name"] = best
+        lineups = game.get("lineups", {}).get(tno, [])
+        for i, lineup in enumerate(lineups):
+            lineups[i] = [best[2] if n == name[2] else n for n in lineup]
+
+
 def _date_to_season(date_str: str) -> str:
     """Convert date to season string. Season starts Sep 1, ends Jun 30.
 
@@ -1284,6 +1312,20 @@ def generate_player_pages(all_games_data: list[dict]):
         with open(html_path, "w") as f:
             f.write(html)
 
+        # Links made before a transfer use the former team's slug
+        for former_team in pi["teamNames"]:
+            former_slug = (f"{_slugify(former_team)}-"
+                           f"{_slugify(pi['firstName'])}-"
+                           f"{_slugify(pi['familyName'])}")
+            if former_slug != slug:
+                with open(html_dir / f"{former_slug}.html", "w") as f:
+                    f.write('<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8">'
+                            f'<title>{pi["firstName"]} {pi["familyName"]}</title>'
+                            f'<link rel="canonical" href="{slug}.html">'
+                            f'<meta http-equiv="refresh" content="0; url={slug}.html"></head>'
+                            f'<body><a href="{slug}.html">{pi["firstName"]} {pi["familyName"]}</a>'
+                            '</body></html>\n')
+
         count += 1
 
     print(f"  Generated: {count} player pages")
@@ -1324,43 +1366,42 @@ def _generate_players_index(players_index: dict, env: Environment, season_onoff:
             teams[last_team] = []
         teams[last_team].append(player_entry)
 
-        # Build one ratings entry per team stint so each row on the stats page
-        # (which is keyed by team-based slug) can look up its own on/off data.
+        # One ratings entry per player; on/off samples of all their teams are summed
         short_name = pi.get("shortName", "")
-        if short_name:
-            for team_name in pi["teamNames"]:
-                team_slug = _slugify(team_name)
-                raw = season_onoff.get(f"{team_slug}|{short_name}")
-                if not raw or raw["on"]["poss"] <= 0 or raw["on"]["opp_poss"] <= 0:
-                    continue
-                team_entry_slug = (f"{team_slug}-"
-                                   f"{_slugify(pi['firstName'])}-"
-                                   f"{_slugify(pi['familyName'])}")
-                on, off = raw["on"], raw["off"]
-                on_ortg = round(on["pts"] / on["poss"] * 100, 1)
-                on_drtg = round(on["opp_pts"] / on["opp_poss"] * 100, 1)
-                on_net  = round(on_ortg - on_drtg, 1)
-                has_off = off["poss"] > 0 and off["opp_poss"] > 0
-                off_ortg = round(off["pts"] / off["poss"] * 100, 1) if has_off else None
-                off_drtg = round(off["opp_pts"] / off["opp_poss"] * 100, 1) if has_off else None
-                off_net  = round(off_ortg - off_drtg, 1) if has_off else None
-                delta_net = round(on_net - off_net, 1) if has_off else None
-                ratings_list.append({
-                    "first_name":  pi["firstName"],
-                    "family_name": pi["familyName"],
-                    "slug":        team_entry_slug,
-                    "season":      season,
-                    "team":        team_name,
-                    "on_min":      on["minutes"],
-                    "on_ortg":     on_ortg,
-                    "on_drtg":     on_drtg,
-                    "on_net":      on_net,
-                    "off_min":     off["minutes"] if has_off else 0,
-                    "off_ortg":    off_ortg,
-                    "off_drtg":    off_drtg,
-                    "off_net":     off_net,
-                    "delta_net":   delta_net,
-                })
+        team_names = list(dict.fromkeys(g["teamName"] for g in pi["games"]))
+        raws = [season_onoff[k] for k in (f"{_slugify(t)}|{short_name}" for t in team_names)
+                if short_name and k in season_onoff]
+        if not raws:
+            continue
+        on, off = ({k: sum(r[side][k] for r in raws)
+                    for k in ("pts", "poss", "opp_pts", "opp_poss", "minutes")}
+                   for side in ("on", "off"))
+        if on["poss"] <= 0 or on["opp_poss"] <= 0:
+            continue
+        on_ortg = round(on["pts"] / on["poss"] * 100, 1)
+        on_drtg = round(on["opp_pts"] / on["opp_poss"] * 100, 1)
+        on_net  = round(on_ortg - on_drtg, 1)
+        has_off = off["poss"] > 0 and off["opp_poss"] > 0
+        off_ortg = round(off["pts"] / off["poss"] * 100, 1) if has_off else None
+        off_drtg = round(off["opp_pts"] / off["opp_poss"] * 100, 1) if has_off else None
+        off_net  = round(off_ortg - off_drtg, 1) if has_off else None
+        delta_net = round(on_net - off_net, 1) if has_off else None
+        ratings_list.append({
+            "first_name":  pi["firstName"],
+            "family_name": pi["familyName"],
+            "slug":        slug,
+            "season":      season,
+            "team":        " → ".join(team_names),
+            "on_min":      on["minutes"],
+            "on_ortg":     on_ortg,
+            "on_drtg":     on_drtg,
+            "on_net":      on_net,
+            "off_min":     off["minutes"] if has_off else 0,
+            "off_ortg":    off_ortg,
+            "off_drtg":    off_drtg,
+            "off_net":     off_net,
+            "delta_net":   delta_net,
+        })
 
     ratings_list.sort(key=lambda x: -x["on_net"])
 
@@ -1491,7 +1532,7 @@ def generate_team_data(all_games_data: list[dict]):
 
 def generate_stats_pages(season: str, docs_path: Path | None = None):
     """Generate player and team stats table pages from the season log."""
-    from .stats import load_season_log, compute_player_season_stats, compute_team_season_stats
+    from .stats import load_season_log, merge_transfers, compute_player_season_stats, compute_team_season_stats
 
     base = docs_path or DOCS_DIR
     log = load_season_log(base, season)
@@ -1504,7 +1545,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
 
     # Group by season
     seasons: dict[str, dict] = {}
-    for slug, pdata in log["players"].items():
+    for slug, pdata in merge_transfers(log["players"]).items():
         games = pdata.get("games", [])
         if not games:
             continue
@@ -1527,13 +1568,12 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
         out_dir = base / "stats" / season
         out_dir.mkdir(parents=True, exist_ok=True)
 
-        # Players stats page
         player_stats = [
             compute_player_season_stats(slug, pdata)
             for slug, pdata in sdata["players"].items()
         ]
         player_stats = [p for p in player_stats if p.get("gp", 0) > 0]
-        all_teams = sorted({p["team"] for p in player_stats})
+        all_teams = sorted({t for p in player_stats for t in p["teams"]})
 
         # Load player on/off ratings if available
         ratings_file = base / "data" / f"player_ratings_{season}.json"
@@ -1548,26 +1588,6 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
         if assist_pairs_file.exists():
             with open(assist_pairs_file) as f:
                 assist_pairs = json.load(f)
-
-        shot_profile_file = base / "data" / f"shot_profile_{season}.json"
-        shot_profile_for_players = {}
-        if shot_profile_file.exists():
-            with open(shot_profile_file) as f:
-                shot_profile_for_players = json.load(f)
-
-        template = env.get_template("stats_players.html")
-        html = template.render(
-            season=season,
-            teams=all_teams,
-            players_json=json.dumps(player_stats, ensure_ascii=False),
-            game_meta_json=json.dumps(log["game_meta"], ensure_ascii=False),
-            ratings_json=json.dumps(player_ratings, ensure_ascii=False),
-            assist_pairs_json=json.dumps(assist_pairs, ensure_ascii=False),
-            shot_profile_json=json.dumps(shot_profile_for_players, ensure_ascii=False),
-            nav_base="../../", nav_active="stats-players", nav_season=season,
-        )
-        with open(out_dir / "players.html", "w") as f:
-            f.write(html)
 
         # Teams stats page
         team_stats = [
@@ -1672,6 +1692,8 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
 
         # Aggregate per-player shot stats for shot profile tab
         player_shots: dict[str, dict] = {}
+        current_slugs = {_slugify(f"{p['firstName']} {p['familyName']}"): s
+                         for s, p in sdata["players"].items()}
         for slug, tg_data in teams_games.items():
             team_name = tg_data["name"]
             player_shots[slug] = {"name": team_name, "players": {}}
@@ -1688,8 +1710,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
                     _family = _p.get("familyName", "")
                     if not _first or not _family:
                         continue
-                    _pkey = f"{_first}_{_family}"
-                    _pslug = f"{slug}-{_slugify(_first)}-{_slugify(_family)}"
+                    _pslug = _pkey = current_slugs[_slugify(f"{_first} {_family}")]
                     if _pkey not in player_shots[slug]["players"]:
                         player_shots[slug]["players"][_pkey] = {
                             "name": f"{_first} {_family}",
@@ -1746,6 +1767,21 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
         _sp_players = sum(len(v["players"]) for v in shot_profile_by_team.values())
         print(f"  Shot profile {season}: {_sp_players} players across {len(shot_profile_by_team)} teams")
 
+        # Players stats page (rendered here because it needs the shot profile)
+        template = env.get_template("stats_players.html")
+        html = template.render(
+            season=season,
+            teams=all_teams,
+            players_json=json.dumps(player_stats, ensure_ascii=False),
+            game_meta_json=json.dumps(log["game_meta"], ensure_ascii=False),
+            ratings_json=json.dumps(player_ratings, ensure_ascii=False),
+            assist_pairs_json=json.dumps(assist_pairs, ensure_ascii=False),
+            shot_profile_json=json.dumps(shot_profile, ensure_ascii=False),
+            nav_base="../../", nav_active="stats-players", nav_season=season,
+        )
+        with open(out_dir / "players.html", "w") as f:
+            f.write(html)
+
         template = env.get_template("stats_teams.html")
         html = template.render(
             season=season,
@@ -1765,7 +1801,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
 
 def generate_leaderboard_pages(season: str, docs_path: Path | None = None):
     """Generate player and team leaderboard pages from the season log."""
-    from .stats import load_season_log, compute_player_season_stats, compute_team_season_stats
+    from .stats import load_season_log, merge_transfers, compute_player_season_stats, compute_team_season_stats
 
     base = docs_path or DOCS_DIR
     log = load_season_log(base, season)
@@ -1777,7 +1813,7 @@ def generate_leaderboard_pages(season: str, docs_path: Path | None = None):
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
 
     seasons: dict[str, dict] = {}
-    for slug, pdata in log["players"].items():
+    for slug, pdata in merge_transfers(log["players"]).items():
         games = pdata.get("games", [])
         if not games:
             continue
@@ -2149,7 +2185,8 @@ def generate_milestones_page(season: str, docs_path: Path | None = None):
     with open(log_path) as f:
         log = json.load(f)
 
-    players = log.get("players", {})
+    from .stats import merge_transfers
+    players = merge_transfers(log.get("players", {}))
 
     from .stats import _make_player_slug
 
@@ -2190,7 +2227,7 @@ def generate_milestones_page(season: str, docs_path: Path | None = None):
                 entries.append({
                     "firstName": pdata["firstName"],
                     "familyName": pdata["familyName"],
-                    "team": pdata["team"],
+                    "team": " → ".join(pdata["teams"]),
                     "slug": slug,
                     "current": _fmt(total, scale),
                     "milestone": milestone,
@@ -2242,7 +2279,8 @@ def generate_top_performances_page(season: str, docs_path: Path | None = None):
     with open(log_path) as f:
         log = json.load(f)
 
-    players = log.get("players", {})
+    from .stats import merge_transfers
+    players = merge_transfers(log.get("players", {}))
     if not players:
         return
 

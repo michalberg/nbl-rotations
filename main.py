@@ -16,6 +16,7 @@ from nbl_rotations.generator import (
     generate_top_games_page, generate_milestones_page,
     generate_ratings_pages, generate_assist_pairs_data,
     generate_top_performances_page,
+    unify_player_names,
     _date_to_season as date_to_season,
 )
 from nbl_rotations.stats import load_season_log, update_season_log, save_season_log
@@ -179,6 +180,7 @@ def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
     print(f"\n=== Season {season} ===")
     if games_data is None:
         games_data = _load_and_build_games(season)
+    unify_player_names(games_data)
     docs_path = Path(__file__).parent / "docs"
 
     print("Generating player and team pages...")

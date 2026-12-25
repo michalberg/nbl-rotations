@@ -182,6 +182,31 @@ def _make_player_slug(first_name: str, family_name: str, team_name: str) -> str:
     return f"{_slugify(team_name)}-{_slugify(first_name)}-{_slugify(family_name)}"
 
 
+def merge_transfers(players: dict) -> dict:
+    """Merge the per-team entries of a player who changed teams into one.
+
+    The result is keyed by the slug of the player's latest team, which is where
+    the player page lives. "teams" lists all teams in chronological order.
+    """
+    from .generator import _slugify
+    by_name: dict[str, list] = {}
+    for pdata in players.values():
+        key = _slugify(f"{pdata['firstName']} {pdata['familyName']}")
+        by_name.setdefault(key, []).append(pdata)
+
+    merged = {}
+    for entries in by_name.values():
+        first, family = entries[-1]["firstName"], entries[-1]["familyName"]
+        games = sorted((g for e in entries for g in e["games"]), key=lambda g: g["date"])
+        teams = list(dict.fromkeys(g["team"] for g in games))
+        team = games[-1]["team"] if games else entries[0]["team"]
+        merged[_make_player_slug(first, family, team)] = {
+            "firstName": first, "familyName": family,
+            "team": team, "teams": teams, "games": games,
+        }
+    return merged
+
+
 def compute_player_season_stats(slug: str, player_data: dict) -> dict:
     """Compute full season stats for a player from their game log."""
     games = player_data.get("games", [])
@@ -192,7 +217,8 @@ def compute_player_season_stats(slug: str, player_data: dict) -> dict:
         return {"gp": 0, "slug": slug,
                 "firstName": player_data.get("firstName", ""),
                 "familyName": player_data.get("familyName", ""),
-                "team": player_data.get("team", "")}
+                "team": player_data.get("team", ""),
+                "teams": player_data.get("teams", [])}
 
     # Totals
     totals = {k: 0 for k in _PLAYER_STAT_KEYS}
@@ -256,10 +282,10 @@ def compute_player_season_stats(slug: str, player_data: dict) -> dict:
                   "minutes_seconds"]:
             val = g.get(k, 0)
             if val > best[k]["value"]:
-                best[k] = {"value": val, "game_id": g["game_id"]}
+                best[k] = {"value": val, "game_id": g["game_id"], "team": g["team"]}
         pm = g.get("plus_minus", 0)
         if pm > best["plus_minus"]["value"]:
-            best["plus_minus"] = {"value": pm, "game_id": g["game_id"]}
+            best["plus_minus"] = {"value": pm, "game_id": g["game_id"], "team": g["team"]}
 
     # Percentages
     fg_pct = round(totals["fgm"] / totals["fga"] * 100, 1) if totals["fga"] else 0.0
@@ -294,6 +320,7 @@ def compute_player_season_stats(slug: str, player_data: dict) -> dict:
         "firstName": player_data.get("firstName", ""),
         "familyName": player_data.get("familyName", ""),
         "team": player_data.get("team", ""),
+        "teams": player_data.get("teams", []),
         "gp": gp,
         # Totals
         "totalMinutes": totals["minutes_seconds"],
