@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard týmů 2026-27 | NBL Rotations</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .lb-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .lb-controls label { color: #888; font-size: 0.85rem; }
+        .lb-controls select {
+            background: #16213e;
+            color: #e0e0e0;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+        .lb-table-wrap { overflow-x: auto; }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 600px;
+            font-size: 0.88rem;
+        }
+        thead th {
+            background: #16213e;
+            color: #888;
+            font-weight: normal;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+            padding: 8px 14px;
+            text-align: right;
+            border-bottom: 1px solid #333;
+        }
+        thead th:nth-child(2) { text-align: left; }
+        tbody tr { border-bottom: 1px solid #222; transition: background 0.1s; }
+        tbody tr:hover { background: #16213e; }
+        tbody td { padding: 9px 14px; text-align: right; color: #ccc; }
+        tbody td:first-child { color: #555; font-size: 0.78rem; }
+        tbody td:nth-child(2) { text-align: left; }
+        .val-main { font-size: 1.05rem; font-weight: bold; color: #fff; }
+        .rank-1 td:first-child { color: #f0c040; font-weight: bold; }
+        .rank-2 td:first-child { color: #aaa; }
+        .rank-3 td:first-child { color: #c08040; }
+        .positive { color: #4caf50; }
+        .negative { color: #ef5350; }
+    </style>
+</head>
+<body>
+<nav class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+        <a href="../../index.html" class="nav-brand">NBL data</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="../../index.html" class="nav-link">Zápasy</a>
+            <a href="../../player/index.html" class="nav-link">Hráči</a>
+            <a href="../../stats/2026-27/players.html" class="nav-link">Statistiky hráčů</a>
+            <a href="../../leaderboard/2026-27/players.html" class="nav-link">TOP hráči</a>
+            <a href="../../stats/2026-27/teams.html" class="nav-link">Statistiky týmů</a>
+            <a href="../../leaderboard/2026-27/teams.html" class="nav-link active">TOP týmy</a>
+            <a href="../../stats/2026-27/top_games.html" class="nav-link">TOP zápasy</a>
+            <a href="../../stats/2026-27/top_performances.html" class="nav-link">TOP výkony</a>
+            <a href="../../stats/2026-27/milestones.html" class="nav-link">Milníky</a>
+            <a href="../../stats/2026-27/ratings.html" class="nav-link">Ratings</a>
+        </div>
+    </div>
+</nav>
+<script>
+(function() {
+    var btn = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function() {
+        var open = links.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function(e) {
+        if (!document.getElementById('site-nav').contains(e.target)) {
+            links.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+})();
+</script>
+<div class="container">
+    <h1>Leaderboard týmů NBL 2026-27</h1>
+
+    <div class="lb-controls">
+        <label>Kategorie:
+            <select id="cat-select">
+                <optgroup label="Základní">
+                    <option value="ptsPerGame">Body / zápas</option>
+                    <option value="pts">Body celkem</option>
+                    <option value="rebPerGame">Doskoky / zápas</option>
+                    <option value="orebPerGame">Útočné doskoky / zápas</option>
+                    <option value="drebPerGame">Obranné doskoky / zápas</option>
+                    <option value="astPerGame">Asistence / zápas</option>
+                    <option value="stlPerGame">Zisky / zápas</option>
+                    <option value="blkPerGame">Bloky / zápas</option>
+                    <option value="tovPerGame">Ztráty / zápas</option>
+                    <option value="opp_ptsPerGame">Inkasované body / zápas</option>
+                </optgroup>
+                <optgroup label="Střelba">
+                    <option value="fgPct">FG%</option>
+                    <option value="fg2Pct">2P%</option>
+                    <option value="fg3Pct">3P%</option>
+                    <option value="fg3mPerGame">3PM / zápas</option>
+                    <option value="fg3aPerGame">3PA / zápas</option>
+                    <option value="ftPct">FT%</option>
+                    <option value="ftaPerGame">FTA / zápas</option>
+                </optgroup>
+                <optgroup label="Soupeř">
+                    <option value="opp_fgPct">Soupeř FG%</option>
+                    <option value="opp_fg3Pct">Soupeř 3P%</option>
+                    <option value="opp_rebPerGame">Soupeř doskoky / zápas</option>
+                    <option value="opp_tovPerGame">Soupeř ztráty / zápas</option>
+                </optgroup>
+                <optgroup label="Pokročilé">
+                    <option value="ortg">ORTG</option>
+                    <option value="drtg">DRTG</option>
+                    <option value="netRtg">Net RTG</option>
+                    <option value="pace">Pace</option>
+                </optgroup>
+            </select>
+        </label>
+    </div>
+
+    <div class="lb-table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tým</th>
+                    <th>GP</th>
+                    <th>W–L</th>
+                    <th id="val-header">Body / zápas</th>
+                </tr>
+            </thead>
+            <tbody id="lb-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+const TEAMS = [{"slug": "bk-loko-balimania-plzen", "name": "BK Loko BaliMania  Plzeň", "gp": 18, "wins": 3, "losses": 15, "pts": 1413, "opp_pts": 1644, "reb": 641, "oreb": 210, "dreb": 431, "ast": 293, "stl": 97, "blk": 51, "fgm": 472, "fga": 1188, "fg2m": 287, "fg2a": 610, "fg3m": 185, "fg3a": 578, "ftm": 284, "fta": 416, "tov": 279, "pf": 393, "pfd": 379, "opp_reb": 654, "opp_oreb": 201, "opp_dreb": 453, "opp_ast": 344, "opp_stl": 159, "opp_blk": 36, "opp_fgm": 598, "opp_fga": 1271, "opp_fg2m": 434, "opp_fg2a": 778, "opp_fg3m": 164, "opp_fg3a": 493, "opp_ftm": 284, "opp_fta": 421, "opp_tov": 193, "opp_pf": 379, "opp_pfd": 393, "ptsPerGame": 78.5, "opp_ptsPerGame": 91.3, "rebPerGame": 35.6, "orebPerGame": 11.7, "drebPerGame": 23.9, "astPerGame": 16.3, "stlPerGame": 5.4, "blkPerGame": 2.8, "fgmPerGame": 26.2, "fgaPerGame": 66.0, "fg2mPerGame": 15.9, "fg2aPerGame": 33.9, "fg3mPerGame": 10.3, "fg3aPerGame": 32.1, "ftmPerGame": 15.8, "ftaPerGame": 23.1, "tovPerGame": 15.5, "pfPerGame": 21.8, "pfdPerGame": 21.1, "opp_rebPerGame": 36.3, "opp_orebPerGame": 11.2, "opp_drebPerGame": 25.2, "opp_astPerGame": 19.1, "opp_stlPerGame": 8.8, "opp_blkPerGame": 2.0, "opp_fgmPerGame": 33.2, "opp_fgaPerGame": 70.6, "opp_fg2mPerGame": 24.1, "opp_fg2aPerGame": 43.2, "opp_fg3mPerGame": 9.1, "opp_fg3aPerGame": 27.4, "opp_ftmPerGame": 15.8, "opp_ftaPerGame": 23.4, "opp_tovPerGame": 10.7, "opp_pfPerGame": 21.1, "opp_pfdPerGame": 21.8, "fgPct": 39.7, "fg2Pct": 47.0, "fg3Pct": 32.0, "ftPct": 68.3, "opp_fgPct": 47.0, "opp_fg3Pct": 33.3, "opp_ftPct": 67.5, "pace": 68.6, "ortg": 113.0, "drtg": 135.0, "netRtg": -22.0}, {"slug": "bk-armex-energy-decin", "name": "BK ARMEX ENERGY Děčín", "gp": 18, "wins": 10, "losses": 8, "pts": 1521, "opp_pts": 1423, "reb": 687, "oreb": 210, "dreb": 477, "ast": 342, "stl": 119, "blk": 28, "fgm": 507, "fga": 1176, "fg2m": 360, "fg2a": 662, "fg3m": 147, "fg3a": 514, "ftm": 360, "fta": 513, "tov": 241, "pf": 412, "pfd": 439, "opp_reb": 611, "opp_oreb": 180, "opp_dreb": 431, "opp_ast": 327, "opp_stl": 133, "opp_blk": 59, "opp_fgm": 474, "opp_fga": 1176, "opp_fg2m": 293, "opp_fg2a": 611, "opp_fg3m": 181, "opp_fg3a": 565, "opp_ftm": 294, "opp_fta": 450, "opp_tov": 229, "opp_pf": 439, "opp_pfd": 412, "ptsPerGame": 84.5, "opp_ptsPerGame": 79.1, "rebPerGame": 38.2, "orebPerGame": 11.7, "drebPerGame": 26.5, "astPerGame": 19.0, "stlPerGame": 6.6, "blkPerGame": 1.6, "fgmPerGame": 28.2, "fgaPerGame": 65.3, "fg2mPerGame": 20.0, "fg2aPerGame": 36.8, "fg3mPerGame": 8.2, "fg3aPerGame": 28.6, "ftmPerGame": 20.0, "ftaPerGame": 28.5, "tovPerGame": 13.4, "pfPerGame": 22.9, "pfdPerGame": 24.4, "opp_rebPerGame": 33.9, "opp_orebPerGame": 10.0, "opp_drebPerGame": 23.9, "opp_astPerGame": 18.2, "opp_stlPerGame": 7.4, "opp_blkPerGame": 3.3, "opp_fgmPerGame": 26.3, "opp_fgaPerGame": 65.3, "opp_fg2mPerGame": 16.3, "opp_fg2aPerGame": 33.9, "opp_fg3mPerGame": 10.1, "opp_fg3aPerGame": 31.4, "opp_ftmPerGame": 16.3, "opp_ftaPerGame": 25.0, "opp_tovPerGame": 12.7, "opp_pfPerGame": 24.4, "opp_pfdPerGame": 22.9, "fgPct": 43.1, "fg2Pct": 54.4, "fg3Pct": 28.6, "ftPct": 70.2, "opp_fgPct": 40.3, "opp_fg3Pct": 32.0, "opp_ftPct": 65.3, "pace": 68.9, "ortg": 123.7, "drtg": 113.7, "netRtg": 10.0}, {"slug": "usk-praha", "name": "USK Praha", "gp": 18, "wins": 9, "losses": 9, "pts": 1567, "opp_pts": 1565, "reb": 567, "oreb": 145, "dreb": 422, "ast": 289, "stl": 141, "blk": 35, "fgm": 541, "fga": 1143, "fg2m": 379, "fg2a": 687, "fg3m": 162, "fg3a": 456, "ftm": 323, "fta": 484, "tov": 227, "pf": 405, "pfd": 442, "opp_reb": 622, "opp_oreb": 187, "opp_dreb": 435, "opp_ast": 331, "opp_stl": 113, "opp_blk": 31, "opp_fgm": 546, "opp_fga": 1204, "opp_fg2m": 398, "opp_fg2a": 681, "opp_fg3m": 148, "opp_fg3a": 523, "opp_ftm": 325, "opp_fta": 468, "opp_tov": 237, "opp_pf": 442, "opp_pfd": 405, "ptsPerGame": 87.1, "opp_ptsPerGame": 86.9, "rebPerGame": 31.5, "orebPerGame": 8.1, "drebPerGame": 23.4, "astPerGame": 16.1, "stlPerGame": 7.8, "blkPerGame": 1.9, "fgmPerGame": 30.1, "fgaPerGame": 63.5, "fg2mPerGame": 21.1, "fg2aPerGame": 38.2, "fg3mPerGame": 9.0, "fg3aPerGame": 25.3, "ftmPerGame": 17.9, "ftaPerGame": 26.9, "tovPerGame": 12.6, "pfPerGame": 22.5, "pfdPerGame": 24.6, "opp_rebPerGame": 34.6, "opp_orebPerGame": 10.4, "opp_drebPerGame": 24.2, "opp_astPerGame": 18.4, "opp_stlPerGame": 6.3, "opp_blkPerGame": 1.7, "opp_fgmPerGame": 30.3, "opp_fgaPerGame": 66.9, "opp_fg2mPerGame": 22.1, "opp_fg2aPerGame": 37.8, "opp_fg3mPerGame": 8.2, "opp_fg3aPerGame": 29.1, "opp_ftmPerGame": 18.1, "opp_ftaPerGame": 26.0, "opp_tovPerGame": 13.2, "opp_pfPerGame": 24.6, "opp_pfdPerGame": 22.5, "fgPct": 47.3, "fg2Pct": 55.2, "fg3Pct": 35.5, "ftPct": 66.7, "opp_fgPct": 45.3, "opp_fg3Pct": 28.3, "opp_ftPct": 69.4, "pace": 70.2, "ortg": 123.3, "drtg": 124.8, "netRtg": -1.5}, {"slug": "sk-slavia-praha-era-nbk", "name": "SK Slavia Praha ERA NBK", "gp": 18, "wins": 15, "losses": 3, "pts": 1729, "opp_pts": 1427, "reb": 687, "oreb": 199, "dreb": 488, "ast": 412, "stl": 170, "blk": 40, "fgm": 620, "fga": 1299, "fg2m": 392, "fg2a": 675, "fg3m": 228, "fg3a": 624, "ftm": 261, "fta": 376, "tov": 220, "pf": 412, "pfd": 357, "opp_reb": 604, "opp_oreb": 181, "opp_dreb": 423, "opp_ast": 288, "opp_stl": 122, "opp_blk": 41, "opp_fgm": 478, "opp_fga": 1160, "opp_fg2m": 322, "opp_fg2a": 640, "opp_fg3m": 156, "opp_fg3a": 520, "opp_ftm": 315, "opp_fta": 472, "opp_tov": 280, "opp_pf": 357, "opp_pfd": 412, "ptsPerGame": 96.1, "opp_ptsPerGame": 79.3, "rebPerGame": 38.2, "orebPerGame": 11.1, "drebPerGame": 27.1, "astPerGame": 22.9, "stlPerGame": 9.4, "blkPerGame": 2.2, "fgmPerGame": 34.4, "fgaPerGame": 72.2, "fg2mPerGame": 21.8, "fg2aPerGame": 37.5, "fg3mPerGame": 12.7, "fg3aPerGame": 34.7, "ftmPerGame": 14.5, "ftaPerGame": 20.9, "tovPerGame": 12.2, "pfPerGame": 22.9, "pfdPerGame": 19.8, "opp_rebPerGame": 33.6, "opp_orebPerGame": 10.1, "opp_drebPerGame": 23.5, "opp_astPerGame": 16.0, "opp_stlPerGame": 6.8, "opp_blkPerGame": 2.3, "opp_fgmPerGame": 26.6, "opp_fgaPerGame": 64.4, "opp_fg2mPerGame": 17.9, "opp_fg2aPerGame": 35.6, "opp_fg3mPerGame": 8.7, "opp_fg3aPerGame": 28.9, "opp_ftmPerGame": 17.5, "opp_ftaPerGame": 26.2, "opp_tovPerGame": 15.6, "opp_pfPerGame": 19.8, "opp_pfdPerGame": 22.9, "fgPct": 47.7, "fg2Pct": 58.1, "fg3Pct": 36.5, "ftPct": 69.4, "opp_fgPct": 41.2, "opp_fg3Pct": 30.0, "opp_ftPct": 66.7, "pace": 70.7, "ortg": 139.5, "drtg": 109.4, "netRtg": 30.1}, {"slug": "bk-opava", "name": "BK Opava", "gp": 18, "wins": 6, "losses": 12, "pts": 1478, "opp_pts": 1588, "reb": 662, "oreb": 218, "dreb": 444, "ast": 365, "stl": 151, "blk": 28, "fgm": 523, "fga": 1245, "fg2m": 360, "fg2a": 681, "fg3m": 163, "fg3a": 564, "ftm": 269, "fta": 439, "tov": 239, "pf": 374, "pfd": 387, "opp_reb": 623, "opp_oreb": 162, "opp_dreb": 461, "opp_ast": 353, "opp_stl": 141, "opp_blk": 53, "opp_fgm": 555, "opp_fga": 1201, "opp_fg2m": 357, "opp_fg2a": 596, "opp_fg3m": 198, "opp_fg3a": 605, "opp_ftm": 280, "opp_fta": 386, "opp_tov": 251, "opp_pf": 387, "opp_pfd": 374, "ptsPerGame": 82.1, "opp_ptsPerGame": 88.2, "rebPerGame": 36.8, "orebPerGame": 12.1, "drebPerGame": 24.7, "astPerGame": 20.3, "stlPerGame": 8.4, "blkPerGame": 1.6, "fgmPerGame": 29.1, "fgaPerGame": 69.2, "fg2mPerGame": 20.0, "fg2aPerGame": 37.8, "fg3mPerGame": 9.1, "fg3aPerGame": 31.3, "ftmPerGame": 14.9, "ftaPerGame": 24.4, "tovPerGame": 13.3, "pfPerGame": 20.8, "pfdPerGame": 21.5, "opp_rebPerGame": 34.6, "opp_orebPerGame": 9.0, "opp_drebPerGame": 25.6, "opp_astPerGame": 19.6, "opp_stlPerGame": 7.8, "opp_blkPerGame": 2.9, "opp_fgmPerGame": 30.8, "opp_fgaPerGame": 66.7, "opp_fg2mPerGame": 19.8, "opp_fg2aPerGame": 33.1, "opp_fg3mPerGame": 11.0, "opp_fg3aPerGame": 33.6, "opp_ftmPerGame": 15.6, "opp_ftaPerGame": 21.4, "opp_tovPerGame": 13.9, "opp_pfPerGame": 21.5, "opp_pfdPerGame": 20.8, "fgPct": 42.0, "fg2Pct": 52.9, "fg3Pct": 28.9, "ftPct": 61.3, "opp_fgPct": 46.2, "opp_fg3Pct": 32.7, "opp_ftPct": 72.5, "pace": 70.3, "ortg": 118.0, "drtg": 124.3, "netRtg": -6.3}, {"slug": "nh-ostrava", "name": "NH Ostrava", "gp": 18, "wins": 12, "losses": 6, "pts": 1618, "opp_pts": 1511, "reb": 642, "oreb": 183, "dreb": 459, "ast": 317, "stl": 136, "blk": 52, "fgm": 555, "fga": 1194, "fg2m": 381, "fg2a": 700, "fg3m": 174, "fg3a": 494, "ftm": 334, "fta": 471, "tov": 232, "pf": 384, "pfd": 433, "opp_reb": 595, "opp_oreb": 165, "opp_dreb": 430, "opp_ast": 295, "opp_stl": 137, "opp_blk": 41, "opp_fgm": 543, "opp_fga": 1200, "opp_fg2m": 388, "opp_fg2a": 667, "opp_fg3m": 155, "opp_fg3a": 533, "opp_ftm": 270, "opp_fta": 394, "opp_tov": 227, "opp_pf": 433, "opp_pfd": 384, "ptsPerGame": 89.9, "opp_ptsPerGame": 83.9, "rebPerGame": 35.7, "orebPerGame": 10.2, "drebPerGame": 25.5, "astPerGame": 17.6, "stlPerGame": 7.6, "blkPerGame": 2.9, "fgmPerGame": 30.8, "fgaPerGame": 66.3, "fg2mPerGame": 21.2, "fg2aPerGame": 38.9, "fg3mPerGame": 9.7, "fg3aPerGame": 27.4, "ftmPerGame": 18.6, "ftaPerGame": 26.2, "tovPerGame": 12.9, "pfPerGame": 21.3, "pfdPerGame": 24.1, "opp_rebPerGame": 33.1, "opp_orebPerGame": 9.2, "opp_drebPerGame": 23.9, "opp_astPerGame": 16.4, "opp_stlPerGame": 7.6, "opp_blkPerGame": 2.3, "opp_fgmPerGame": 30.2, "opp_fgaPerGame": 66.7, "opp_fg2mPerGame": 21.6, "opp_fg2aPerGame": 37.1, "opp_fg3mPerGame": 8.6, "opp_fg3aPerGame": 29.6, "opp_ftmPerGame": 15.0, "opp_ftaPerGame": 21.9, "opp_tovPerGame": 12.6, "opp_pfPerGame": 24.1, "opp_pfdPerGame": 21.3, "fgPct": 46.5, "fg2Pct": 54.4, "fg3Pct": 35.2, "ftPct": 70.9, "opp_fgPct": 45.2, "opp_fg3Pct": 29.1, "opp_ftPct": 68.5, "pace": 69.5, "ortg": 129.3, "drtg": 120.7, "netRtg": 8.6}, {"slug": "bk-kvis-pardubice", "name": "BK KVIS Pardubice", "gp": 18, "wins": 16, "losses": 2, "pts": 1648, "opp_pts": 1441, "reb": 662, "oreb": 215, "dreb": 447, "ast": 335, "stl": 192, "blk": 72, "fgm": 569, "fga": 1297, "fg2m": 362, "fg2a": 683, "fg3m": 207, "fg3a": 614, "ftm": 303, "fta": 398, "tov": 242, "pf": 366, "pfd": 383, "opp_reb": 636, "opp_oreb": 178, "opp_dreb": 458, "opp_ast": 336, "opp_stl": 136, "opp_blk": 48, "opp_fgm": 523, "opp_fga": 1206, "opp_fg2m": 385, "opp_fg2a": 735, "opp_fg3m": 138, "opp_fg3a": 471, "opp_ftm": 257, "opp_fta": 381, "opp_tov": 305, "opp_pf": 383, "opp_pfd": 366, "ptsPerGame": 91.6, "opp_ptsPerGame": 80.1, "rebPerGame": 36.8, "orebPerGame": 11.9, "drebPerGame": 24.8, "astPerGame": 18.6, "stlPerGame": 10.7, "blkPerGame": 4.0, "fgmPerGame": 31.6, "fgaPerGame": 72.1, "fg2mPerGame": 20.1, "fg2aPerGame": 37.9, "fg3mPerGame": 11.5, "fg3aPerGame": 34.1, "ftmPerGame": 16.8, "ftaPerGame": 22.1, "tovPerGame": 13.4, "pfPerGame": 20.3, "pfdPerGame": 21.3, "opp_rebPerGame": 35.3, "opp_orebPerGame": 9.9, "opp_drebPerGame": 25.4, "opp_astPerGame": 18.7, "opp_stlPerGame": 7.6, "opp_blkPerGame": 2.7, "opp_fgmPerGame": 29.1, "opp_fgaPerGame": 67.0, "opp_fg2mPerGame": 21.4, "opp_fg2aPerGame": 40.8, "opp_fg3mPerGame": 7.7, "opp_fg3aPerGame": 26.2, "opp_ftmPerGame": 14.3, "opp_ftaPerGame": 21.2, "opp_tovPerGame": 16.9, "opp_pfPerGame": 21.3, "opp_pfdPerGame": 20.3, "fgPct": 43.9, "fg2Pct": 53.0, "fg3Pct": 33.7, "ftPct": 76.1, "opp_fgPct": 43.4, "opp_fg3Pct": 29.3, "opp_ftPct": 67.5, "pace": 71.7, "ortg": 130.1, "drtg": 109.7, "netRtg": 20.4}, {"slug": "pumpa-basket-brno", "name": "PUMPA Basket Brno", "gp": 18, "wins": 8, "losses": 10, "pts": 1526, "opp_pts": 1508, "reb": 716, "oreb": 213, "dreb": 503, "ast": 352, "stl": 129, "blk": 57, "fgm": 537, "fga": 1256, "fg2m": 401, "fg2a": 776, "fg3m": 136, "fg3a": 480, "ftm": 316, "fta": 471, "tov": 264, "pf": 434, "pfd": 426, "opp_reb": 637, "opp_oreb": 168, "opp_dreb": 469, "opp_ast": 315, "opp_stl": 156, "opp_blk": 51, "opp_fgm": 494, "opp_fga": 1204, "opp_fg2m": 313, "opp_fg2a": 676, "opp_fg3m": 181, "opp_fg3a": 528, "opp_ftm": 339, "opp_fta": 473, "opp_tov": 258, "opp_pf": 426, "opp_pfd": 434, "ptsPerGame": 84.8, "opp_ptsPerGame": 83.8, "rebPerGame": 39.8, "orebPerGame": 11.8, "drebPerGame": 27.9, "astPerGame": 19.6, "stlPerGame": 7.2, "blkPerGame": 3.2, "fgmPerGame": 29.8, "fgaPerGame": 69.8, "fg2mPerGame": 22.3, "fg2aPerGame": 43.1, "fg3mPerGame": 7.6, "fg3aPerGame": 26.7, "ftmPerGame": 17.6, "ftaPerGame": 26.2, "tovPerGame": 14.7, "pfPerGame": 24.1, "pfdPerGame": 23.7, "opp_rebPerGame": 35.4, "opp_orebPerGame": 9.3, "opp_drebPerGame": 26.1, "opp_astPerGame": 17.5, "opp_stlPerGame": 8.7, "opp_blkPerGame": 2.8, "opp_fgmPerGame": 27.4, "opp_fgaPerGame": 66.9, "opp_fg2mPerGame": 17.4, "opp_fg2aPerGame": 37.6, "opp_fg3mPerGame": 10.1, "opp_fg3aPerGame": 29.3, "opp_ftmPerGame": 18.8, "opp_ftaPerGame": 26.3, "opp_tovPerGame": 14.3, "opp_pfPerGame": 23.7, "opp_pfdPerGame": 24.1, "fgPct": 42.8, "fg2Pct": 51.7, "fg3Pct": 28.3, "ftPct": 67.1, "opp_fgPct": 41.0, "opp_fg3Pct": 34.3, "opp_ftPct": 71.7, "pace": 73.7, "ortg": 117.0, "drtg": 111.8, "netRtg": 5.2}, {"slug": "sluneta-usti-nad-labem", "name": "SLUNETA  Ústí nad Labem", "gp": 18, "wins": 9, "losses": 9, "pts": 1533, "opp_pts": 1504, "reb": 640, "oreb": 156, "dreb": 484, "ast": 275, "stl": 162, "blk": 48, "fgm": 539, "fga": 1244, "fg2m": 395, "fg2a": 748, "fg3m": 144, "fg3a": 496, "ftm": 311, "fta": 442, "tov": 212, "pf": 390, "pfd": 385, "opp_reb": 738, "opp_oreb": 218, "opp_dreb": 520, "opp_ast": 308, "opp_stl": 109, "opp_blk": 40, "opp_fgm": 514, "opp_fga": 1238, "opp_fg2m": 334, "opp_fg2a": 658, "opp_fg3m": 180, "opp_fg3a": 580, "opp_ftm": 296, "opp_fta": 458, "opp_tov": 275, "opp_pf": 385, "opp_pfd": 390, "ptsPerGame": 85.2, "opp_ptsPerGame": 83.6, "rebPerGame": 35.6, "orebPerGame": 8.7, "drebPerGame": 26.9, "astPerGame": 15.3, "stlPerGame": 9.0, "blkPerGame": 2.7, "fgmPerGame": 29.9, "fgaPerGame": 69.1, "fg2mPerGame": 21.9, "fg2aPerGame": 41.6, "fg3mPerGame": 8.0, "fg3aPerGame": 27.6, "ftmPerGame": 17.3, "ftaPerGame": 24.6, "tovPerGame": 11.8, "pfPerGame": 21.7, "pfdPerGame": 21.4, "opp_rebPerGame": 41.0, "opp_orebPerGame": 12.1, "opp_drebPerGame": 28.9, "opp_astPerGame": 17.1, "opp_stlPerGame": 6.1, "opp_blkPerGame": 2.2, "opp_fgmPerGame": 28.6, "opp_fgaPerGame": 68.8, "opp_fg2mPerGame": 18.6, "opp_fg2aPerGame": 36.6, "opp_fg3mPerGame": 10.0, "opp_fg3aPerGame": 32.2, "opp_ftmPerGame": 16.4, "opp_ftaPerGame": 25.4, "opp_tovPerGame": 15.3, "opp_pfPerGame": 21.4, "opp_pfdPerGame": 21.7, "fgPct": 43.3, "fg2Pct": 52.8, "fg3Pct": 29.0, "ftPct": 70.4, "opp_fgPct": 41.5, "opp_fg3Pct": 31.0, "opp_ftPct": 64.6, "pace": 73.5, "ortg": 114.4, "drtg": 115.2, "netRtg": -0.8}, {"slug": "srsni-photomate-pisek", "name": "Sršni Photomate Písek", "gp": 18, "wins": 13, "losses": 5, "pts": 1701, "opp_pts": 1581, "reb": 695, "oreb": 188, "dreb": 507, "ast": 374, "stl": 124, "blk": 30, "fgm": 575, "fga": 1229, "fg2m": 398, "fg2a": 679, "fg3m": 177, "fg3a": 550, "ftm": 374, "fta": 525, "tov": 262, "pf": 414, "pfd": 434, "opp_reb": 622, "opp_oreb": 180, "opp_dreb": 442, "opp_ast": 316, "opp_stl": 147, "opp_blk": 53, "opp_fgm": 542, "opp_fga": 1263, "opp_fg2m": 338, "opp_fg2a": 683, "opp_fg3m": 204, "opp_fg3a": 580, "opp_ftm": 293, "opp_fta": 440, "opp_tov": 229, "opp_pf": 434, "opp_pfd": 414, "ptsPerGame": 94.5, "opp_ptsPerGame": 87.8, "rebPerGame": 38.6, "orebPerGame": 10.4, "drebPerGame": 28.2, "astPerGame": 20.8, "stlPerGame": 6.9, "blkPerGame": 1.7, "fgmPerGame": 31.9, "fgaPerGame": 68.3, "fg2mPerGame": 22.1, "fg2aPerGame": 37.7, "fg3mPerGame": 9.8, "fg3aPerGame": 30.6, "ftmPerGame": 20.8, "ftaPerGame": 29.2, "tovPerGame": 14.6, "pfPerGame": 23.0, "pfdPerGame": 24.1, "opp_rebPerGame": 34.6, "opp_orebPerGame": 10.0, "opp_drebPerGame": 24.6, "opp_astPerGame": 17.6, "opp_stlPerGame": 8.2, "opp_blkPerGame": 2.9, "opp_fgmPerGame": 30.1, "opp_fgaPerGame": 70.2, "opp_fg2mPerGame": 18.8, "opp_fg2aPerGame": 37.9, "opp_fg3mPerGame": 11.3, "opp_fg3aPerGame": 32.2, "opp_ftmPerGame": 16.3, "opp_ftaPerGame": 24.4, "opp_tovPerGame": 12.7, "opp_pfPerGame": 24.1, "opp_pfdPerGame": 23.0, "fgPct": 46.8, "fg2Pct": 58.6, "fg3Pct": 32.2, "ftPct": 71.2, "opp_fgPct": 42.9, "opp_fg3Pct": 35.2, "opp_ftPct": 66.6, "pace": 73.9, "ortg": 128.0, "drtg": 118.8, "netRtg": 9.2}, {"slug": "bk-olomoucko", "name": "BK Olomoucko", "gp": 18, "wins": 1, "losses": 17, "pts": 1227, "opp_pts": 1602, "reb": 562, "oreb": 144, "dreb": 418, "ast": 251, "stl": 132, "blk": 52, "fgm": 440, "fga": 1112, "fg2m": 311, "fg2a": 645, "fg3m": 129, "fg3a": 467, "ftm": 218, "fta": 353, "tov": 287, "pf": 397, "pfd": 346, "opp_reb": 718, "opp_oreb": 210, "opp_dreb": 508, "opp_ast": 342, "opp_stl": 177, "opp_blk": 44, "opp_fgm": 555, "opp_fga": 1208, "opp_fg2m": 387, "opp_fg2a": 709, "opp_fg3m": 168, "opp_fg3a": 499, "opp_ftm": 324, "opp_fta": 453, "opp_tov": 232, "opp_pf": 346, "opp_pfd": 397, "ptsPerGame": 68.2, "opp_ptsPerGame": 89.0, "rebPerGame": 31.2, "orebPerGame": 8.0, "drebPerGame": 23.2, "astPerGame": 13.9, "stlPerGame": 7.3, "blkPerGame": 2.9, "fgmPerGame": 24.4, "fgaPerGame": 61.8, "fg2mPerGame": 17.3, "fg2aPerGame": 35.8, "fg3mPerGame": 7.2, "fg3aPerGame": 25.9, "ftmPerGame": 12.1, "ftaPerGame": 19.6, "tovPerGame": 15.9, "pfPerGame": 22.1, "pfdPerGame": 19.2, "opp_rebPerGame": 39.9, "opp_orebPerGame": 11.7, "opp_drebPerGame": 28.2, "opp_astPerGame": 19.0, "opp_stlPerGame": 9.8, "opp_blkPerGame": 2.4, "opp_fgmPerGame": 30.8, "opp_fgaPerGame": 67.1, "opp_fg2mPerGame": 21.5, "opp_fg2aPerGame": 39.4, "opp_fg3mPerGame": 9.3, "opp_fg3aPerGame": 27.7, "opp_ftmPerGame": 18.0, "opp_ftaPerGame": 25.2, "opp_tovPerGame": 12.9, "opp_pfPerGame": 19.2, "opp_pfdPerGame": 22.1, "fgPct": 39.6, "fg2Pct": 48.2, "fg3Pct": 27.6, "ftPct": 61.8, "opp_fgPct": 45.9, "opp_fg3Pct": 33.7, "opp_ftPct": 71.5, "pace": 69.4, "ortg": 95.1, "drtg": 132.7, "netRtg": -37.6}, {"slug": "bk-gapa-hradec-kralove", "name": "BK GAPA Hradec Králové", "gp": 18, "wins": 6, "losses": 12, "pts": 1461, "opp_pts": 1628, "reb": 553, "oreb": 143, "dreb": 410, "ast": 298, "stl": 137, "blk": 49, "fgm": 516, "fga": 1144, "fg2m": 304, "fg2a": 558, "fg3m": 212, "fg3a": 586, "ftm": 217, "fta": 323, "tov": 260, "pf": 367, "pfd": 337, "opp_reb": 654, "opp_oreb": 194, "opp_dreb": 460, "opp_ast": 348, "opp_stl": 160, "opp_blk": 45, "opp_fgm": 572, "opp_fga": 1196, "opp_fg2m": 381, "opp_fg2a": 670, "opp_fg3m": 191, "opp_fg3a": 526, "opp_ftm": 293, "opp_fta": 415, "opp_tov": 249, "opp_pf": 337, "opp_pfd": 367, "ptsPerGame": 81.2, "opp_ptsPerGame": 90.4, "rebPerGame": 30.7, "orebPerGame": 7.9, "drebPerGame": 22.8, "astPerGame": 16.6, "stlPerGame": 7.6, "blkPerGame": 2.7, "fgmPerGame": 28.7, "fgaPerGame": 63.6, "fg2mPerGame": 16.9, "fg2aPerGame": 31.0, "fg3mPerGame": 11.8, "fg3aPerGame": 32.6, "ftmPerGame": 12.1, "ftaPerGame": 17.9, "tovPerGame": 14.4, "pfPerGame": 20.4, "pfdPerGame": 18.7, "opp_rebPerGame": 36.3, "opp_orebPerGame": 10.8, "opp_drebPerGame": 25.6, "opp_astPerGame": 19.3, "opp_stlPerGame": 8.9, "opp_blkPerGame": 2.5, "opp_fgmPerGame": 31.8, "opp_fgaPerGame": 66.4, "opp_fg2mPerGame": 21.2, "opp_fg2aPerGame": 37.2, "opp_fg3mPerGame": 10.6, "opp_fg3aPerGame": 29.2, "opp_ftmPerGame": 16.3, "opp_ftaPerGame": 23.1, "opp_tovPerGame": 13.8, "opp_pfPerGame": 18.7, "opp_pfdPerGame": 20.4, "fgPct": 45.1, "fg2Pct": 54.5, "fg3Pct": 36.2, "ftPct": 67.2, "opp_fgPct": 47.8, "opp_fg3Pct": 36.3, "opp_ftPct": 70.6, "pace": 68.6, "ortg": 116.5, "drtg": 134.0, "netRtg": -17.5}];
+
+const CAT_LABELS = {
+    ptsPerGame: 'Body / zápas', pts: 'Body celkem',
+    rebPerGame: 'Doskoky / zápas', orebPerGame: 'Útočné doskoky / zápas',
+    drebPerGame: 'Obranné doskoky / zápas',
+    astPerGame: 'Asistence / zápas',
+    stlPerGame: 'Zisky / zápas', blkPerGame: 'Bloky / zápas',
+    tovPerGame: 'Ztráty / zápas', opp_ptsPerGame: 'Inkasované body / zápas',
+    fgPct: 'FG%', fg2Pct: '2P%', fg3Pct: '3P%',
+    fg3mPerGame: '3PM / zápas', fg3aPerGame: '3PA / zápas',
+    ftPct: 'FT%', ftaPerGame: 'FTA / zápas',
+    opp_fgPct: 'Soupeř FG%', opp_fg3Pct: 'Soupeř 3P%',
+    opp_rebPerGame: 'Soupeř doskoky / zápas', opp_tovPerGame: 'Soupeř ztráty / zápas',
+    ortg: 'ORTG', drtg: 'DRTG', netRtg: 'Net RTG', pace: 'Pace',
+};
+
+// These categories are "lower = better"
+const LOWER_IS_BETTER = new Set(['tovPerGame', 'drtg', 'opp_ptsPerGame',
+    'opp_fgPct', 'opp_fg3Pct', 'opp_rebPerGame']);
+
+let cat = 'ptsPerGame';
+
+function fmt(v, decimals=1) {
+    if (v === null || v === undefined) return '-';
+    if (typeof v === 'number') {
+        if (Number.isInteger(v) && decimals === 0) return v.toString();
+        return v.toFixed(decimals);
+    }
+    return v;
+}
+
+function render() {
+    const lowerBetter = LOWER_IS_BETTER.has(cat);
+    let sorted = [...TEAMS];
+    sorted.sort((a, b) => {
+        const va = a[cat] ?? 0, vb = b[cat] ?? 0;
+        return lowerBetter ? va - vb : vb - va;
+    });
+
+    document.getElementById('val-header').textContent = CAT_LABELS[cat] || cat;
+
+    const tbody = document.getElementById('lb-body');
+    tbody.innerHTML = sorted.map((t, i) => {
+        const rank = i + 1;
+        const rankClass = rank <= 3 ? ` rank-${rank}` : '';
+        const val = t[cat];
+        const isFloat = typeof val === 'number' && !Number.isInteger(val);
+        const valFmt = isFloat ? val.toFixed(1) : (val ?? '-');
+
+        let valClass = '';
+        if (cat === 'netRtg' && typeof val === 'number') {
+            valClass = val > 0 ? 'positive' : val < 0 ? 'negative' : '';
+        }
+
+        return `<tr class="${rankClass}">
+            <td>${rank}</td>
+            <td>${t.name}</td>
+            <td>${t.gp}</td>
+            <td>${t.wins}–${t.losses}</td>
+            <td><span class="val-main ${valClass}">${valFmt}</span></td>
+        </tr>`;
+    }).join('');
+}
+
+document.getElementById('cat-select').addEventListener('change', e => {
+    cat = e.target.value;
+    render();
+});
+
+render();
+</script>
+</body>
+</html>

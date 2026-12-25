@@ -24,6 +24,9 @@
         <p class="mobile-warning">Web není z důvodu použitých technologií optimalizován pro zobrazení na mobilu</p>
         <div class="games-list">
             {% for game in games %}
+            {% if not loop.first and game.season != games[loop.index0 - 1].season %}
+            <h1>Zápasy NBL {{ game.season }}</h1>
+            {% endif %}
             {% if game.date != games[loop.index0 - 1].date or loop.first %}
             {% if not loop.first %}<hr class="day-separator">{% endif %}
             <div class="day-header">{{ game.date_formatted }}</div>

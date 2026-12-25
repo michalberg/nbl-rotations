@@ -3,6 +3,7 @@
 
 import argparse
 import sys
+from pathlib import Path
 
 from nbl_rotations.fetcher import fetch_game, load_game_ids
 from nbl_rotations.parser import parse_game
@@ -15,6 +16,7 @@ from nbl_rotations.generator import (
     generate_top_games_page, generate_milestones_page,
     generate_ratings_pages, generate_assist_pairs_data,
     generate_top_performances_page,
+    _date_to_season as date_to_season,
 )
 from nbl_rotations.stats import load_season_log, update_season_log, save_season_log
 from nbl_rotations.scraper import (
@@ -110,23 +112,9 @@ def main():
             print("Regenerating index with all games...")
             generate_index(load_games_json())
 
-            # Regenerate player/team pages from ALL game data
-            print("Regenerating player and team pages...")
-            all_games_data = _load_and_build_all_games()
-            generate_player_pages(all_games_data)
-            generate_team_data(all_games_data)
-            print("Regenerating top games page...")
-            generate_top_games_page(all_games_data)
-
-            print("Regenerating ratings pages...")
-            generate_ratings_pages(all_games_data)
-            print("Regenerating assist pairs...")
-            from pathlib import Path as _Path
-            generate_assist_pairs_data(all_games_data, _Path(__file__).parent / "docs")
-
-            # Update season log with new games only (stats pages run after assist pairs)
-            print("Updating season log...")
-            _update_and_generate_stats(new_games_data, new_games)
+            # Aggregated pages: rebuild only the seasons the new games belong to
+            for season in sorted({date_to_season(g["date"]) for g in new_games}):
+                _generate_season(season)
             print(f"\nDone! {len(new_games)} new games processed.")
         elif args.generate:
             print("  No new games to generate.")
@@ -134,27 +122,16 @@ def main():
 
     # --all mode: process everything from games.json
     if args.all:
-        all_games_meta = load_games_json()
-        all_games_data = _load_and_build_all_games()
+        all_games_data = _load_and_build_games()
         if not all_games_data:
             print("No games in games.json. Run --scrape first.")
             sys.exit(1)
         print(f"\nGenerating static site...")
         generate_site(all_games_data)
-        print(f"\nGenerating player pages...")
-        generate_player_pages(all_games_data)
-        print(f"\nGenerating team data...")
-        generate_team_data(all_games_data)
-        print(f"\nGenerating top games page...")
-        generate_top_games_page(all_games_data)
-        print(f"\nGenerating assist pairs...")
-        from pathlib import Path as _Path
-        _docs = _Path(__file__).parent / "docs"
-        generate_assist_pairs_data(all_games_data, _docs)
-        print(f"\nUpdating season log...")
-        _update_and_generate_stats(all_games_data, all_games_meta)
-        print(f"\nGenerating ratings pages...")
-        generate_ratings_pages(all_games_data)
+        # Oldest first, so that player/index.html ends up with the latest season
+        for season in sorted({date_to_season(g["date"]) for g in all_games_data}):
+            _generate_season(season, [g for g in all_games_data
+                                      if date_to_season(g["date"]) == season])
         print(f"\nDone! {len(all_games_data)} games processed.")
         return
 
@@ -197,12 +174,32 @@ def main():
     print("\nDone! Open docs/index.html in your browser.")
 
 
-def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict]) -> None:
-    """Update season_log.json and regenerate stats/leaderboard pages."""
-    from pathlib import Path
+def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
+    """Regenerate all aggregated pages of one season (seasons are never mixed)."""
+    print(f"\n=== Season {season} ===")
+    if games_data is None:
+        games_data = _load_and_build_games(season)
     docs_path = Path(__file__).parent / "docs"
 
-    log = load_season_log(docs_path)
+    print("Generating player and team pages...")
+    generate_player_pages(games_data)
+    generate_team_data(games_data)
+    print("Generating top games page...")
+    generate_top_games_page(games_data)
+    print("Generating ratings pages...")
+    generate_ratings_pages(games_data)
+    print("Generating assist pairs...")
+    generate_assist_pairs_data(games_data, docs_path)
+    # Stats pages read the assist pairs and ratings generated above
+    print("Updating season log...")
+    _update_and_generate_stats(games_data, load_games_json(), season)
+
+
+def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict], season: str) -> None:
+    """Update the season log and regenerate stats/leaderboard pages."""
+    docs_path = Path(__file__).parent / "docs"
+
+    log = load_season_log(docs_path, season)
     meta_by_id = {g["game_id"]: g for g in games_meta}
 
     for game_json in games_data:
@@ -217,30 +214,26 @@ def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict]) -
         })
         update_season_log(log, game_json, game_id, meta)
 
-    save_season_log(log, docs_path)
+    save_season_log(log, docs_path, season)
     print(f"  Season log: {len(log['processed_games'])} games total")
 
     print("Generating stats pages...")
-    generate_stats_pages(docs_path)
+    generate_stats_pages(season, docs_path)
     print("Generating leaderboard pages...")
-    generate_leaderboard_pages(docs_path)
+    generate_leaderboard_pages(season, docs_path)
     print("Generating milestones page...")
-    generate_milestones_page(docs_path)
+    generate_milestones_page(season, docs_path)
     print("Generating top performances page...")
-    generate_top_performances_page(docs_path)
+    generate_top_performances_page(season, docs_path)
 
 
-def _load_and_build_all_games() -> list[dict]:
-    """Load all games from games.json, process each, return list of game JSON data."""
-    all_games = load_games_json()
-    if not all_games:
-        return []
-
-    games_data = []
-    for g in all_games:
-        game_json = process_game(g["game_id"], date=g["date"])
-        games_data.append(game_json)
-    return games_data
+def _load_and_build_games(season: str | None = None) -> list[dict]:
+    """Process games from games.json (optionally one season), return their JSON data."""
+    return [
+        process_game(g["game_id"], date=g["date"])
+        for g in load_games_json()
+        if season is None or date_to_season(g["date"]) == season
+    ]
 
 
 if __name__ == "__main__":

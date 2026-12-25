@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-SEASON_LOG_PATH = "data/season_log.json"
+SEASON_LOG_PATH = "data/season_log_{season}.json"
 
 _PLAYER_STAT_KEYS = [
     "pts", "reb", "oreb", "dreb", "ast", "stl", "blk",
@@ -18,18 +18,18 @@ _TEAM_STAT_KEYS = [
 ]
 
 
-def load_season_log(docs_path: Path) -> dict:
-    """Load season_log.json, or return empty structure if it doesn't exist."""
-    path = docs_path / SEASON_LOG_PATH
+def load_season_log(docs_path: Path, season: str) -> dict:
+    """Load season_log_{season}.json, or return empty structure if it doesn't exist."""
+    path = docs_path / SEASON_LOG_PATH.format(season=season)
     if path.exists():
         with open(path) as f:
             return json.load(f)
     return {"processed_games": [], "game_meta": {}, "players": {}, "teams": {}}
 
 
-def save_season_log(log: dict, docs_path: Path) -> None:
-    """Save season_log.json to docs/data/."""
-    path = docs_path / SEASON_LOG_PATH
+def save_season_log(log: dict, docs_path: Path, season: str) -> None:
+    """Save season_log_{season}.json to docs/data/."""
+    path = docs_path / SEASON_LOG_PATH.format(season=season)
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as f:
         json.dump(log, f)

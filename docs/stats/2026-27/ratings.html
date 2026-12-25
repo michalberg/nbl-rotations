@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratings sestav 2026-27 | NBL data</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .team-rtg-table, .combo-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.86rem;
+        }
+        .team-rtg-table thead th, .combo-table thead th {
+            background: #16213e;
+            color: #888;
+            font-weight: normal;
+            text-transform: uppercase;
+            font-size: 0.70rem;
+            letter-spacing: 0.4px;
+            padding: 7px 12px;
+            text-align: right;
+            border-bottom: 1px solid #333;
+            white-space: nowrap;
+        }
+        .team-rtg-table thead th:first-child,
+        .combo-table thead th:first-child { text-align: left; }
+        .team-rtg-table tbody tr,
+        .combo-table tbody tr { border-bottom: 1px solid #1e1e1e; transition: background 0.1s; }
+        .team-rtg-table tbody tr:hover,
+        .combo-table tbody tr:hover { background: #16213e; }
+        .team-rtg-table tbody td,
+        .combo-table tbody td { padding: 8px 12px; text-align: right; color: #ccc; }
+        .team-rtg-table tbody td:first-child,
+        .combo-table tbody td:first-child { text-align: left; }
+
+        .positive { color: #4caf50; font-weight: bold; }
+        .negative { color: #ef5350; font-weight: bold; }
+
+        .sortable { cursor: pointer; user-select: none; }
+        .sortable:hover { color: #ccc; }
+        .sort-asc::after  { content: ' ↑'; color: #4a8fd4; }
+        .sort-desc::after { content: ' ↓'; color: #4a8fd4; }
+
+        .combo-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+        .combo-tab {
+            background: #16213e;
+            border: 1px solid #333;
+            color: #888;
+            border-radius: 4px;
+            padding: 4px 14px;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+        .combo-tab.active { background: #1e3a6e; color: #fff; border-color: #4a8fd4; }
+
+        .combo-panel { display: none; }
+        .combo-panel.active { display: block; }
+
+        .combo-best-worst { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        @media (max-width: 600px) { .combo-best-worst { grid-template-columns: 1fr; } }
+
+        .combo-sub-title {
+            font-size: 0.78rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 0 0 8px;
+        }
+
+        .player-names { color: #e0e0e0; }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #222;
+            margin: 32px 0;
+        }
+
+        .min-note { font-size: 0.78rem; color: #555; margin-top: 6px; }
+
+        .raw-net { font-size: 0.78rem; color: #555; margin-left: 4px; }
+
+        .conf-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        .conf-Low       { background: #2a2a2a; color: #666; }
+        .conf-Medium    { background: #3a3000; color: #f0c040; }
+        .conf-High      { background: #0d2a4a; color: #4a8fd4; }
+        .conf-Very-High { background: #0d2a1a; color: #4caf50; }
+
+        /* tooltip for th */
+        #th-tooltip {
+            position: fixed; pointer-events: none;
+            background: #0f0f23; color: #ccc; border: 1px solid #444;
+            border-radius: 4px; padding: 5px 10px; font-size: 0.75rem;
+            white-space: nowrap; z-index: 500; display: none; max-width: 300px;
+            white-space: normal; line-height: 1.4;
+        }
+        /* tooltip for td */
+        #cell-tooltip {
+            position: fixed; pointer-events: none;
+            background: #0f0f23; color: #ccc; border: 1px solid #444;
+            border-radius: 4px; padding: 6px 11px; font-size: 0.78rem;
+            z-index: 500; display: none; max-width: 320px; line-height: 1.5;
+        }
+
+        thead th[data-tip] { cursor: help; }
+        tbody td[data-tip] { cursor: help; }
+
+        /* explanation box */
+        .explain-box {
+            margin-top: 40px;
+            border-top: 1px solid #222;
+            padding-top: 24px;
+            color: #666;
+            font-size: 0.84rem;
+            line-height: 1.6;
+            max-width: 720px;
+        }
+        .explain-box h3 {
+            color: #999;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin: 0 0 10px;
+        }
+        .explain-box h4 {
+            color: #777;
+            font-size: 0.82rem;
+            margin: 16px 0 4px;
+            font-weight: bold;
+        }
+        .explain-box .formula {
+            font-family: monospace;
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: #bbb;
+            margin: 6px 0;
+            font-size: 0.82rem;
+        }
+        .explain-box ul { margin: 4px 0 0 18px; padding: 0; }
+        .explain-box li { margin-bottom: 3px; }
+        .conf-legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+        .conf-legend span { font-size: 0.72rem; }
+    </style>
+</head>
+<body>
+<nav class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+        <a href="../../index.html" class="nav-brand">NBL data</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="../../index.html" class="nav-link">Zápasy</a>
+            <a href="../../player/index.html" class="nav-link">Hráči</a>
+            <a href="../../stats/2026-27/players.html" class="nav-link">Statistiky hráčů</a>
+            <a href="../../leaderboard/2026-27/players.html" class="nav-link">TOP hráči</a>
+            <a href="../../stats/2026-27/teams.html" class="nav-link">Statistiky týmů</a>
+            <a href="../../leaderboard/2026-27/teams.html" class="nav-link">TOP týmy</a>
+            <a href="../../stats/2026-27/top_games.html" class="nav-link">TOP zápasy</a>
+            <a href="../../stats/2026-27/top_performances.html" class="nav-link">TOP výkony</a>
+            <a href="../../stats/2026-27/milestones.html" class="nav-link">Milníky</a>
+            <a href="../../stats/2026-27/ratings.html" class="nav-link active">Ratings</a>
+        </div>
+    </div>
+</nav>
+<script>
+(function() {
+    var btn = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function() {
+        var open = links.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function(e) {
+        if (!document.getElementById('site-nav').contains(e.target)) {
+            links.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+})();
+</script>
+<div class="container">
+    <h1>Ratings sestav NBL 2026-27</h1>
+    <p style="color:#666;font-size:0.88rem;margin-bottom:32px">
+        Ratings vypočítány z minutových lineupů. ORTG = body na 100 possessions, DRTG = inkasované body na 100 possessions.
+    </p>
+
+    <h2 style="font-size:1rem;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px">Týmová tabulka</h2>
+    <div style="overflow-x:auto;margin-bottom:48px">
+        <table class="team-rtg-table" id="team-table" style="max-width:480px">
+            <thead>
+                <tr>
+                    <th data-tip="Pořadí">#</th>
+                    <th>Tým</th>
+                    <th class="sortable" data-key="ortg" data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                    <th class="sortable" data-key="drtg" data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                    <th class="sortable sort-desc" data-key="net" data-tip="Net Rating – ORTG minus DRTG; kladné číslo = tým skóruje víc než inkasuje">Net</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr data-ortg="139.5" data-drtg="109.4" data-net="30.1">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                    </td>
+                    <td>139.5</td>
+                    <td>109.4</td>
+                    <td>+30.1</td>
+                </tr>
+                
+                <tr data-ortg="130.1" data-drtg="109.7" data-net="20.4">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/bk-kvis-pardubice.html" style="color:#4a8fd4;text-decoration:none">BK KVIS Pardubice</a>
+                    </td>
+                    <td>130.1</td>
+                    <td>109.7</td>
+                    <td>+20.4</td>
+                </tr>
+                
+                <tr data-ortg="123.7" data-drtg="113.7" data-net="10.0">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/bk-armex-energy-decin.html" style="color:#4a8fd4;text-decoration:none">BK ARMEX ENERGY Děčín</a>
+                    </td>
+                    <td>123.7</td>
+                    <td>113.7</td>
+                    <td>+10.0</td>
+                </tr>
+                
+                <tr data-ortg="128.0" data-drtg="118.8" data-net="9.2">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/srsni-photomate-pisek.html" style="color:#4a8fd4;text-decoration:none">Sršni Photomate Písek</a>
+                    </td>
+                    <td>128.0</td>
+                    <td>118.8</td>
+                    <td>+9.2</td>
+                </tr>
+                
+                <tr data-ortg="129.3" data-drtg="120.7" data-net="8.6">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/nh-ostrava.html" style="color:#4a8fd4;text-decoration:none">NH Ostrava</a>
+                    </td>
+                    <td>129.3</td>
+                    <td>120.7</td>
+                    <td>+8.6</td>
+                </tr>
+                
+                <tr data-ortg="117.0" data-drtg="111.8" data-net="5.2">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/pumpa-basket-brno.html" style="color:#4a8fd4;text-decoration:none">PUMPA Basket Brno</a>
+                    </td>
+                    <td>117.0</td>
+                    <td>111.8</td>
+                    <td>+5.2</td>
+                </tr>
+                
+                <tr data-ortg="114.4" data-drtg="115.2" data-net="-0.8">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/sluneta-usti-nad-labem.html" style="color:#4a8fd4;text-decoration:none">SLUNETA  Ústí nad Labem</a>
+                    </td>
+                    <td>114.4</td>
+                    <td>115.2</td>
+                    <td>-0.8</td>
+                </tr>
+                
+                <tr data-ortg="123.3" data-drtg="124.8" data-net="-1.5">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/usk-praha.html" style="color:#4a8fd4;text-decoration:none">USK Praha</a>
+                    </td>
+                    <td>123.3</td>
+                    <td>124.8</td>
+                    <td>-1.5</td>
+                </tr>
+                
+                <tr data-ortg="118.0" data-drtg="124.3" data-net="-6.3">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/bk-opava.html" style="color:#4a8fd4;text-decoration:none">BK Opava</a>
+                    </td>
+                    <td>118.0</td>
+                    <td>124.3</td>
+                    <td>-6.3</td>
+                </tr>
+                
+                <tr data-ortg="116.5" data-drtg="134.0" data-net="-17.5">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/bk-gapa-hradec-kralove.html" style="color:#4a8fd4;text-decoration:none">BK GAPA Hradec Králové</a>
+                    </td>
+                    <td>116.5</td>
+                    <td>134.0</td>
+                    <td>-17.5</td>
+                </tr>
+                
+                <tr data-ortg="113.0" data-drtg="135.0" data-net="-22.0">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/bk-loko-balimania-plzen.html" style="color:#4a8fd4;text-decoration:none">BK Loko BaliMania  Plzeň</a>
+                    </td>
+                    <td>113.0</td>
+                    <td>135.0</td>
+                    <td>-22.0</td>
+                </tr>
+                
+                <tr data-ortg="95.1" data-drtg="132.7" data-net="-37.6">
+                    <td style="color:#555;font-size:0.78rem"></td>
+                    <td>
+                        <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                    </td>
+                    <td>95.1</td>
+                    <td>132.7</td>
+                    <td>-37.6</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <hr class="section-divider">
+
+    <h2 style="font-size:1rem;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Nejlepší a nejhorší kombinace v lize</h2>
+
+    <div class="combo-tabs">
+        
+        <button class="combo-tab active" data-size="2">
+            Duo
+        </button>
+        
+        <button class="combo-tab" data-size="3">
+            Trio
+        </button>
+        
+        <button class="combo-tab" data-size="4">
+            Čtveřice
+        </button>
+        
+        <button class="combo-tab" data-size="5">
+            Pětka
+        </button>
+        
+    </div>
+
+    
+    <div class="combo-panel active" data-size="2">
+        <p class="min-note">Minimum minut: 20</p>
+        <div class="combo-best-worst">
+            <div>
+                <div class="combo-sub-title">Nejlepší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">J. Bohačík, M. Brown</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>92</td>
+                            <td>161.7</td>
+                            <td>89.8</td>
+                            <td data-tip="Stab. Net: +59.4 · váha dat: 52 % · prior: +45.8 · Surový Net: +71.9">
+                                <span class="positive">+59.4</span>
+                                <span class="raw-net">(+71.9)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">M. Brown, P. Samoura</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>55</td>
+                            <td>143.7</td>
+                            <td>83.0</td>
+                            <td data-tip="Stab. Net: +51.0 · váha dat: 39 % · prior: +44.7 · Surový Net: +60.7">
+                                <span class="positive">+51.0</span>
+                                <span class="raw-net">(+60.7)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">M. Brown, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>106</td>
+                            <td>148.4</td>
+                            <td>103.6</td>
+                            <td data-tip="Stab. Net: +46.8 · váha dat: 55 % · prior: +49.3 · Surový Net: +44.8">
+                                <span class="positive">+46.8</span>
+                                <span class="raw-net">(+44.8)</span>
+                                <span class="conf-badge conf-High">High</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">M. Brown, M. Kříž</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>69</td>
+                            <td>147.1</td>
+                            <td>102.2</td>
+                            <td data-tip="Stab. Net: +45.9 · váha dat: 45 % · prior: +46.7 · Surový Net: +44.9">
+                                <span class="positive">+45.9</span>
+                                <span class="raw-net">(+44.9)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">M. Brown, V. Hruban</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>63</td>
+                            <td>129.2</td>
+                            <td>88.9</td>
+                            <td data-tip="Stab. Net: +45.2 · váha dat: 43 % · prior: +48.8 · Surový Net: +40.3">
+                                <span class="positive">+45.2</span>
+                                <span class="raw-net">(+40.3)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <div class="combo-sub-title">Nejhorší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">J. Oupoh, M. Půlpán</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>28</td>
+                            <td>58.0</td>
+                            <td>175.0</td>
+                            <td data-tip="Stab. Net: -66.8 · váha dat: 25 % · prior: -50.2 · Surový Net: -117.0">
+                                <span class="negative">-66.8</span>
+                                <span class="raw-net">(-117.0)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Kojzar, V. Honomichl</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-loko-balimania-plzen.html" style="color:#4a8fd4;text-decoration:none">BK Loko BaliMania  Plzeň</a>
+                            </td>
+                            <td>21</td>
+                            <td>66.1</td>
+                            <td>145.5</td>
+                            <td data-tip="Stab. Net: -57.6 · váha dat: 20 % · prior: -52.2 · Surový Net: -79.4">
+                                <span class="negative">-57.6</span>
+                                <span class="raw-net">(-79.4)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">T. Dˇamico, V. Honomichl</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-loko-balimania-plzen.html" style="color:#4a8fd4;text-decoration:none">BK Loko BaliMania  Plzeň</a>
+                            </td>
+                            <td>25</td>
+                            <td>74.6</td>
+                            <td>149.2</td>
+                            <td data-tip="Stab. Net: -56.9 · váha dat: 23 % · prior: -51.7 · Surový Net: -74.6">
+                                <span class="negative">-56.9</span>
+                                <span class="raw-net">(-74.6)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">E. Garita, J. Oupoh</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>94</td>
+                            <td>87.5</td>
+                            <td>153.0</td>
+                            <td data-tip="Stab. Net: -56.9 · váha dat: 53 % · prior: -47.3 · Surový Net: -65.5">
+                                <span class="negative">-56.9</span>
+                                <span class="raw-net">(-65.5)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">C. Hinckson, J. Oupoh</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>23</td>
+                            <td>79.3</td>
+                            <td>167.7</td>
+                            <td data-tip="Stab. Net: -56.0 · váha dat: 21 % · prior: -47.2 · Surový Net: -88.4">
+                                <span class="negative">-56.0</span>
+                                <span class="raw-net">(-88.4)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="combo-panel" data-size="3">
+        <p class="min-note">Minimum minut: 15</p>
+        <div class="combo-best-worst">
+            <div>
+                <div class="combo-sub-title">Nejlepší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">J. Bohačík, M. Brown, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>68</td>
+                            <td>165.3</td>
+                            <td>87.7</td>
+                            <td data-tip="Stab. Net: +59.5 · váha dat: 44 % · prior: +45.1 · Surový Net: +77.6">
+                                <span class="positive">+59.5</span>
+                                <span class="raw-net">(+77.6)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Bohačík, M. Brown, P. Samoura</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>22</td>
+                            <td>150.8</td>
+                            <td>52.3</td>
+                            <td data-tip="Stab. Net: +53.6 · váha dat: 21 % · prior: +42.0 · Surový Net: +98.5">
+                                <span class="positive">+53.6</span>
+                                <span class="raw-net">(+98.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">M. Brown, P. Samoura, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>32</td>
+                            <td>155.3</td>
+                            <td>78.6</td>
+                            <td data-tip="Stab. Net: +53.2 · váha dat: 27 % · prior: +44.4 · Surový Net: +76.7">
+                                <span class="positive">+53.2</span>
+                                <span class="raw-net">(+76.7)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">F. Rylich, J. Bohačík, M. Brown</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>49</td>
+                            <td>169.1</td>
+                            <td>101.9</td>
+                            <td data-tip="Stab. Net: +52.9 · váha dat: 37 % · prior: +44.7 · Surový Net: +67.2">
+                                <span class="positive">+52.9</span>
+                                <span class="raw-net">(+67.2)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Bohačík, M. Brown, V. Hruban</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>16</td>
+                            <td>174.2</td>
+                            <td>82.8</td>
+                            <td data-tip="Stab. Net: +52.1 · váha dat: 16 % · prior: +44.7 · Surový Net: +91.4">
+                                <span class="positive">+52.1</span>
+                                <span class="raw-net">(+91.4)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <div class="combo-sub-title">Nejhorší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">E. Garita, J. Oupoh, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>48</td>
+                            <td>91.9</td>
+                            <td>183.7</td>
+                            <td data-tip="Stab. Net: -61.7 · váha dat: 36 % · prior: -44.7 · Surový Net: -91.8">
+                                <span class="negative">-61.7</span>
+                                <span class="raw-net">(-91.8)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, J. Oupoh, M. Půlpán</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>18</td>
+                            <td>61.3</td>
+                            <td>180.9</td>
+                            <td data-tip="Stab. Net: -61.0 · váha dat: 17 % · prior: -48.6 · Surový Net: -119.6">
+                                <span class="negative">-61.0</span>
+                                <span class="raw-net">(-119.6)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, J. Oupoh</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>55</td>
+                            <td>87.2</td>
+                            <td>156.0</td>
+                            <td data-tip="Stab. Net: -55.4 · váha dat: 39 % · prior: -46.7 · Surový Net: -68.8">
+                                <span class="negative">-55.4</span>
+                                <span class="raw-net">(-68.8)</span>
+                                <span class="conf-badge conf-Medium">Medium</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">A. Goga, J. Oupoh, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>16</td>
+                            <td>73.8</td>
+                            <td>204.1</td>
+                            <td data-tip="Stab. Net: -55.4 · váha dat: 16 % · prior: -41.3 · Surový Net: -130.3">
+                                <span class="negative">-55.4</span>
+                                <span class="raw-net">(-130.3)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, M. Půlpán</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>22</td>
+                            <td>56.1</td>
+                            <td>145.9</td>
+                            <td data-tip="Stab. Net: -54.0 · váha dat: 21 % · prior: -44.7 · Surový Net: -89.8">
+                                <span class="negative">-54.0</span>
+                                <span class="raw-net">(-89.8)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="combo-panel" data-size="4">
+        <p class="min-note">Minimum minut: 12</p>
+        <div class="combo-best-worst">
+            <div>
+                <div class="combo-sub-title">Nejlepší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">A. Lukeš, I. Davidson, R. Moffatt, Z. Key</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-kvis-pardubice.html" style="color:#4a8fd4;text-decoration:none">BK KVIS Pardubice</a>
+                            </td>
+                            <td>13</td>
+                            <td>249.7</td>
+                            <td>54.7</td>
+                            <td data-tip="Stab. Net: +55.8 · váha dat: 13 % · prior: +34.5 · Surový Net: +195.0">
+                                <span class="positive">+55.8</span>
+                                <span class="raw-net">(+195.0)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">F. Rylich, J. Bohačík, M. Brown, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>37</td>
+                            <td>175.0</td>
+                            <td>100.5</td>
+                            <td data-tip="Stab. Net: +53.5 · váha dat: 30 % · prior: +44.4 · Surový Net: +74.5">
+                                <span class="positive">+53.5</span>
+                                <span class="raw-net">(+74.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">A. Lukeš, I. Davidson, J. Tůma, R. Moffatt</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-kvis-pardubice.html" style="color:#4a8fd4;text-decoration:none">BK KVIS Pardubice</a>
+                            </td>
+                            <td>13</td>
+                            <td>259.5</td>
+                            <td>70.8</td>
+                            <td data-tip="Stab. Net: +53.0 · váha dat: 13 % · prior: +32.3 · Surový Net: +188.7">
+                                <span class="positive">+53.0</span>
+                                <span class="raw-net">(+188.7)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Mccollum, M. Brown, M. Kříž, V. Hruban</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>13</td>
+                            <td>183.6</td>
+                            <td>62.1</td>
+                            <td data-tip="Stab. Net: +52.7 · váha dat: 13 % · prior: +42.2 · Surový Net: +121.5">
+                                <span class="positive">+52.7</span>
+                                <span class="raw-net">(+121.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Bohačík, M. Brown, M. Kříž, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>29</td>
+                            <td>171.0</td>
+                            <td>91.9</td>
+                            <td data-tip="Stab. Net: +52.5 · váha dat: 25 % · prior: +43.4 · Surový Net: +79.1">
+                                <span class="positive">+52.5</span>
+                                <span class="raw-net">(+79.1)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <div class="combo-sub-title">Nejhorší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, J. Oupoh, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>29</td>
+                            <td>96.4</td>
+                            <td>175.4</td>
+                            <td data-tip="Stab. Net: -53.6 · váha dat: 25 % · prior: -44.9 · Surový Net: -79.0">
+                                <span class="negative">-53.6</span>
+                                <span class="raw-net">(-79.0)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, L. Autrey, M. Půlpán</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>12</td>
+                            <td>57.7</td>
+                            <td>169.2</td>
+                            <td data-tip="Stab. Net: -50.1 · váha dat: 12 % · prior: -41.4 · Surový Net: -111.5">
+                                <span class="negative">-50.1</span>
+                                <span class="raw-net">(-111.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, J. Oupoh, L. Autrey</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>33</td>
+                            <td>88.5</td>
+                            <td>149.4</td>
+                            <td data-tip="Stab. Net: -48.0 · váha dat: 28 % · prior: -43.0 · Surový Net: -60.9">
+                                <span class="negative">-48.0</span>
+                                <span class="raw-net">(-60.9)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">A. Goga, A. Kot, D. Žák, J. Hanzálek</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>17</td>
+                            <td>100.4</td>
+                            <td>198.5</td>
+                            <td data-tip="Stab. Net: -46.5 · váha dat: 17 % · prior: -36.2 · Surový Net: -98.1">
+                                <span class="negative">-46.5</span>
+                                <span class="raw-net">(-98.1)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">E. Garita, J. Oupoh, L. Autrey, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>27</td>
+                            <td>94.1</td>
+                            <td>153.6</td>
+                            <td data-tip="Stab. Net: -45.8 · váha dat: 24 % · prior: -41.4 · Surový Net: -59.5">
+                                <span class="negative">-45.8</span>
+                                <span class="raw-net">(-59.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="combo-panel" data-size="5">
+        <p class="min-note">Minimum minut: 10</p>
+        <div class="combo-best-worst">
+            <div>
+                <div class="combo-sub-title">Nejlepší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">F. Rylich, J. Bohačík, M. Brown, M. Kříž, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>18</td>
+                            <td>210.2</td>
+                            <td>109.6</td>
+                            <td data-tip="Stab. Net: +53.2 · váha dat: 17 % · prior: +43.2 · Surový Net: +100.6">
+                                <span class="positive">+53.2</span>
+                                <span class="raw-net">(+100.6)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Bryant , J. Tůma, L. Kovář, R. Moffatt, Z. Key</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-kvis-pardubice.html" style="color:#4a8fd4;text-decoration:none">BK KVIS Pardubice</a>
+                            </td>
+                            <td>31</td>
+                            <td>194.4</td>
+                            <td>113.9</td>
+                            <td data-tip="Stab. Net: +48.8 · váha dat: 27 % · prior: +37.3 · Surový Net: +80.5">
+                                <span class="positive">+48.8</span>
+                                <span class="raw-net">(+80.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">J. Bryant , K. Švrdlík, L. Kovář, R. Bonham, R. Moffatt</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-kvis-pardubice.html" style="color:#4a8fd4;text-decoration:none">BK KVIS Pardubice</a>
+                            </td>
+                            <td>10</td>
+                            <td>185.7</td>
+                            <td>46.1</td>
+                            <td data-tip="Stab. Net: +48.1 · váha dat: 11 % · prior: +37.3 · Surový Net: +139.6">
+                                <span class="positive">+48.1</span>
+                                <span class="raw-net">(+139.6)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">F. Rylich, J. Bohačík, M. Brown, N. Owusu-Anane, R. Segu</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/sk-slavia-praha-era-nbk.html" style="color:#4a8fd4;text-decoration:none">SK Slavia Praha ERA NBK</a>
+                            </td>
+                            <td>15</td>
+                            <td>157.3</td>
+                            <td>81.8</td>
+                            <td data-tip="Stab. Net: +46.5 · váha dat: 15 % · prior: +41.4 · Surový Net: +75.5">
+                                <span class="positive">+46.5</span>
+                                <span class="raw-net">(+75.5)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">L. Kovář, N. Stampley, R. Bonham, R. Moffatt, Z. Key</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-kvis-pardubice.html" style="color:#4a8fd4;text-decoration:none">BK KVIS Pardubice</a>
+                            </td>
+                            <td>24</td>
+                            <td>174.8</td>
+                            <td>103.8</td>
+                            <td data-tip="Stab. Net: +43.2 · váha dat: 22 % · prior: +35.4 · Surový Net: +71.0">
+                                <span class="positive">+43.2</span>
+                                <span class="raw-net">(+71.0)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <div class="combo-sub-title">Nejhorší</div>
+                <table class="combo-table">
+                    <thead>
+                        <tr>
+                            <th>Hráči</th>
+                            <th>Tým</th>
+                            <th data-tip="Počet odehraných minut v dané sestavě">Min</th>
+                            <th data-tip="Offensive Rating – vstřelené body na 100 possessions">ORTG</th>
+                            <th data-tip="Defensive Rating – inkasované body na 100 possessions; nižší = lepší">DRTG</th>
+                            <th data-tip="Stabilizovaný Net Rating – surový Net Rating přiblížený k prioru; v závorce surová hodnota; štítek = spolehlivost odhadu">Stab. Net</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td class="player-names">A. Goga, A. Williams, C. Hinckson, D. Žák, E. Garita</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>12</td>
+                            <td>66.2</td>
+                            <td>138.4</td>
+                            <td data-tip="Stab. Net: -42.5 · váha dat: 12 % · prior: -38.3 · Surový Net: -72.2">
+                                <span class="negative">-42.5</span>
+                                <span class="raw-net">(-72.2)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, J. Oupoh, L. Autrey, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>16</td>
+                            <td>111.6</td>
+                            <td>154.4</td>
+                            <td data-tip="Stab. Net: -42.4 · váha dat: 16 % · prior: -42.3 · Surový Net: -42.8">
+                                <span class="negative">-42.4</span>
+                                <span class="raw-net">(-42.8)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">A. Goga, D. Žák, E. Garita, L. Autrey, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>23</td>
+                            <td>75.2</td>
+                            <td>128.1</td>
+                            <td data-tip="Stab. Net: -41.1 · váha dat: 21 % · prior: -37.9 · Surový Net: -52.9">
+                                <span class="negative">-41.1</span>
+                                <span class="raw-net">(-52.9)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">A. Goga, A. Williams, D. Žák, E. Garita, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>14</td>
+                            <td>92.8</td>
+                            <td>147.9</td>
+                            <td data-tip="Stab. Net: -40.3 · váha dat: 14 % · prior: -37.9 · Surový Net: -55.1">
+                                <span class="negative">-40.3</span>
+                                <span class="raw-net">(-55.1)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="player-names">D. Žák, E. Garita, J. Hanzálek, L. Autrey, O. Šiška</td>
+                            <td style="font-size:0.75rem">
+                                <a href="ratings/bk-olomoucko.html" style="color:#4a8fd4;text-decoration:none">BK Olomoucko</a>
+                            </td>
+                            <td>21</td>
+                            <td>96.9</td>
+                            <td>145.2</td>
+                            <td data-tip="Stab. Net: -40.1 · váha dat: 20 % · prior: -38.1 · Surový Net: -48.3">
+                                <span class="negative">-40.1</span>
+                                <span class="raw-net">(-48.3)</span>
+                                <span class="conf-badge conf-Low">Low</span>
+                            </td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- ── Explanation ──────────────────────────────────────────────── -->
+    <div class="explain-box">
+        <h3>Co je Stabilizovaný Net Rating?</h3>
+        <p>
+            Surové statistiky lineupů jsou notoricky nespolehlivé – sestava s Net Ratingem +25 za 30 minut
+            mohla mít prostě štěstí. Stabilizovaný Net Rating kombinuje surová data s <em>priorem</em>
+            (postaveným na síle týmu a individuálním dopadu hráčů), aby poskytl spolehlivější odhad.
+            Čím více minut sestava odehraje dohromady, tím více věříme surovým číslům.
+        </p>
+
+        <h4>Vzorec</h4>
+        <div class="formula">Stab. Net = w × Surový Net + (1 − w) × Prior</div>
+        <div class="formula">váha w = minuty / (minuty + 85)</div>
+        <p style="margin-top:6px">
+            Při 85 minutách věříme surovým datům a prioru stejně (50/50).
+            Hodnota 85 je kalibrována pro délku NBL sezóny (NBA používá 300).
+        </p>
+
+        <h4>Prior</h4>
+        <p>
+            „Očekávaný" rating sestavy před pozorováním dat, sestavený z:
+        </p>
+        <ul>
+            <li>Celkového Net Ratingu týmu</li>
+            <li>On/Off Net Ratingu každého hráče v sestavě relativně k týmovému průměru</li>
+        </ul>
+        <p style="margin-top:6px">
+            Pokud pro některého hráče nejsou k dispozici on/off data (málo minut),
+            je použit pouze týmový Net Rating.
+        </p>
+
+        <h4>Proč stabilizovat?</h4>
+        <p>
+            Lineupová data mají extrémní rozptyl. Net Rating +30 za 20 minut je téměř jistě
+            štěstí, ne dovednost. Stabilizace přitahuje odlehlé hodnoty k realistickým
+            očekáváním a zároveň odměňuje skutečně silné výkony podložené dostatkem minut.
+        </p>
+
+        <h4>Úrovně spolehlivosti (Confidence)</h4>
+        <div class="conf-legend">
+            <span class="conf-badge conf-Low">Low</span> váha &lt; 35 % – dominuje prior
+            &ensp;
+            <span class="conf-badge conf-Medium">Medium</span> 35–55 %
+            &ensp;
+            <span class="conf-badge conf-High">High</span> 55–70 %
+            &ensp;
+            <span class="conf-badge conf-Very-High">Very High</span> &gt; 70 % – dominují data
+        </div>
+    </div>
+</div>
+
+<div id="th-tooltip"></div>
+<div id="cell-tooltip"></div>
+
+<script>
+// ── Team table: sort + net coloring ──────────────────────────────────────────
+(function () {
+    const table  = document.getElementById('team-table');
+    const tbody  = table.querySelector('tbody');
+
+    function applyTeamDecorations() {
+        tbody.querySelectorAll('tr').forEach((tr, i) => {
+            tr.cells[0].textContent = i + 1;
+            const net     = parseFloat(tr.dataset.net);
+            const netCell = tr.cells[4];
+            netCell.style.color      = net > 0 ? '#4caf50' : net < 0 ? '#ef5350' : '';
+            netCell.style.fontWeight = net !== 0 ? 'bold' : '';
+        });
+    }
+    applyTeamDecorations();
+
+    let sortKey = 'net', sortDir = 'desc';
+
+    table.querySelectorAll('thead th.sortable').forEach(th => {
+        th.addEventListener('click', () => {
+            const key = th.dataset.key;
+            if (sortKey === key) {
+                sortDir = sortDir === 'desc' ? 'asc' : 'desc';
+            } else {
+                sortKey = key;
+                sortDir = key === 'drtg' ? 'asc' : 'desc';
+            }
+            table.querySelectorAll('thead th.sortable').forEach(h =>
+                h.classList.remove('sort-asc', 'sort-desc'));
+            th.classList.add(sortDir === 'asc' ? 'sort-asc' : 'sort-desc');
+
+            const rows = [...tbody.querySelectorAll('tr')];
+            rows.sort((a, b) => {
+                const va = parseFloat(a.dataset[sortKey]) || 0;
+                const vb = parseFloat(b.dataset[sortKey]) || 0;
+                return sortDir === 'asc' ? va - vb : vb - va;
+            });
+            rows.forEach(r => tbody.appendChild(r));
+            applyTeamDecorations();
+        });
+    });
+})();
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+document.querySelectorAll('.combo-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const size = btn.dataset.size;
+        document.querySelectorAll('.combo-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.combo-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelector(`.combo-panel[data-size="${size}"]`).classList.add('active');
+    });
+});
+
+// ── Header tooltips ───────────────────────────────────────────────────────────
+const thTip = document.getElementById('th-tooltip');
+document.querySelectorAll('thead th[data-tip]').forEach(th => {
+    th.addEventListener('mouseenter', () => {
+        thTip.textContent = th.dataset.tip;
+        thTip.style.display = 'block';
+        const r = th.getBoundingClientRect();
+        const tw = thTip.offsetWidth;
+        let left = r.left + r.width / 2 - tw / 2;
+        left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+        thTip.style.left = left + 'px';
+        thTip.style.top = (r.bottom + 4) + 'px';
+    });
+    th.addEventListener('mouseleave', () => { thTip.style.display = 'none'; });
+});
+
+// ── Cell tooltips (net rating column) ────────────────────────────────────────
+const cellTip = document.getElementById('cell-tooltip');
+document.querySelectorAll('tbody td[data-tip]').forEach(td => {
+    td.addEventListener('mouseenter', e => {
+        cellTip.textContent = td.dataset.tip;
+        cellTip.style.display = 'block';
+    });
+    td.addEventListener('mousemove', e => {
+        let left = e.clientX + 14;
+        const tw = cellTip.offsetWidth;
+        if (left + tw > window.innerWidth - 8) left = e.clientX - tw - 14;
+        cellTip.style.left = left + 'px';
+        cellTip.style.top  = (e.clientY - 10) + 'px';
+    });
+    td.addEventListener('mouseleave', () => { cellTip.style.display = 'none'; });
+});
+</script>
+</body>
+</html>

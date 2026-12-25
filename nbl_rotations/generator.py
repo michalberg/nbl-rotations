@@ -797,6 +797,7 @@ def generate_site(games_data: list[dict]):
             "team2": game_json["team2"],
             "date": date,
             "date_formatted": _format_date(date),
+            "season": nav_season,
             "numOT": game_json.get("numOT", 0),
         })
         print(f"  Generated: game/{game_id}.html")
@@ -845,6 +846,7 @@ def generate_index(all_games_meta: list[dict]):
                 "team2": game_json["team2"],
                 "date": date,
                 "date_formatted": _format_date(date),
+                "season": _date_to_season(date),
                 "numOT": game_json.get("numOT", 0),
             })
         else:
@@ -856,6 +858,7 @@ def generate_index(all_games_meta: list[dict]):
                 "team2": {"name": g["team2"], "score": g["score2"]},
                 "date": date,
                 "date_formatted": _format_date(date),
+                "season": _date_to_season(date),
                 "numOT": 0,
             })
 
@@ -1486,12 +1489,12 @@ def generate_team_data(all_games_data: list[dict]):
     print(f"  Generated: {count} team data files")
 
 
-def generate_stats_pages(docs_path: Path | None = None):
-    """Generate player and team stats table pages from season_log.json."""
+def generate_stats_pages(season: str, docs_path: Path | None = None):
+    """Generate player and team stats table pages from the season log."""
     from .stats import load_season_log, compute_player_season_stats, compute_team_season_stats
 
     base = docs_path or DOCS_DIR
-    log = load_season_log(base)
+    log = load_season_log(base, season)
 
     if not log["players"] and not log["teams"]:
         print("  No season log data yet.")
@@ -1760,12 +1763,12 @@ def generate_stats_pages(docs_path: Path | None = None):
     print(f"  Generated: stats pages for {count} season(s)")
 
 
-def generate_leaderboard_pages(docs_path: Path | None = None):
-    """Generate player and team leaderboard pages from season_log.json."""
+def generate_leaderboard_pages(season: str, docs_path: Path | None = None):
+    """Generate player and team leaderboard pages from the season log."""
     from .stats import load_season_log, compute_player_season_stats, compute_team_season_stats
 
     base = docs_path or DOCS_DIR
-    log = load_season_log(base)
+    log = load_season_log(base, season)
 
     if not log["players"] and not log["teams"]:
         print("  No season log data for leaderboards.")
@@ -2133,23 +2136,20 @@ _MILESTONE_CATEGORIES = [
 ]
 
 
-def generate_milestones_page(docs_path: Path | None = None):
+def generate_milestones_page(season: str, docs_path: Path | None = None):
     """Generate expected milestones page."""
     base = docs_path or DOCS_DIR
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
 
-    log_path = base / "data" / "season_log.json"
+    log_path = base / "data" / f"season_log_{season}.json"
     if not log_path.exists():
-        print("  No season_log.json found for milestones page.")
+        print("  No season log found for milestones page.")
         return
 
     with open(log_path) as f:
         log = json.load(f)
 
     players = log.get("players", {})
-    all_dates = [g["date"] for p in players.values()
-                 for g in p.get("games", []) if g.get("date")]
-    season = _date_to_season(max(all_dates)) if all_dates else "2025-26"
 
     from .stats import _make_player_slug
 
@@ -2229,24 +2229,22 @@ def generate_milestones_page(docs_path: Path | None = None):
 _MIN_MINUTES: dict[int, int] = {2: 20, 3: 15, 4: 12, 5: 10}
 
 
-def generate_top_performances_page(docs_path: Path | None = None):
+def generate_top_performances_page(season: str, docs_path: Path | None = None):
     """Generate league-wide TOP5 performances per stat category + triple doubles."""
     base = docs_path or DOCS_DIR
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
 
-    log_path = base / "data" / "season_log.json"
+    log_path = base / "data" / f"season_log_{season}.json"
     if not log_path.exists():
-        print("  No season_log.json found for top performances page.")
+        print("  No season log found for top performances page.")
         return
 
     with open(log_path) as f:
         log = json.load(f)
 
     players = log.get("players", {})
-    all_dates = [g["date"] for p in players.values() for g in p.get("games", []) if g.get("date")]
-    if not all_dates:
+    if not players:
         return
-    season = _date_to_season(max(all_dates))
 
     SIMPLE_KEYS = [
         "pts", "q1", "q2", "q3", "q4",

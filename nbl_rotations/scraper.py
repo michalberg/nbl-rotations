@@ -56,15 +56,9 @@ def scrape_finished_games() -> list[dict]:
         score_link = row.find("a", href=re.compile(r"/zapas/\d+#tab-pane-one"))
         if not score_link:
             continue
-        score_bold = score_link.find("div", class_="font-weight-bold")
-        if not score_bold:
-            continue
-        score2 = int(score_bold.get_text(strip=True))
-        # Score1 is text before the div
-        score_text = score_link.get_text(strip=True)
-        score1_text = score_text.replace(str(score2), "", 1).strip()
+        # Two numbers in home/away order; the bold one is the winner, not a side
         try:
-            score1 = int(score1_text)
+            score1, score2 = (int(s) for s in score_link.stripped_strings)
         except ValueError:
             continue
 

@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP výkony 2026-27 | NBL Rotations</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .section-title {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 32px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #2a2a3e;
+        }
+        .section-title:first-child { margin-top: 8px; }
+        .perf-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 8px;
+        }
+        .perf-card-title {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .wrap { overflow-x: auto; }
+    </style>
+</head>
+<body>
+<nav class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+        <a href="../../index.html" class="nav-brand">NBL data</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="../../index.html" class="nav-link">Zápasy</a>
+            <a href="../../player/index.html" class="nav-link">Hráči</a>
+            <a href="../../stats/2026-27/players.html" class="nav-link">Statistiky hráčů</a>
+            <a href="../../leaderboard/2026-27/players.html" class="nav-link">TOP hráči</a>
+            <a href="../../stats/2026-27/teams.html" class="nav-link">Statistiky týmů</a>
+            <a href="../../leaderboard/2026-27/teams.html" class="nav-link">TOP týmy</a>
+            <a href="../../stats/2026-27/top_games.html" class="nav-link">TOP zápasy</a>
+            <a href="../../stats/2026-27/top_performances.html" class="nav-link active">TOP výkony</a>
+            <a href="../../stats/2026-27/milestones.html" class="nav-link">Milníky</a>
+            <a href="../../stats/2026-27/ratings.html" class="nav-link">Ratings</a>
+        </div>
+    </div>
+</nav>
+<script>
+(function() {
+    var btn = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function() {
+        var open = links.classList.toggle('open');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', function(e) {
+        if (!document.getElementById('site-nav').contains(e.target)) {
+            links.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+})();
+</script>
+<div class="container">
+    <h1>TOP výkony NBL 2026-27</h1>
+
+    <!-- Triple doubles -->
+    <div class="section-title">Triple doubles (1)</div>
+    
+    <div class="wrap">
+    <table class="records-table">
+        <thead><tr>
+            <th>#</th>
+            <th>Hráč</th>
+            <th>Tým</th>
+            <th>Statistiky</th>
+            <th>Zápas</th>
+            <th class="num">Datum</th>
+        </tr></thead>
+        <tbody>
+        
+        <tr>
+            <td class="label">1.</td>
+            <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-vojtech-sykora.html">Vojtěch Sýkora</a></td>
+            <td style="color:#888">Sršni Photomate Písek</td>
+            <td style="color:#ccc">Pts 12, Reb 13, Ast 12</td>
+            <td><a class="game-link" href="../../game/2943577.html">vs. SLUNETA  Ústí nad Labem <span class="game-score">107:98</span></a></td>
+            <td class="date">15.11.2026</td>
+        </tr>
+        
+        </tbody>
+    </table>
+    </div>
+    
+
+    <!-- Per-category TOP5 -->
+    
+    <div class="section-title">Skórování</div>
+    <div class="perf-grid">
+    
+    <div>
+        <div class="perf-card-title">Body</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-rhyjon-blackwell.html">Rhyjon Blackwell</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">37</td>
+                <td><a class="game-link" href="../../game/2910249.html">@ BK GAPA Hradec Králové <span class="game-score">95:111</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-kenneth-jamar-doucet.html">Kenneth Jamar Doucet</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">36</td>
+                <td><a class="game-link" href="../../game/2893123.html">vs. Sršni Photomate Písek <span class="game-score">105:89</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">34</td>
+                <td><a class="game-link" href="../../game/2910248.html">@ BK Opava <span class="game-score">77:88</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">34</td>
+                <td><a class="game-link" href="../../game/2947894.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">105:83</span></a></td>
+                <td class="date">22.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">32</td>
+                <td><a class="game-link" href="../../game/2943466.html">vs. BK KVIS Pardubice <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">PER</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">45</td>
+                <td><a class="game-link" href="../../game/2900134.html">vs. NH Ostrava <span class="game-score">119:109</span></a></td>
+                <td class="date">22.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-kenneth-jamar-doucet.html">Kenneth Jamar Doucet</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">43</td>
+                <td><a class="game-link" href="../../game/2893123.html">vs. Sršni Photomate Písek <span class="game-score">105:89</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-rhyjon-blackwell.html">Rhyjon Blackwell</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">42</td>
+                <td><a class="game-link" href="../../game/2910249.html">@ BK GAPA Hradec Králové <span class="game-score">95:111</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-marek-houska.html">Marek Houška</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">39</td>
+                <td><a class="game-link" href="../../game/2900036.html">@ BK GAPA Hradec Králové <span class="game-score">99:93</span></a></td>
+                <td class="date">10.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">37</td>
+                <td><a class="game-link" href="../../game/2947894.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">105:83</span></a></td>
+                <td class="date">22.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">1. čtvrtina</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-michael-christmas.html">Michael Christmas</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2938699.html">@ NH Ostrava <span class="game-score">82:85</span></a></td>
+                <td class="date">07.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2947894.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">105:83</span></a></td>
+                <td class="date">22.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-erik-timko.html">Erik Timko</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2892255.html">vs. PUMPA Basket Brno <span class="game-score">86:78</span></a></td>
+                <td class="date">30.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-robert-lee-bonham.html">Robert Lee Bonham</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2938698.html">vs. BK Opava <span class="game-score">99:80</span></a></td>
+                <td class="date">07.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-gapa-hradec-kralove-martin-roub.html">Martin Roub</a></td>
+                <td style="color:#666;font-size:0.78rem">BK GAPA Hradec Králové</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2890484.html">vs. BK KVIS Pardubice <span class="game-score">78:88</span></a></td>
+                <td class="date">26.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">2. čtvrtina</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-kenneth-jamar-doucet.html">Kenneth Jamar Doucet</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2960918.html">vs. PUMPA Basket Brno <span class="game-score">93:82</span></a></td>
+                <td class="date">22.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-michal-svoboda.html">Michal Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2900134.html">@ Sršni Photomate Písek <span class="game-score">119:109</span></a></td>
+                <td class="date">22.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-lukas-palyza.html">Lukáš Palyza</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2890470.html">@ BK Opava <span class="game-score">77:89</span></a></td>
+                <td class="date">19.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-lukas-palyza.html">Lukáš Palyza</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2953274.html">@ BK GAPA Hradec Králové <span class="game-score">85:101</span></a></td>
+                <td class="date">05.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-robert-lee-bonham.html">Robert Lee Bonham</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2892252.html">@ Sršni Photomate Písek <span class="game-score">82:92</span></a></td>
+                <td class="date">30.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">3. čtvrtina</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-vojtech-synacek.html">Vojtěch Synáček</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2890475.html">@ NH Ostrava <span class="game-score">85:76</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2910248.html">@ BK Opava <span class="game-score">77:88</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-milan-tomas-stranel.html">Milan Tomáš Stráněl</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2943466.html">vs. BK KVIS Pardubice <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/sk-slavia-praha-era-nbk-ronaldo-segu.html">Ronaldo Segu</a></td>
+                <td style="color:#666;font-size:0.78rem">SK Slavia Praha ERA NBK</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2910251.html">@ NH Ostrava <span class="game-score">91:79</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-michal-svoboda.html">Michal Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2922249.html">@ BK ARMEX ENERGY Děčín <span class="game-score">87:76</span></a></td>
+                <td class="date">24.10.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">4. čtvrtina</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-marek-houska.html">Marek Houška</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2900036.html">@ BK GAPA Hradec Králové <span class="game-score">99:93</span></a></td>
+                <td class="date">10.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-jaborri-mcghee.html">Jaborri Mcghee</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2893258.html">vs. PUMPA Basket Brno <span class="game-score">83:68</span></a></td>
+                <td class="date">04.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-troy-thomas-dˇamico.html">Troy Thomas Dˇamico</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2890478.html">@ SLUNETA  Ústí nad Labem <span class="game-score">115:74</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-erik-timko.html">Erik Timko</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2947652.html">vs. BK Opava <span class="game-score">90:89</span></a></td>
+                <td class="date">21.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-kenneth-jamar-doucet.html">Kenneth Jamar Doucet</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2893123.html">vs. Sršni Photomate Písek <span class="game-score">105:89</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">+/−</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-jamonda-roshawn-bryant.html">Jamonda Roshawn Bryant</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">+44</td>
+                <td><a class="game-link" href="../../game/2890474.html">@ BK Olomoucko <span class="game-score">54:100</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-robert-lee-bonham.html">Robert Lee Bonham</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">+42</td>
+                <td><a class="game-link" href="../../game/2890474.html">@ BK Olomoucko <span class="game-score">54:100</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-isaac-davidson.html">Isaac Davidson</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">+40</td>
+                <td><a class="game-link" href="../../game/2953273.html">vs. Sršni Photomate Písek <span class="game-score">111:74</span></a></td>
+                <td class="date">05.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/sk-slavia-praha-era-nbk-jaborri-mcghee.html">Jaborri Mcghee</a></td>
+                <td style="color:#666;font-size:0.78rem">SK Slavia Praha ERA NBK</td>
+                <td class="value num">+40</td>
+                <td><a class="game-link" href="../../game/2955455.html">vs. BK GAPA Hradec Králové <span class="game-score">95:53</span></a></td>
+                <td class="date">10.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-jaborri-mcghee.html">Jaborri Mcghee</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">+39</td>
+                <td><a class="game-link" href="../../game/2900135.html">vs. BK Olomoucko <span class="game-score">102:66</span></a></td>
+                <td class="date">11.10.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    </div>
+    
+    <div class="section-title">Doskoky</div>
+    <div class="perf-grid">
+    
+    <div>
+        <div class="perf-card-title">Doskoky celkem</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">18</td>
+                <td><a class="game-link" href="../../game/2890471.html">@ BK KVIS Pardubice <span class="game-score">85:79</span></a></td>
+                <td class="date">19.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-damon-edward-nicholas-jr.html">Damon Edward Nicholas Jr</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2945552.html">vs. SLUNETA  Ústí nad Labem <span class="game-score">79:82</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-jakub-kojzar.html">Jakub Kojzar</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2890479.html">vs. Sršni Photomate Písek <span class="game-score">81:88</span></a></td>
+                <td class="date">27.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-marius-grazulis.html">Marius Grazulis</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2945551.html">@ USK Praha <span class="game-score">98:84</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-andre-screen.html">Andre Screen</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2910251.html">vs. SK Slavia Praha ERA NBK <span class="game-score">91:79</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">Útočné doskoky</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">9</td>
+                <td><a class="game-link" href="../../game/2890471.html">@ BK KVIS Pardubice <span class="game-score">85:79</span></a></td>
+                <td class="date">19.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-damon-edward-nicholas-jr.html">Damon Edward Nicholas Jr</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">9</td>
+                <td><a class="game-link" href="../../game/2945552.html">vs. SLUNETA  Ústí nad Labem <span class="game-score">79:82</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-jakub-kojzar.html">Jakub Kojzar</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2890479.html">vs. Sršni Photomate Písek <span class="game-score">81:88</span></a></td>
+                <td class="date">27.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-andre-screen.html">Andre Screen</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2890475.html">vs. PUMPA Basket Brno <span class="game-score">85:76</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-chayce-polynice.html">Chayce Polynice</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2945552.html">@ BK Loko BaliMania  Plzeň <span class="game-score">79:82</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">Obranné doskoky</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-andre-screen.html">Andre Screen</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2959208.html">vs. Sršni Photomate Písek <span class="game-score">93:83</span></a></td>
+                <td class="date">19.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-marek-houska.html">Marek Houška</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2938700.html">vs. SLUNETA  Ústí nad Labem <span class="game-score">92:66</span></a></td>
+                <td class="date">07.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-marek-houska.html">Marek Houška</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2941615.html">vs. BK KVIS Pardubice <span class="game-score">75:81</span></a></td>
+                <td class="date">11.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-gapa-hradec-kralove-brion-jamar-mclaurin.html">Brion Jamar Mclaurin</a></td>
+                <td style="color:#666;font-size:0.78rem">BK GAPA Hradec Králové</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2953274.html">vs. NH Ostrava <span class="game-score">85:101</span></a></td>
+                <td class="date">05.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-jan-sterba.html">Jan Štěrba</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2890477.html">vs. USK Praha <span class="game-score">74:57</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    </div>
+    
+    <div class="section-title">Ostatní statistiky</div>
+    <div class="perf-grid">
+    
+    <div>
+        <div class="perf-card-title">Asistence</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-viktor-pulpan.html">Viktor Půlpán</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2947450.html">@ SK Slavia Praha ERA NBK <span class="game-score">87:83</span></a></td>
+                <td class="date">21.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-vojtech-sykora.html">Vojtěch Sýkora</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2943577.html">vs. SLUNETA  Ústí nad Labem <span class="game-score">107:98</span></a></td>
+                <td class="date">15.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-michal-svojanovsky.html">Michal Svojanovský</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2890468.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">79:109</span></a></td>
+                <td class="date">17.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-radovan-kouril.html">Radovan Kouřil</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2900037.html">@ USK Praha <span class="game-score">88:97</span></a></td>
+                <td class="date">10.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-radovan-kouril.html">Radovan Kouřil</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2943465.html">@ NH Ostrava <span class="game-score">77:72</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">Zisky</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-jamonda-roshawn-bryant.html">Jamonda Roshawn Bryant</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">8</td>
+                <td><a class="game-link" href="../../game/2890474.html">@ BK Olomoucko <span class="game-score">54:100</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-kobe-langley.html">Kobe Langley</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2893258.html">vs. PUMPA Basket Brno <span class="game-score">83:68</span></a></td>
+                <td class="date">04.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-xavier-johnson.html">Xavier Johnson</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">6</td>
+                <td><a class="game-link" href="../../game/2953278.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">99:79</span></a></td>
+                <td class="date">05.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-jan-svandrlik.html">Jan Švandrlík</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">6</td>
+                <td><a class="game-link" href="../../game/2890470.html">vs. NH Ostrava <span class="game-score">77:89</span></a></td>
+                <td class="date">19.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-robert-lee-bonham.html">Robert Lee Bonham</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">6</td>
+                <td><a class="game-link" href="../../game/2943466.html">@ PUMPA Basket Brno <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">Bloky</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-zed-jackson-key.html">Zed Jackson Key</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">5</td>
+                <td><a class="game-link" href="../../game/2910250.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">79:82</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-elijah-s-muhammad.html">Elijah S Muhammad</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">5</td>
+                <td><a class="game-link" href="../../game/2956214.html">vs. BK Opava <span class="game-score">85:72</span></a></td>
+                <td class="date">13.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-elijah-kole-tucker.html">Elijah Kole Tucker</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">4</td>
+                <td><a class="game-link" href="../../game/2932742.html">vs. BK GAPA Hradec Králové <span class="game-score">83:75</span></a></td>
+                <td class="date">01.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-andre-screen.html">Andre Screen</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">4</td>
+                <td><a class="game-link" href="../../game/2910251.html">vs. SK Slavia Praha ERA NBK <span class="game-score">91:79</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-zed-jackson-key.html">Zed Jackson Key</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">4</td>
+                <td><a class="game-link" href="../../game/2923364.html">@ SLUNETA  Ústí nad Labem <span class="game-score">64:83</span></a></td>
+                <td class="date">25.10.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">Ztráty</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-michal-svojanovsky.html">Michal Svojanovský</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">8</td>
+                <td><a class="game-link" href="../../game/2890479.html">vs. Sršni Photomate Písek <span class="game-score">81:88</span></a></td>
+                <td class="date">27.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-viktor-pulpan.html">Viktor Půlpán</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">8</td>
+                <td><a class="game-link" href="../../game/2890471.html">@ BK KVIS Pardubice <span class="game-score">85:79</span></a></td>
+                <td class="date">19.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-gapa-hradec-kralove-xavion-brown.html">Xavion Brown</a></td>
+                <td style="color:#666;font-size:0.78rem">BK GAPA Hradec Králové</td>
+                <td class="value num">8</td>
+                <td><a class="game-link" href="../../game/2890472.html">@ BK Olomoucko <span class="game-score">81:93</span></a></td>
+                <td class="date">20.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-petr-krivanek.html">Petr Křivánek</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2943466.html">vs. BK KVIS Pardubice <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-olomoucko-asa-williams.html">Asa Williams</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Olomoucko</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2890474.html">vs. BK KVIS Pardubice <span class="game-score">54:100</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    </div>
+    
+    <div class="section-title">Střelba</div>
+    <div class="perf-grid">
+    
+    <div>
+        <div class="perf-card-title">FGM</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2910248.html">@ BK Opava <span class="game-score">77:88</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2943466.html">vs. BK KVIS Pardubice <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-gapa-hradec-kralove-marco-sinik.html">Marco Šinik</a></td>
+                <td style="color:#666;font-size:0.78rem">BK GAPA Hradec Králové</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2900036.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">99:93</span></a></td>
+                <td class="date">10.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-erik-timko.html">Erik Timko</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2947652.html">vs. BK Opava <span class="game-score">90:89</span></a></td>
+                <td class="date">21.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-kenneth-jamar-doucet.html">Kenneth Jamar Doucet</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2893123.html">vs. Sršni Photomate Písek <span class="game-score">105:89</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">FGA</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-robert-lee-bonham.html">Robert Lee Bonham</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">22</td>
+                <td><a class="game-link" href="../../game/2943466.html">@ PUMPA Basket Brno <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jaden-dewar-edwards.html">Jaden Dewar Edwards</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">22</td>
+                <td><a class="game-link" href="../../game/2927620.html">vs. Sršni Photomate Písek <span class="game-score">82:95</span></a></td>
+                <td class="date">28.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-michael-christmas.html">Michael Christmas</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">21</td>
+                <td><a class="game-link" href="../../game/2938699.html">@ NH Ostrava <span class="game-score">82:85</span></a></td>
+                <td class="date">07.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-gapa-hradec-kralove-marco-sinik.html">Marco Šinik</a></td>
+                <td style="color:#666;font-size:0.78rem">BK GAPA Hradec Králové</td>
+                <td class="value num">21</td>
+                <td><a class="game-link" href="../../game/2900036.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">99:93</span></a></td>
+                <td class="date">10.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-jamonda-roshawn-bryant.html">Jamonda Roshawn Bryant</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">20</td>
+                <td><a class="game-link" href="../../game/2959209.html">vs. SK Slavia Praha ERA NBK <span class="game-score">76:71</span></a></td>
+                <td class="date">19.12.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">2PM</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">12</td>
+                <td><a class="game-link" href="../../game/2910248.html">@ BK Opava <span class="game-score">77:88</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-simon-pursl.html">Šimon Puršl</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2893124.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">92:82</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2943466.html">vs. BK KVIS Pardubice <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-niels-lane.html">Niels Lane</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2958888.html">@ BK Olomoucko <span class="game-score">69:87</span></a></td>
+                <td class="date">17.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2932740.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">99:84</span></a></td>
+                <td class="date">01.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">2PA</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-niels-lane.html">Niels Lane</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2958888.html">@ BK Olomoucko <span class="game-score">69:87</span></a></td>
+                <td class="date">17.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2910248.html">@ BK Opava <span class="game-score">77:88</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-damon-edward-nicholas-jr.html">Damon Edward Nicholas Jr</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2909042.html">@ BK Olomoucko <span class="game-score">72:81</span></a></td>
+                <td class="date">16.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-marius-grazulis.html">Marius Grazulis</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2892255.html">vs. PUMPA Basket Brno <span class="game-score">86:78</span></a></td>
+                <td class="date">30.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-alex-lomax.html">Alex Lomax</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2959208.html">vs. Sršni Photomate Písek <span class="game-score">93:83</span></a></td>
+                <td class="date">19.12.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">3PM</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-troy-thomas-dˇamico.html">Troy Thomas Dˇamico</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">8</td>
+                <td><a class="game-link" href="../../game/2953278.html">@ USK Praha <span class="game-score">99:79</span></a></td>
+                <td class="date">05.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-tomas-kyzlink.html">Tomáš Kyzlink</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2945551.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">98:84</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-lukas-palyza.html">Lukáš Palyza</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2931565.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">82:64</span></a></td>
+                <td class="date">31.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-michal-svoboda.html">Michal Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2945550.html">@ PUMPA Basket Brno <span class="game-score">90:98</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-michal-svoboda.html">Michal Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">7</td>
+                <td><a class="game-link" href="../../game/2947653.html">vs. BK Olomoucko <span class="game-score">100:78</span></a></td>
+                <td class="date">21.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">3PA</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-troy-thomas-dˇamico.html">Troy Thomas Dˇamico</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">16</td>
+                <td><a class="game-link" href="../../game/2953278.html">@ USK Praha <span class="game-score">99:79</span></a></td>
+                <td class="date">05.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-robert-lee-bonham.html">Robert Lee Bonham</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2910250.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">79:82</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-michal-svoboda.html">Michal Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">14</td>
+                <td><a class="game-link" href="../../game/2947653.html">vs. BK Olomoucko <span class="game-score">100:78</span></a></td>
+                <td class="date">21.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-frantisek-vana.html">František Váňa</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2890468.html">vs. BK ARMEX ENERGY Děčín <span class="game-score">79:109</span></a></td>
+                <td class="date">17.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/nh-ostrava-michal-svoboda.html">Michal Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">NH Ostrava</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2945550.html">@ PUMPA Basket Brno <span class="game-score">90:98</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">FTM</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-rhyjon-blackwell.html">Rhyjon Blackwell</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2910249.html">@ BK GAPA Hradec Králové <span class="game-score">95:111</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-vojtech-synacek.html">Vojtěch Synáček</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2890482.html">vs. SK Slavia Praha ERA NBK <span class="game-score">96:108</span></a></td>
+                <td class="date">26.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-kvis-pardubice-jamonda-roshawn-bryant.html">Jamonda Roshawn Bryant</a></td>
+                <td style="color:#666;font-size:0.78rem">BK KVIS Pardubice</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2959209.html">vs. SK Slavia Praha ERA NBK <span class="game-score">76:71</span></a></td>
+                <td class="date">19.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">11</td>
+                <td><a class="game-link" href="../../game/2947894.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">105:83</span></a></td>
+                <td class="date">22.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-erik-timko.html">Erik Timko</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">10</td>
+                <td><a class="game-link" href="../../game/2936752.html">@ SK Slavia Praha ERA NBK <span class="game-score">89:78</span></a></td>
+                <td class="date">04.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">FTA</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-rhyjon-blackwell.html">Rhyjon Blackwell</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2910249.html">@ BK GAPA Hradec Králové <span class="game-score">95:111</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">15</td>
+                <td><a class="game-link" href="../../game/2910248.html">@ BK Opava <span class="game-score">77:88</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-ondrej-svec.html">Ondřej Švec</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2890469.html">vs. SK Slavia Praha ERA NBK <span class="game-score">80:88</span></a></td>
+                <td class="date">19.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-ethan-maxwell-chargois.html">Ethan Maxwell Chargois</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2932742.html">vs. BK GAPA Hradec Králové <span class="game-score">83:75</span></a></td>
+                <td class="date">01.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">13</td>
+                <td><a class="game-link" href="../../game/2936753.html">vs. BK Olomoucko <span class="game-score">81:76</span></a></td>
+                <td class="date">04.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    </div>
+    
+    <div class="section-title">Úspěšnost střelby</div>
+    <div class="perf-grid">
+    
+    <div>
+        <div class="perf-card-title">FG% (min 10)</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-simon-pursl.html">Šimon Puršl</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">91.7% (11/12)</td>
+                <td><a class="game-link" href="../../game/2893124.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">92:82</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">90.0% (9/10)</td>
+                <td><a class="game-link" href="../../game/2890473.html">vs. BK GAPA Hradec Králové <span class="game-score">111:87</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">83.3% (10/12)</td>
+                <td><a class="game-link" href="../../game/2945549.html">@ BK GAPA Hradec Králové <span class="game-score">53:84</span></a></td>
+                <td class="date">18.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-rhyjon-blackwell.html">Rhyjon Blackwell</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">81.8% (9/11)</td>
+                <td><a class="game-link" href="../../game/2910249.html">@ BK GAPA Hradec Králové <span class="game-score">95:111</span></a></td>
+                <td class="date">17.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-olomoucko-ethan-elijah-garita.html">Ethan Elijah Garita</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Olomoucko</td>
+                <td class="value num">81.8% (9/11)</td>
+                <td><a class="game-link" href="../../game/2890472.html">vs. BK GAPA Hradec Králové <span class="game-score">81:93</span></a></td>
+                <td class="date">20.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">2P% (min 10)</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-simon-pursl.html">Šimon Puršl</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">91.7% (11/12)</td>
+                <td><a class="game-link" href="../../game/2893124.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">92:82</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/srsni-photomate-pisek-martin-svoboda.html">Martin Svoboda</a></td>
+                <td style="color:#666;font-size:0.78rem">Sršni Photomate Písek</td>
+                <td class="value num">90.9% (10/11)</td>
+                <td><a class="game-link" href="../../game/2947894.html">vs. BK Loko BaliMania  Plzeň <span class="game-score">105:83</span></a></td>
+                <td class="date">22.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/pumpa-basket-brno-jermaine-ballisager-webb.html">Jermaine Ballisager Webb</a></td>
+                <td style="color:#666;font-size:0.78rem">PUMPA Basket Brno</td>
+                <td class="value num">84.6% (11/13)</td>
+                <td><a class="game-link" href="../../game/2943466.html">vs. BK KVIS Pardubice <span class="game-score">108:109</span></a></td>
+                <td class="date">14.11.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/sluneta-usti-nad-labem-jaborri-mcghee.html">Jaborri Mcghee</a></td>
+                <td style="color:#666;font-size:0.78rem">SLUNETA  Ústí nad Labem</td>
+                <td class="value num">81.8% (9/11)</td>
+                <td><a class="game-link" href="../../game/2892256.html">vs. BK Opava <span class="game-score">86:76</span></a></td>
+                <td class="date">30.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-olomoucko-ethan-elijah-garita.html">Ethan Elijah Garita</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Olomoucko</td>
+                <td class="value num">81.8% (9/11)</td>
+                <td><a class="game-link" href="../../game/2890472.html">vs. BK GAPA Hradec Králové <span class="game-score">81:93</span></a></td>
+                <td class="date">20.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">3P% (min 5)</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/usk-praha-tomas-kyzlink.html">Tomáš Kyzlink</a></td>
+                <td style="color:#666;font-size:0.78rem">USK Praha</td>
+                <td class="value num">100.0% (5/5)</td>
+                <td><a class="game-link" href="../../game/2931566.html">vs. BK KVIS Pardubice <span class="game-score">85:102</span></a></td>
+                <td class="date">31.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/sk-slavia-praha-era-nbk-javian-mccollum.html">Javian Mccollum</a></td>
+                <td style="color:#666;font-size:0.78rem">SK Slavia Praha ERA NBK</td>
+                <td class="value num">83.3% (5/6)</td>
+                <td><a class="game-link" href="../../game/2931311.html">@ BK Opava <span class="game-score">96:121</span></a></td>
+                <td class="date">30.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-opava-jan-svandrlik.html">Jan Švandrlík</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Opava</td>
+                <td class="value num">83.3% (5/6)</td>
+                <td><a class="game-link" href="../../game/2959211.html">vs. USK Praha <span class="game-score">83:94</span></a></td>
+                <td class="date">19.12.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/sk-slavia-praha-era-nbk-martin-kriz.html">Martin Kříž</a></td>
+                <td style="color:#666;font-size:0.78rem">SK Slavia Praha ERA NBK</td>
+                <td class="value num">80.0% (4/5)</td>
+                <td><a class="game-link" href="../../game/2890482.html">@ PUMPA Basket Brno <span class="game-score">96:108</span></a></td>
+                <td class="date">26.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/sk-slavia-praha-era-nbk-travis-harper-ii.html">Travis Harper Ii</a></td>
+                <td style="color:#666;font-size:0.78rem">SK Slavia Praha ERA NBK</td>
+                <td class="value num">80.0% (4/5)</td>
+                <td><a class="game-link" href="../../game/2932741.html">@ SLUNETA  Ústí nad Labem <span class="game-score">89:91</span></a></td>
+                <td class="date">01.11.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    <div>
+        <div class="perf-card-title">FT% (min 5)</div>
+        <div class="wrap">
+        <table class="records-table">
+            <thead><tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Tým</th>
+                <th class="num">Max</th>
+                <th>Zápas</th>
+                <th class="num">Datum</th>
+            </tr></thead>
+            <tbody>
+            
+            <tr>
+                <td class="label">1.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-troy-thomas-dˇamico.html">Troy Thomas Dˇamico</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">100.0% (5/5)</td>
+                <td><a class="game-link" href="../../game/2893124.html">@ BK Opava <span class="game-score">92:82</span></a></td>
+                <td class="date">03.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">2.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-troy-thomas-dˇamico.html">Troy Thomas Dˇamico</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">100.0% (6/6)</td>
+                <td><a class="game-link" href="../../game/2909042.html">@ BK Olomoucko <span class="game-score">72:81</span></a></td>
+                <td class="date">16.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">3.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-juraj-palenik.html">Juraj Palenik</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">100.0% (5/5)</td>
+                <td><a class="game-link" href="../../game/2892257.html">vs. USK Praha <span class="game-score">81:84</span></a></td>
+                <td class="date">30.09.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">4.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-loko-balimania-plzen-juraj-palenik.html">Juraj Palenik</a></td>
+                <td style="color:#666;font-size:0.78rem">BK Loko BaliMania  Plzeň</td>
+                <td class="value num">100.0% (5/5)</td>
+                <td><a class="game-link" href="../../game/2927622.html">@ BK KVIS Pardubice <span class="game-score">98:74</span></a></td>
+                <td class="date">28.10.2026</td>
+            </tr>
+            
+            <tr>
+                <td class="label">5.</td>
+                <td><a class="game-link" href="../../player/2026-27/bk-armex-energy-decin-erik-timko.html">Erik Timko</a></td>
+                <td style="color:#666;font-size:0.78rem">BK ARMEX ENERGY Děčín</td>
+                <td class="value num">100.0% (5/5)</td>
+                <td><a class="game-link" href="../../game/2890477.html">vs. USK Praha <span class="game-score">74:57</span></a></td>
+                <td class="date">23.09.2026</td>
+            </tr>
+            
+            </tbody>
+        </table>
+        </div>
+    </div>
+    
+    </div>
+    
+
+</div>
+</body>
+</html>

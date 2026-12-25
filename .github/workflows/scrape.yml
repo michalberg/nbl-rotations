@@ -2,7 +2,7 @@ name: Scrape & Generate
 
 on:
   schedule:
-    # Sezóna: září–květen, český čas 18:00–24:00
+    # Sezóna: září–červen, český čas 18:00–24:00
     # Zimní čas (CET, UTC+1): říjen–březen
     - cron: '0 17 * 10-12,1-3 *'
     - cron: '*/15 18-19 * 10-12,1-3 *'
@@ -11,6 +11,8 @@ on:
     - cron: '0 16 * 4-6,9 *'
     - cron: '*/15 17-18 * 4-6,9 *'
     - cron: '0 19-22 * 4-6,9 *'
+    # Léto: jen udržovací běh, GitHub vypíná plánované workflow po 60 dnech bez commitu
+    - cron: '0 6 1,15 7-8 *'
   workflow_dispatch: # Ruční spuštění z GitHubu
 
 jobs:
@@ -18,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
 
     steps:
       - uses: actions/checkout@v4
@@ -40,3 +43,10 @@ jobs:
           git diff --staged --quiet || git commit -m "Update games $(date -u +%Y-%m-%d)"
           git pull --rebase origin master
           git push
+
+      # Opětovné zapnutí vynuluje 60denní lhůtu, po které GitHub workflow vypíná
+      - name: Keep schedule alive
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/scrape.yml/enable"
