@@ -55,6 +55,8 @@ Web nbl.basketball odmítá požadavky ze serverů GitHubu (403). Rozpis proto s
 
 U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z dat FIBA LiveStats. Když je rozpis starší než 4 dny, běh skončí chybou.
 
+Záznam FIBA LiveStats se někdy přeruší před koncem zápasu. Takový zápas má na své stránce upozornění a správný konečný výsledek, ale do sezónních statistik se nepočítá. Prvních 14 dnů se při každém běhu kontroluje, jestli FIBA data doplnila, a pak se zápas přepočítá.
+
 ## Struktura
 
 ```

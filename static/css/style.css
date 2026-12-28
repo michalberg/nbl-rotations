@@ -431,6 +431,14 @@ h1 {
 }
 
 /* Mobile warning */
+.data-warning {
+    text-align: center;
+    color: #c0a050;
+    font-size: 0.9rem;
+    max-width: 640px;
+    margin: 0 auto 30px;
+}
+
 .mobile-warning {
     display: none;
     text-align: center;

@@ -147,6 +147,9 @@ def calculate_rotations(game: GameData) -> dict[int, list[PlayerRotation]]:
 
         # Close any open stints at end of game
         game_end = _period_end_seconds(game.num_periods)
+        last_time = max((parse_time_to_seconds(e.game_time, e.period) for e in game.events), default=0.0)
+        if last_time < _period_end_seconds(4):
+            game_end = last_time  # the feed broke off, nobody knows who played on
         team_score, opp_score = _current_score_for_team(
             game.final_score1, game.final_score2, tno
         )

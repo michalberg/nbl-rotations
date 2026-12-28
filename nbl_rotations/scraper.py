@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from .fetcher import fetch_if_finished
+from .fetcher import fetch_game, fetch_if_finished, is_complete
 
 # nbl.basketball returns 403 to GitHub runners, so a Czech hosting downloads the
 # schedule for us (hosting/nbl-rozpis.php)
@@ -17,6 +17,9 @@ SCHEDULE_URL = "https://michalberg.savana-hosting.cz/nbl-rozpis.php"
 MAX_SCHEDULE_AGE = timedelta(days=4)
 PRAGUE = ZoneInfo("Europe/Prague")
 GAMES_JSON = Path(__file__).parent.parent / "games.json"
+GAME_DATA_DIR = Path(__file__).parent.parent / "docs" / "data"
+# How long to keep asking LiveStats for the rest of a game that broke off
+RETRY_WINDOW = timedelta(days=14)
 
 
 def fetch_schedule() -> list[dict]:
@@ -76,6 +79,22 @@ def find_finished_games(schedule: list[dict], known_ids: set[str]) -> list[dict]
             "score2": score[1],
         })
     return games
+
+
+def find_repaired_games(games: list[dict]) -> list[dict]:
+    """Return recent games published as incomplete whose data are complete by now."""
+    oldest = (datetime.now(PRAGUE) - RETRY_WINDOW).date().isoformat()
+    repaired = []
+    for g in games:
+        path = GAME_DATA_DIR / f"{g['game_id']}.json"
+        if g["date"] < oldest or not path.exists():
+            continue
+        with open(path) as f:
+            if "incomplete" not in json.load(f):
+                continue
+        if is_complete(fetch_game(g["game_id"])):
+            repaired.append(g)
+    return repaired
 
 
 def load_games_json() -> list[dict]:

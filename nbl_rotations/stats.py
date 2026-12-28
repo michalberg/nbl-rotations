@@ -18,13 +18,17 @@ _TEAM_STAT_KEYS = [
 ]
 
 
+def empty_season_log() -> dict:
+    return {"processed_games": [], "game_meta": {}, "players": {}, "teams": {}}
+
+
 def load_season_log(docs_path: Path, season: str) -> dict:
     """Load season_log_{season}.json, or return empty structure if it doesn't exist."""
     path = docs_path / SEASON_LOG_PATH.format(season=season)
     if path.exists():
         with open(path) as f:
             return json.load(f)
-    return {"processed_games": [], "game_meta": {}, "players": {}, "teams": {}}
+    return empty_season_log()
 
 
 def save_season_log(log: dict, docs_path: Path, season: str) -> None:

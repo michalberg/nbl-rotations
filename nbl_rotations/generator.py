@@ -9,6 +9,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+from .fetcher import is_complete, last_event
 from .parser import GameData, Player, parse_time_to_seconds
 from .rotations import PlayerRotation
 from .ratings import PlayerRating
@@ -534,6 +535,24 @@ def build_game_json(
         "scoreTimeline": score_timeline,
         "teamShotStats": team_shot_stats,
     }
+
+
+def apply_result(game_json: dict, raw: dict, meta: dict | None) -> None:
+    """Use the official result and mark games whose LiveStats data end early.
+
+    Such games keep their page, but are left out of all season statistics.
+    """
+    teams = (game_json["team1"], game_json["team2"])
+    if not is_complete(raw):
+        last = last_event(raw)
+        game_json["incomplete"] = {
+            "period": last["period"] if last else 1,
+            "clock": last["clock"] if last else "10:00",
+        }
+        for team in teams:
+            team["recordedScore"] = team["score"]
+    if meta:
+        teams[0]["score"], teams[1]["score"] = meta["score1"], meta["score2"]
 
 
 def _build_score_timeline(game: GameData) -> list[dict]:

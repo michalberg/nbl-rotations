@@ -8,16 +8,42 @@ import requests
 
 LIVESTATS_URL = "https://www.fibalivestats.com/data/{game_id}/data.json"
 CACHE_DIR = Path(__file__).parent.parent / "cache"
+REGULATION_SECONDS = 4 * 600
+
+
+def last_event(raw: dict) -> dict | None:
+    """Return the latest play-by-play event: elapsed seconds, period, clock, score."""
+    last = None
+    for e in raw.get("pbp", []):
+        minutes, seconds = e["gt"].split(":")
+        left = int(minutes) * 60 + int(seconds)
+        # LiveStats numbers overtimes from 1 again
+        if e.get("periodType") == "OVERTIME":
+            elapsed = REGULATION_SECONDS + 300 - left
+        else:
+            elapsed = e["period"] * 600 - left
+        key = (elapsed, e.get("actionNumber", 0))
+        if last is None or key > last["key"]:
+            last = {"key": key, "elapsed": elapsed, "period": e["period"], "clock": e["gt"]}
+    return last
+
+
+def is_complete(raw: dict) -> bool:
+    """False if the LiveStats feed broke off before the end of regulation."""
+    last = last_event(raw)
+    return last is not None and last["elapsed"] >= REGULATION_SECONDS
 
 
 def fetch_game(game_id: str) -> dict:
-    """Fetch game data, using cache if available."""
+    """Fetch game data, using cache if it holds a complete game."""
     CACHE_DIR.mkdir(exist_ok=True)
     cache_path = CACHE_DIR / f"{game_id}.json"
 
     if cache_path.exists():
         with open(cache_path) as f:
-            return json.load(f)
+            cached = json.load(f)
+        if is_complete(cached):
+            return cached
 
     url = LIVESTATS_URL.format(game_id=game_id)
     resp = requests.get(url, timeout=30)

@@ -10,7 +10,7 @@ from nbl_rotations.parser import parse_game
 from nbl_rotations.rotations import calculate_rotations
 from nbl_rotations.ratings import calculate_player_ratings
 from nbl_rotations.generator import (
-    build_game_json, generate_site, generate_index,
+    build_game_json, apply_result, generate_site, generate_index,
     generate_player_pages, generate_team_data,
     generate_stats_pages, generate_leaderboard_pages,
     generate_top_games_page, generate_milestones_page,
@@ -19,14 +19,18 @@ from nbl_rotations.generator import (
     unify_player_names,
     _date_to_season as date_to_season,
 )
-from nbl_rotations.stats import load_season_log, update_season_log, save_season_log
+from nbl_rotations.stats import empty_season_log, update_season_log, save_season_log
 from nbl_rotations.scraper import (
-    fetch_schedule, find_finished_games, load_games_json, update_games,
+    fetch_schedule, find_finished_games, find_repaired_games,
+    load_games_json, update_games,
 )
 
 
-def process_game(game_id: str, date: str | None = None) -> dict:
-    """Fetch, parse, and process a single game. Returns game JSON data."""
+def process_game(game_id: str, meta: dict | None = None) -> dict:
+    """Fetch, parse, and process a single game. Returns game JSON data.
+
+    meta is the games.json entry with the date and the official result.
+    """
     print(f"Processing game {game_id}...")
 
     print(f"  Fetching data...")
@@ -68,9 +72,11 @@ def process_game(game_id: str, date: str | None = None) -> dict:
     print(f"  Building JSON...")
     game_json = build_game_json(game, rotations, ratings)
 
-    # Attach date metadata if available
-    if date:
-        game_json["date"] = date
+    apply_result(game_json, raw, meta)
+    if "incomplete" in game_json:
+        print("  Incomplete LiveStats data, left out of season statistics")
+    if meta:
+        game_json["date"] = meta["date"]
 
     return game_json
 
@@ -100,11 +106,17 @@ def main():
         else:
             print("  No new games found.")
 
+        if args.generate:
+            repaired = find_repaired_games(load_games_json())
+            for g in repaired:
+                print(f"  LiveStats data completed: {g['date']} {g['team1']} - {g['team2']}")
+            new_games = new_games + repaired
+
         if args.generate and new_games:
             # Process only new games (fetch FIBA data + generate per-game HTML)
             new_games_data = []
             for g in new_games:
-                game_json = process_game(g["game_id"], date=g["date"])
+                game_json = process_game(g["game_id"], g)
                 new_games_data.append(game_json)
 
             print(f"\nGenerating {len(new_games_data)} new game pages...")
@@ -181,6 +193,7 @@ def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
     print(f"\n=== Season {season} ===")
     if games_data is None:
         games_data = _load_and_build_games(season)
+    games_data = [g for g in games_data if "incomplete" not in g]
     unify_player_names(games_data)
     docs_path = Path(__file__).parent / "docs"
 
@@ -202,7 +215,8 @@ def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict], s
     """Update the season log and regenerate stats/leaderboard pages."""
     docs_path = Path(__file__).parent / "docs"
 
-    log = load_season_log(docs_path, season)
+    # games_data always holds the whole season, so corrections replace old entries
+    log = empty_season_log()
     meta_by_id = {g["game_id"]: g for g in games_meta}
 
     for game_json in games_data:
@@ -235,7 +249,7 @@ def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict], s
 def _load_and_build_games(season: str | None = None) -> list[dict]:
     """Process games from games.json (optionally one season), return their JSON data."""
     return [
-        process_game(g["game_id"], date=g["date"])
+        process_game(g["game_id"], g)
         for g in load_games_json()
         if season is None or date_to_season(g["date"]) == season
     ]

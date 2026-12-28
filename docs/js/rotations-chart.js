@@ -341,6 +341,11 @@
     tooltip.style("display", "none");
   }
 
+  // Incomplete games show the final score, but their stats cover only the recorded part
+  function recordedScore(team) {
+    return team.recordedScore ?? team.score;
+  }
+
   // ── Scoring development chart ───────────────────────────────────────────────
   function renderScoringChart(data) {
     const container = d3.select("#chart-scoring");
@@ -443,7 +448,7 @@
 
     const s = {
       "1": {
-        pts: data.team1.score,
+        pts: recordedScore(data.team1),
         fgm: sum("1","fgm"), fga: sum("1","fga"),
         fg2m: sum("1","fg2m"), fg2a: sum("1","fg2a"),
         fg3m: sum("1","fg3m"), fg3a: sum("1","fg3a"),
@@ -453,7 +458,7 @@
         tov: sum("1","tov"), pf: sum("1","pf"),
       },
       "2": {
-        pts: data.team2.score,
+        pts: recordedScore(data.team2),
         fgm: sum("2","fgm"), fga: sum("2","fga"),
         fg2m: sum("2","fg2m"), fg2a: sum("2","fg2a"),
         fg3m: sum("2","fg3m"), fg3a: sum("2","fg3a"),
@@ -550,7 +555,7 @@
 
     function val(tno, colIdx) {
       const t = tno === "1" ? t1 : t2;
-      const score = tno === "1" ? data.team1.score : data.team2.score;
+      const score = recordedScore(tno === "1" ? data.team1 : data.team2);
       switch(colIdx) {
         case 0: return qs(tno,"fromturnover").pts || 0;
         case 1: return qs(tno,"paint").pts || 0;
@@ -563,7 +568,7 @@
     }
     function numVal(tno, colIdx) {
       const t = tno === "1" ? t1 : t2;
-      const score = tno === "1" ? data.team1.score : data.team2.score;
+      const score = recordedScore(tno === "1" ? data.team1 : data.team2);
       switch(colIdx) {
         case 0: return qs(tno,"fromturnover").pts || 0;
         case 1: return qs(tno,"paint").pts || 0;
