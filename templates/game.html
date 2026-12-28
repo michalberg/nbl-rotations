@@ -26,7 +26,7 @@
             <span class="team-name">{{ game.team2.name }}</span>
         </h1>
         {% if date_formatted %}<p class="game-date">{{ date_formatted }}</p>{% endif %}{% if game.incomplete %}
-        <p class="data-warning">Data FIBA LiveStats k&nbsp;tomuto zápasu končí předčasně: {{ game.incomplete.period }}.&nbsp;čtvrtina, {{ game.incomplete.clock }}&nbsp;do konce, stav {{ game.team1.recordedScore }}:{{ game.team2.recordedScore }}. Rotace a&nbsp;statistiky níže zahrnují jen tuto část a&nbsp;nepočítají se do sezónních statistik.</p>{% endif %}
+        <p class="data-warning">Data FIBA LiveStats k&nbsp;tomuto zápasu končí předčasně: {{ game.incomplete.period }}.&nbsp;čtvrtina, {{ game.incomplete.clock }}&nbsp;do konce, stav {{ game.team1.recordedScore }}:{{ game.team2.recordedScore }}. Rotace a&nbsp;statistiky níže zahrnují jen tuto část a&nbsp;nepočítají se do sezónních průměrů.</p>{% endif %}
         <p class="mobile-warning">Web není z důvodu použitých technologií optimalizován pro zobrazení na mobilu</p>
         <div id="chart-team1" class="rotation-chart" data-team="1"></div>
         <div id="chart-team2" class="rotation-chart" data-team="2"></div>

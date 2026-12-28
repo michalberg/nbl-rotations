@@ -958,15 +958,16 @@ def generate_index(all_games_meta: list[dict]):
     print(f"  Generated: index.html ({len(games_index)} games)")
 
 
-def generate_player_pages(all_games_data: list[dict]):
+def generate_player_pages(all_games_data: list[dict], incomplete: list[dict] = ()):
     """Generate per-player JSON and HTML pages from all game data.
 
     Aggregates player data across all games, computes season stats,
-    and generates individual player pages.
+    and generates individual player pages. Incomplete games count only into wins and losses.
     """
     # Build full team season records (all games, regardless of player roster)
     team_records: dict[str, dict] = {}
-    for game_json in all_games_data:
+    results_only: dict[str, list] = {}  # player -> results of incomplete games they played in
+    for game_json in [*all_games_data, *incomplete]:
         for tno_str in ["1", "2"]:
             team_name = game_json[f"team{tno_str}"]["name"]
             opp_tno = "2" if tno_str == "1" else "1"
@@ -976,6 +977,11 @@ def generate_player_pages(all_games_data: list[dict]):
             team_records[team_name]["gp"] += 1
             if won:
                 team_records[team_name]["wins"] += 1
+            if "incomplete" in game_json:
+                for p in game_json["players"][tno_str]:
+                    if not p.get("isDNP"):
+                        results_only.setdefault(f"{p['firstName']}_{p['familyName']}", []).append(
+                            {"team": team_name, "won": won})
 
     # Collect player data across games: key = "firstName_familyName"
     players_index: dict[str, dict] = {}
@@ -1361,6 +1367,7 @@ def generate_player_pages(all_games_data: list[dict]):
             player=player_json,
             player_games_json=json.dumps(condensed_games, ensure_ascii=False),
             team_records_json=json.dumps(team_records, ensure_ascii=False),
+            results_only_json=json.dumps(results_only.get(player_key, []), ensure_ascii=False),
             onoff_json=json.dumps(onoff_data, ensure_ascii=False),
             best_quintets_json=json.dumps(best_quintets, ensure_ascii=False),
             top_stints_json=json.dumps(top_stints, ensure_ascii=False),
@@ -1685,7 +1692,8 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
                 {**g, **game_dd_td.get(g.get("game_id", ""), {"dd": 0, "td": 0, "pts20": 0, "pts30": 0})}
                 for g in tdata.get("games", [])
             ]
-            teams_games[slug] = {"name": team_name, "games": augmented}
+            teams_games[slug] = {"name": team_name, "games": augmented,
+                                 "resultsOnly": tdata.get("resultsOnly", [])}
             # Patch cumulative dd/td/pts20/pts30 into team_stats
             cumul = {
                 "dd": sum(v["dd"] for v in game_dd_td.values()),

@@ -19,7 +19,7 @@ from nbl_rotations.generator import (
     unify_player_names,
     _date_to_season as date_to_season,
 )
-from nbl_rotations.stats import empty_season_log, update_season_log, save_season_log
+from nbl_rotations.stats import add_result_only, empty_season_log, update_season_log, save_season_log
 from nbl_rotations.scraper import (
     fetch_schedule, find_finished_games, find_repaired_games,
     load_games_json, update_games,
@@ -193,12 +193,14 @@ def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
     print(f"\n=== Season {season} ===")
     if games_data is None:
         games_data = _load_and_build_games(season)
-    games_data = [g for g in games_data if "incomplete" not in g]
     unify_player_names(games_data)
+    # Incomplete games count only into wins and losses, not into any other statistics
+    incomplete = [g for g in games_data if "incomplete" in g]
+    games_data = [g for g in games_data if "incomplete" not in g]
     docs_path = Path(__file__).parent / "docs"
 
     print("Generating player and team pages...")
-    generate_player_pages(games_data)
+    generate_player_pages(games_data, incomplete)
     generate_team_data(games_data)
     print("Generating top games page...")
     generate_top_games_page(games_data)
@@ -208,10 +210,11 @@ def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
     generate_assist_pairs_data(games_data, docs_path)
     # Stats pages read the assist pairs and ratings generated above
     print("Updating season log...")
-    _update_and_generate_stats(games_data, load_games_json(), season)
+    _update_and_generate_stats(games_data, incomplete, load_games_json(), season)
 
 
-def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict], season: str) -> None:
+def _update_and_generate_stats(games_data: list[dict], incomplete: list[dict],
+                               games_meta: list[dict], season: str) -> None:
     """Update the season log and regenerate stats/leaderboard pages."""
     docs_path = Path(__file__).parent / "docs"
 
@@ -230,6 +233,8 @@ def _update_and_generate_stats(games_data: list[dict], games_meta: list[dict], s
             "score2": game_json["team2"]["score"],
         })
         update_season_log(log, game_json, game_id, meta)
+    for game_json in incomplete:
+        add_result_only(log, game_json)
 
     save_season_log(log, docs_path, season)
     print(f"  Season log: {len(log['processed_games'])} games total")

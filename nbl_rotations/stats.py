@@ -181,6 +181,19 @@ def update_season_log(log: dict, game_json: dict, game_id: str, game_meta: dict)
         log["teams"][team_slug]["games"].append(entry)
 
 
+def add_result_only(log: dict, game_json: dict) -> None:
+    """Record the result of a game with incomplete data; it counts only into wins and losses."""
+    from .generator import _slugify
+    for team, opponent in (("team1", "team2"), ("team2", "team1")):
+        name = game_json[team]["name"]
+        entry = log["teams"].setdefault(_slugify(name), {"name": name, "games": []})
+        entry.setdefault("resultsOnly", []).append({
+            "game_id": game_json["gameId"],
+            "date": game_json["date"],
+            "won": game_json[team]["score"] > game_json[opponent]["score"],
+        })
+
+
 def _make_player_slug(first_name: str, family_name: str, team_name: str) -> str:
     from .generator import _slugify
     return f"{_slugify(team_name)}-{_slugify(first_name)}-{_slugify(family_name)}"
@@ -405,7 +418,10 @@ def compute_player_season_stats(slug: str, player_data: dict) -> dict:
 
 
 def compute_team_season_stats(slug: str, team_data: dict) -> dict:
-    """Compute full season stats for a team from their game log."""
+    """Compute full season stats for a team from their game log.
+
+    gp, wins and losses include games with incomplete data, averages do not.
+    """
     games = team_data.get("games", [])
     gp = len(games)
 
@@ -463,6 +479,10 @@ def compute_team_season_stats(slug: str, team_data: dict) -> dict:
         opp_poss_total += opp_poss
         total_minutes += 40.0  # Simplified; OT games use 40 as base
 
+    results_only = team_data.get("resultsOnly", [])
+    played = gp + len(results_only)
+    wins += sum(1 for g in results_only if g["won"])
+
     pace = round(40 * ((team_poss_total + opp_poss_total) / 2) / total_minutes, 1) if total_minutes else 0.0
     ortg = round(total_pts / team_poss_total * 100, 1) if team_poss_total else 0.0
     drtg = round(total_opp_pts / opp_poss_total * 100, 1) if opp_poss_total else 0.0
@@ -471,9 +491,9 @@ def compute_team_season_stats(slug: str, team_data: dict) -> dict:
     return {
         "slug": slug,
         "name": team_data.get("name", ""),
-        "gp": gp,
+        "gp": played,
         "wins": wins,
-        "losses": gp - wins,
+        "losses": played - wins,
         # Totals
         "pts": total_pts,
         "opp_pts": total_opp_pts,

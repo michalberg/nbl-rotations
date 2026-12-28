@@ -435,17 +435,19 @@ function filterTeamGames(games, filter) {
 
 function r1t(v) { return Math.round(v * 10) / 10; }
 
-function computeTeamStats(slug, teamInfo, games) {
+// Games with incomplete data (resultOnly) count into played/wins/losses, not into averages
+function computeTeamStats(slug, teamInfo, allGames) {
+    const games = allGames.filter(g => !g.resultOnly);
     const gp = games.length;
+    const played = allGames.length;
     if (!gp) return null;
 
-    let wins = 0, totalPts = 0, totalOppPts = 0, dd = 0, td = 0, pts20 = 0, pts30 = 0;
+    let wins = allGames.filter(g => g.won).length, totalPts = 0, totalOppPts = 0, dd = 0, td = 0, pts20 = 0, pts30 = 0;
     const totals = Object.fromEntries(TEAM_STAT_KEYS.map(k => [k, 0]));
     const oppTotals = Object.fromEntries(TEAM_STAT_KEYS.map(k => [k, 0]));
     let teamPossTotal = 0, oppPossTotal = 0;
 
     for (const g of games) {
-        if (g.won) wins++;
         dd += g.dd || 0;
         td += g.td || 0;
         pts20 += g.pts20 || 0;
@@ -476,7 +478,7 @@ function computeTeamStats(slug, teamInfo, games) {
     const netRtg = r1t(ortg - drtg);
 
     const result = {
-        slug, name: teamInfo.name, gp, wins, losses: gp - wins,
+        slug, name: teamInfo.name, gp: played, wins, losses: played - wins,
         dd, td, ddPerGame: r1t(dd / gp), tdPerGame: r1t(td / gp), pts20, pts30,
         pts: totalPts, opp_pts: totalOppPts,
         ptsPerGame:     r1t(totalPts / gp),
@@ -506,7 +508,9 @@ function computeTeamStats(slug, teamInfo, games) {
 function computeAllTeamStats(filter) {
     return Object.entries(TEAMS_GAMES)
         .map(([slug, info]) => {
-            const games = filterTeamGames(info.games, filter);
+            const all = [...info.games, ...info.resultsOnly.map(g => ({...g, resultOnly: true}))]
+                .sort((a, b) => a.date.localeCompare(b.date));
+            const games = filterTeamGames(all, filter);
             return computeTeamStats(slug, info, games);
         })
         .filter(t => t && t.gp > 0);

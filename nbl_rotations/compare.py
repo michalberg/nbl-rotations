@@ -138,9 +138,10 @@ class PreviousSeason:
                 continue
             entry = {"name": team["name"], "prevName": prev["name"],
                      "returning": self._returning_share(players, team["name"], prev["name"])}
-            to_date = [g for g in prev["games"] if g["date"] <= self.cutoff]
-            for mode, games in (("cur", team["games"]), ("full", prev["games"]), ("date", to_date)):
-                stats = compute_team_season_stats(slug, {**team, "games": games})
+            to_date = {k: [g for g in prev.get(k, []) if g["date"] <= self.cutoff]
+                       for k in ("games", "resultsOnly")}
+            for mode, data in (("cur", team), ("full", prev), ("date", to_date)):
+                stats = compute_team_season_stats(slug, data)
                 entry[mode] = {k: stats[k] for k in keys} if stats["gp"] else None
             out_teams.append(entry)
         return {**self._meta(), "players": out_players, "teams": out_teams}

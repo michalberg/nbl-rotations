@@ -49,6 +49,7 @@
 <script>const COMPARE = {{ compare_json }};
 const PLAYER_GAMES = {{ player_games_json }};
 const TEAM_RECORDS = {{ team_records_json }};
+const RESULTS_ONLY = {{ results_only_json }};  // games with incomplete data
 const ONOFF_DATA = {{ onoff_json }};
 const BEST_QUINTETS = {{ best_quintets_json }};
 const TOP_STINTS = {{ top_stints_json }};
@@ -396,7 +397,7 @@ function renderWinsSection() {
         const teamGP = rec.gp;
         const teamWins = rec.wins;
         const teamWinPct = teamGP ? Math.round(teamWins / teamGP * 100) : 0;
-        const playerGames = PLAYER_GAMES.filter(g => g.team === teamName && !g.isDNP);
+        const playerGames = [...PLAYER_GAMES, ...RESULTS_ONLY].filter(g => g.team === teamName && !g.isDNP);
         const playerGP = playerGames.length;
         const playerWins = playerGames.filter(g => g.won).length;
         const playerWinPct = playerGP ? Math.round(playerWins / playerGP * 100) : 0;
