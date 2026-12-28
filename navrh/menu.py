@@ -1,0 +1,12 @@
+"""navrh/menu.html: varianty oranžové v menu"""
+import pathlib,znacka
+MIC="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23ff4800'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.3'%3E%3Cpath d='M10 0V20M0 10H20M3 3Q8 10 3 17M17 3Q12 10 17 17'/%3E%3C/g%3E%3C/svg%3E\")"
+V=[('1','Celé pole oranžové','.v1 a.on{background:#ff4800;color:#17130f}'),
+('2','Míč u aktuální stránky',f'.v2 a.on{{background:#fff;color:var(--l)}}.v2 a.on::before{{content:"";width:17px;height:17px;margin-right:7px;background:{MIC}}}.v2.m a.on{{flex-direction:column;gap:3px}}.v2.m a.on::before{{margin:0;width:15px;height:15px}}'),
+('3','Oranžová linka přes celou lištu, aktuální stránka bílé pole','.v3 a.on{background:#fff;color:var(--l)}.v3.m{border-top:4px solid #ff4800}.v3.p{border-bottom:4px solid #ff4800}'),
+('4','Oranžový obrys jako obroučka','.v4 a.on{box-shadow:inset 0 0 0 3px #ff4800;background:rgb(255 255 255/.12)}')]
+P=['Zápasy','Hráči','Týmy','Žebříčky','Srovnání']
+a=lambda on:''.join(f'<a{" class=on" if i==on else ""}>{t}</a>' for i,t in enumerate(P))
+h=''.join(f'<h2>Varianta {k}: {n}</h2><div class="r">'+''.join(f'<div class="p v{k}" style="--l:{l}">{znacka.KOS.replace("var(--liga)",l)}{znacka.nazev("uzke",s)}<nav>{a(0)}</nav></div>' for l,s in(('#6000bf','NBL'),))+''.join(f'<div class="m v{k}" style="--l:{l}">{a(3)}</div>' for l in('#6000bf','#006e4a'))+'</div>' for k,n,_ in V)
+css='body{margin:0;padding:20px;font:15px -apple-system,sans-serif}h2{font-size:17px;margin:22px 0 8px}.r{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.p,.m{background:var(--l);box-sizing:border-box}.p{display:flex;align-items:center;gap:10px;width:900px;max-width:100%;padding:10px 16px}.p nav{display:flex;gap:6px;margin-left:auto}.p a,.m a{color:#fff;font-weight:700;border-radius:6px;display:flex;align-items:center;justify-content:center}.p a{font-size:18px;padding:0 15px;height:42px}.m{display:flex;gap:2px;width:390px;max-width:100%;padding:5px}.m a{flex:1 1 auto;font-size:14.5px;height:50px}.kos{width:38px;height:38px}.napis{height:27px}.zb{fill:#fff}.zd{fill:color-mix(in srgb,var(--l) 26%,#fff)}'+''.join(c for *_,c in V)
+(pathlib.Path(__file__).parent/'menu.html').write_text(f'<!DOCTYPE html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Varianty menu</title><style>{css}</style>{h}</html>',encoding='utf-8')

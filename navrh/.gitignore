@@ -1,0 +1,5 @@
+data/
+zdroj/
+__pycache__/
+*.html
+fonty/
