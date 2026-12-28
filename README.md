@@ -60,8 +60,6 @@ Web aktualizuje GitHub Actions (`.github/workflows/scrape.yml`). V sezóně bě�
 
 ## Rozpis zápasů
 
-Web nbl.basketball odmítá požadavky ze serverů GitHubu (403). Rozpis proto stahuje skript `hosting/nbl-rozpis.php` na českém hostingu, nejvýš jednou za 6 hodin, a vydává ho jako JSON na <https://michalberg.savana-hosting.cz/nbl-rozpis.php>. Po úpravě se skript nahrává ručně přes FTP do složky `/public_html/michalberg.savana-hosting.cz`.
-
 U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z dat FIBA LiveStats. Poslední rozpis se ukládá do `schedule.json` a použije se, když hosting neodpovídá. Když je starší než 4 dny, běh skončí chybou.
 
 Záznam FIBA LiveStats se někdy přeruší před koncem zápasu. Takový zápas má na své stránce upozornění a správný konečný výsledek, ale ze sezónních statistik se počítá jen do výher a proher. Prvních 14 dnů se při každém běhu kontroluje, jestli FIBA data doplnila, a pak se zápas přepočítá.
