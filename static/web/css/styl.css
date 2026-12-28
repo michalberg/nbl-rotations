@@ -472,3 +472,7 @@ input[type=search],input[type=number]{min-height:44px;padding:0 12px;border:1px 
 main{padding-bottom:36px}.pata{padding:0 var(--okraj) 18px;font-size:13px;color:var(--seda)}.pata a{color:inherit;text-decoration:underline;text-decoration-color:var(--linka);text-underline-offset:3px}.pata a:hover{color:var(--liga);text-decoration-color:currentColor}
 @media(max-width:980px){.pata a{display:inline-block;padding:8px 0}}
 .pata{margin:0 var(--okraj);padding:12px 0 18px;border-top:1px solid var(--linka)}@media(max-width:980px){.pata{padding:5px 0 10px}}
+/* hodnocení týmu */
+.hracstr .hodn dl{display:block;columns:auto;margin:4px 8px 4px;font-size:14px;line-height:1.4;max-width:360px}.hracstr .hodn dl>div{display:block;padding:0;margin:0 0 8px}.hracstr .hodn dt{color:var(--seda);font-size:13px;font-weight:400}.hracstr .hodn dd{margin:0;color:var(--ink)}.hodn dd::first-letter{text-transform:uppercase}.hracstr .hodn>p{max-width:360px}
+.hracstr .srovl .sk th{text-align:left;font-weight:600;color:var(--ink);padding-top:10px}.hracstr .srovl .sk,.hracstr .srovl .sk>th{background:none!important}.srovl td:nth-child(3){color:var(--seda)}.srovl .vyr{font-weight:600}.hracstr .srovl td.n:nth-child(4):not(.vyr){color:var(--seda)}
+@media(max-width:600px){.hracstr .hodn dl{margin:4px 0;max-width:none}}
