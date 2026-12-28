@@ -56,7 +56,7 @@ python main.py --game-id 2803564
 
 ## Automatická aktualizace
 
-Web aktualizuje GitHub Actions (`.github/workflows/scrape.yml`). V sezóně běží každý den mezi 18:00 a 24:00, mezi 19:00 a 21:00 každých 15 minut. Když přibudou zápasy, uloží je do repozitáře a GitHub Pages web nasadí. Běh jde spustit i ručně v záložce Actions.
+Web aktualizuje GitHub Actions (`.github/workflows/scrape.yml`). V sezóně běží každý den mezi 18:00 a 24:00, mezi 19:00 a 21:00 každých 15 minut. Spouští ho cron na českém hostingu přes skript `hosting/nbl-spust.php`, protože plánované spouštění na GitHubu je nespolehlivé; to zůstává jako záloha. Skript potřebuje token GitHubu s právem Actions (read and write) k tomuto repozitáři, uložený na hostingu mimo veřejnou složku v souboru `nbl-github-token.txt`. Když přibudou zápasy, uloží je do repozitáře a GitHub Pages web nasadí. Běh jde spustit i ručně v záložce Actions.
 
 ## Rozpis zápasů
 
@@ -79,7 +79,7 @@ nbl_rotations/
   stats.py        # sezónní log, agregace statistik
   compare.py      # srovnání s minulou sezónou
   generator.py    # generování HTML + JSON pro vizualizaci
-hosting/          # PHP skript na českém hostingu, stahuje rozpis z nbl.basketball
+hosting/          # PHP skripty na českém hostingu: rozpis z nbl.basketball a spouštění aktualizace
 templates/        # Jinja2 šablony
 static/           # CSS + D3.js vizualizace
 docs/             # vygenerovaný statický web (GitHub Pages)
