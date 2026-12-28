@@ -1,85 +1,80 @@
-"""Scrape finished games from nbl.basketball."""
+"""Get finished games from the nbl.basketball schedule and FIBA LiveStats."""
 
 import json
 import re
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
-from bs4 import BeautifulSoup
 
-GAMES_URL = "https://nbl.basketball/zapasy?d_od=&d_do=&k=0"
+from .fetcher import fetch_if_finished
+
+# nbl.basketball returns 403 to GitHub runners, so a Czech hosting downloads the
+# schedule for us (hosting/nbl-rozpis.php)
+SCHEDULE_URL = "https://michalberg.savana-hosting.cz/nbl-rozpis.php"
+# Game IDs are published about two weeks ahead, so a short outage does no harm
+MAX_SCHEDULE_AGE = timedelta(days=4)
+PRAGUE = ZoneInfo("Europe/Prague")
 GAMES_JSON = Path(__file__).parent.parent / "games.json"
 
 
-def scrape_finished_games() -> list[dict]:
-    """Scrape nbl.basketball and return list of finished games."""
-    resp = requests.get(GAMES_URL, timeout=30)
+def fetch_schedule() -> list[dict]:
+    """Download the schedule: game_id, date, time, teams, and score once finished."""
+    resp = requests.get(SCHEDULE_URL, timeout=60)
     resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "lxml")
+    data = resp.json()
 
+    age = datetime.now().timestamp() - data["stazeno"]
+    if age > MAX_SCHEDULE_AGE.total_seconds():
+        raise RuntimeError(f"Schedule is {age / 86400:.0f} days old, last error: {data['chyba']}")
+    if data["chyba"]:
+        print(f"  Warning: schedule is {age / 3600:.0f} h old, last error: {data['chyba']}")
+
+    for g in data["zapasy"]:
+        _validate(g)
+    return data["zapasy"]
+
+
+def _validate(g: dict) -> None:
+    """Schedule values end up in unescaped HTML, so accept only clean ones."""
+    ok = (
+        re.fullmatch(r"[0-9]+", g["game_id"])
+        and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", g["date"])
+        and re.fullmatch(r"[0-9]{2}:[0-9]{2}", g["time"])
+        and all(re.fullmatch(r"[\w .,\-]{2,60}", g[t]) for t in ("team1", "team2"))
+        and all(type(g[s]) is int for s in ("score1", "score2") if s in g)
+    )
+    if not ok:
+        raise ValueError(f"Unexpected value in schedule: {g!r}")
+
+
+def find_finished_games(schedule: list[dict], known_ids: set[str]) -> list[dict]:
+    """Return finished games not in known_ids, in the games.json format."""
+    now = datetime.now(PRAGUE)
     games = []
-    for row in soup.select("tbody tr"):
-        # Only finished games have a "review" link
-        review_link = row.find("a", string=re.compile(r"review"))
-        if not review_link:
+    for g in schedule:
+        if g["game_id"] in known_ids:
             continue
-
-        # Date from data-sort attribute
-        date_td = row.find("td", attrs={"data-sort": True})
-        if not date_td:
-            continue
-        data_sort = date_td["data-sort"]
-        # Format: "2025-09-26-17-00" → "2025-09-26"
-        date_parts = data_sort.split("-")
-        if len(date_parts) < 3:
-            continue
-        date = "-".join(date_parts[:3])
-
-        # Teams: find the td with team divs
-        team_divs = []
-        for td in row.find_all("td"):
-            container = td.find("div", class_="d-flex")
-            if container:
-                inner = container.find("div", class_="")
-                if inner:
-                    divs = inner.find_all("div", recursive=False)
-                    if len(divs) == 2:
-                        team_divs = divs
-                        break
-
-        if len(team_divs) != 2:
-            continue
-        team1 = team_divs[0].get_text(strip=True)
-        team2 = team_divs[1].get_text(strip=True)
-
-        # Score: find the link to /zapas/... with score
-        score_link = row.find("a", href=re.compile(r"/zapas/\d+#tab-pane-one"))
-        if not score_link:
-            continue
-        # Two numbers in home/away order; the bold one is the winner, not a side
-        try:
-            score1, score2 = (int(s) for s in score_link.stripped_strings)
-        except ValueError:
-            continue
-
-        # Livestats game ID from fibalivestats URL
-        livestats_link = row.find("a", href=re.compile(r"fibalivestats\.com"))
-        if not livestats_link:
-            continue
-        ls_match = re.search(r"/(\d+)/?$", livestats_link["href"])
-        if not ls_match:
-            continue
-        game_id = ls_match.group(1)
-
+        if "score1" in g and "score2" in g:
+            score = (g["score1"], g["score2"])
+        else:
+            # The schedule is refreshed only every few hours, LiveStats knows sooner
+            start = datetime.fromisoformat(f"{g['date']}T{g['time']}").replace(tzinfo=PRAGUE)
+            if start > now:
+                continue
+            raw = fetch_if_finished(g["game_id"])
+            if raw is None:
+                continue
+            score = (int(raw["tm"]["1"]["score"]), int(raw["tm"]["2"]["score"]))
         games.append({
-            "game_id": game_id,
-            "date": date,
-            "team1": team1,
-            "team2": team2,
-            "score1": score1,
-            "score2": score2,
+            "game_id": g["game_id"],
+            "date": g["date"],
+            "team1": g["team1"],
+            "team2": g["team2"],
+            "score1": score[0],
+            "score2": score[1],
         })
-
     return games
 
 

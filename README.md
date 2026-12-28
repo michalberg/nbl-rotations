@@ -49,17 +49,24 @@ python main.py --all
 python main.py --game-id 2803564
 ```
 
+## Rozpis zápasů
+
+Web nbl.basketball odmítá požadavky ze serverů GitHubu (403). Rozpis proto stahuje skript `hosting/nbl-rozpis.php` na českém hostingu, nejvýš jednou za 6 hodin, a vydává ho jako JSON na <https://michalberg.savana-hosting.cz/nbl-rozpis.php>. Po úpravě se skript nahrává ručně přes FTP do složky `/public_html/michalberg.savana-hosting.cz`.
+
+U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z dat FIBA LiveStats. Když je rozpis starší než 4 dny, běh skončí chybou.
+
 ## Struktura
 
 ```
 nbl_rotations/
-  scraper.py      # scraping nbl.basketball
+  scraper.py      # rozpis zápasů a hledání nově dohraných
   fetcher.py      # stahování dat z FIBA LiveStats API + cache
   parser.py       # parsování PBP do datových struktur (vč. qualifiers)
   rotations.py    # výpočet rotací (stinty hráčů)
   ratings.py      # ORTG/DRTG metriky
   stats.py        # sezónní log, agregace statistik
   generator.py    # generování HTML + JSON pro vizualizaci
+hosting/          # PHP skript na českém hostingu, stahuje rozpis z nbl.basketball
 templates/        # Jinja2 šablony
 static/           # CSS + D3.js vizualizace
 docs/             # vygenerovaný statický web (GitHub Pages)
@@ -74,4 +81,3 @@ pip install -r requirements.txt
 
 - `requests` – HTTP klient
 - `jinja2` – šablony
-- `beautifulsoup4` + `lxml` – HTML parsing pro scraper

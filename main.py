@@ -21,7 +21,7 @@ from nbl_rotations.generator import (
 )
 from nbl_rotations.stats import load_season_log, update_season_log, save_season_log
 from nbl_rotations.scraper import (
-    scrape_finished_games, load_games_json, update_games,
+    fetch_schedule, find_finished_games, load_games_json, update_games,
 )
 
 
@@ -80,18 +80,19 @@ def main():
     parser.add_argument("games_file", nargs="?", help="Text file with game IDs (one per line)")
     parser.add_argument("--game-id", help="Process a single game by ID")
     parser.add_argument("--fetch-only", action="store_true", help="Only fetch data, don't generate HTML")
-    parser.add_argument("--scrape", action="store_true", help="Scrape nbl.basketball for finished games")
+    parser.add_argument("--scrape", action="store_true", help="Find newly finished games in the schedule")
     parser.add_argument("--generate", action="store_true", help="Generate HTML (use with --scrape for new games only)")
     parser.add_argument("--all", action="store_true", help="Process all games from games.json")
     args = parser.parse_args()
 
     # --scrape mode
     if args.scrape:
-        print("Scraping nbl.basketball...")
-        scraped = scrape_finished_games()
-        print(f"  Found {len(scraped)} finished games on the web.")
+        print("Fetching schedule...")
+        schedule = fetch_schedule()
+        print(f"  {len(schedule)} games in the schedule.")
 
-        new_games = update_games(scraped)
+        known_ids = {g["game_id"] for g in load_games_json()}
+        new_games = update_games(find_finished_games(schedule, known_ids))
         if new_games:
             print(f"  {len(new_games)} new games added to games.json:")
             for g in new_games:
