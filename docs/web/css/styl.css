@@ -477,3 +477,4 @@ main{padding-bottom:36px}.pata{padding:0 var(--okraj) 18px;font-size:13px;color:
 .hracstr .srovl .sk th{text-align:left;font-weight:600;color:var(--ink);padding-top:10px}.hracstr .srovl .sk,.hracstr .srovl .sk>th{background:none!important}.srovl td:nth-child(3){color:var(--seda)}.srovl .vyr{font-weight:600}.hracstr .srovl td.n:nth-child(4):not(.vyr){color:var(--seda)}
 @media(max-width:600px){.hracstr .hodn dl{margin:4px 0;max-width:none}}
 .hracstr .srovl+.napoveda{max-width:360px}
+.srovstr .podt{font-size:18px;font-weight:600;line-height:1.3;margin:28px 0 2px}

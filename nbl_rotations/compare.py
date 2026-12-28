@@ -130,7 +130,8 @@ class PreviousSeason:
                 "full": prev.get("full"), "date": prev.get("date"),
             })
 
-        keys = ("gp", "wins", "ortg", "drtg", "netRtg")
+        keys = ("gp", "wins", "ortg", "drtg", "netRtg",
+                "fgPct", "fg2Pct", "fg3Pct", "ftPct", "tsPct")
         out_teams = []
         for slug, team in teams.items():
             prev = self._teams.get(self._predecessors.get(slug, slug))

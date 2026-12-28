@@ -509,6 +509,7 @@ def compute_team_season_stats(slug: str, team_data: dict) -> dict:
         "fg2Pct": pct(totals["fg2m"], totals["fg2a"]),
         "fg3Pct": pct(totals["fg3m"], totals["fg3a"]),
         "ftPct": pct(totals["ftm"], totals["fta"]),
+        "tsPct": pct(totals["pts"], 2 * (totals["fga"] + 0.44 * totals["fta"])),
         "opp_fgPct": pct(opp_totals["fgm"], opp_totals["fga"]),
         "opp_fg3Pct": pct(opp_totals["fg3m"], opp_totals["fg3a"]),
         "opp_ftPct": pct(opp_totals["ftm"], opp_totals["fta"]),
