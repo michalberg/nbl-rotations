@@ -2934,5 +2934,53 @@
     "team2": "BK GAPA Hradec Králové",
     "score1": 93,
     "score2": 96
+  },
+  {
+    "game_id": "2962233",
+    "date": "2026-12-27",
+    "team1": "SK Slavia Praha ERA NBK",
+    "team2": "Sršni Photomate Písek",
+    "score1": 86,
+    "score2": 92
+  },
+  {
+    "game_id": "2962311",
+    "date": "2026-12-27",
+    "team1": "NH Ostrava",
+    "team2": "BK ARMEX ENERGY Děčín",
+    "score1": 82,
+    "score2": 91
+  },
+  {
+    "game_id": "2962234",
+    "date": "2026-12-27",
+    "team1": "BK KVIS Pardubice",
+    "team2": "SLUNETA Ústí nad Labem",
+    "score1": 78,
+    "score2": 80
+  },
+  {
+    "game_id": "2962312",
+    "date": "2026-12-27",
+    "team1": "BK GAPA Hradec Králové",
+    "team2": "BK Loko BaliMania Plzeň",
+    "score1": 87,
+    "score2": 72
+  },
+  {
+    "game_id": "2962313",
+    "date": "2026-12-27",
+    "team1": "BK Olomoucko",
+    "team2": "USK Praha",
+    "score1": 74,
+    "score2": 87
+  },
+  {
+    "game_id": "2962314",
+    "date": "2026-12-27",
+    "team1": "PUMPA Basket Brno",
+    "team2": "BK Opava",
+    "score1": 79,
+    "score2": 72
   }
 ]
