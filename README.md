@@ -1,6 +1,6 @@
 # NBL Rotations - nbldata.cz
 
-Vizualizace rotací hráčů a statistická analýza české basketbalové ligy (NBL). Automaticky stahuje výsledky z [nbl.basketball](https://nbl.basketball), parsuje play-by-play data z FIBA LiveStats API a generuje interaktivní grafy a statistiky. Vzorem mi byl web [www.nbarotations.info](https://nbarotations.info/). Názory a návrhy na vylepšení napište na opavak@gmail.com
+Vizualizace rotací hráčů a statistická analýza české basketbalové ligy (NBL). Automaticky stahuje rozpis a výsledky z [nbl.basketball](https://nbl.basketball), parsuje play-by-play data z FIBA LiveStats API a generuje interaktivní grafy a statistiky. Vzorem mi byl web [www.nbarotations.info](https://nbarotations.info/). Názory a návrhy na vylepšení napište na opavak@gmail.com
 
 ## Co to umí
 
@@ -30,16 +30,21 @@ Vizualizace rotací hráčů a statistická analýza české basketbalové ligy 
 - **Milníky** – hráči blízko kariérních milníků
 - **Ratings** – on/off statistiky a lineup analýza
 
+### Srovnání sezón
+- Každá sezóna má vlastní statistiky, zápasy různých sezón se nesčítají
+- Přepínač srovnání s minulou sezónou ve statistikách týmů a hráčů a na stránkách hráčů
+- **Srovnání** – největší změny hráčů a týmů proti minulé sezóně
+
 ## Použití
 
 ```bash
 # Aktivace virtualenv
 source .venv/bin/activate
 
-# Scraping nových zápasů z nbl.basketball
+# Vyhledání nově dohraných zápasů, zápis do games.json
 python main.py --scrape
 
-# Scraping + generování HTML pro nové zápasy
+# Totéž + vygenerování stránek a statistik
 python main.py --scrape --generate
 
 # Přegenerování všeho z games.json
@@ -49,11 +54,15 @@ python main.py --all
 python main.py --game-id 2803564
 ```
 
+## Automatická aktualizace
+
+Web aktualizuje GitHub Actions (`.github/workflows/scrape.yml`). V sezóně běží každý den mezi 18:00 a 24:00, mezi 19:00 a 21:00 každých 15 minut. Když přibudou zápasy, uloží je do repozitáře a GitHub Pages web nasadí. Běh jde spustit i ručně v záložce Actions.
+
 ## Rozpis zápasů
 
 Web nbl.basketball odmítá požadavky ze serverů GitHubu (403). Rozpis proto stahuje skript `hosting/nbl-rozpis.php` na českém hostingu, nejvýš jednou za 6 hodin, a vydává ho jako JSON na <https://michalberg.savana-hosting.cz/nbl-rozpis.php>. Po úpravě se skript nahrává ručně přes FTP do složky `/public_html/michalberg.savana-hosting.cz`.
 
-U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z dat FIBA LiveStats. Když je rozpis starší než 4 dny, běh skončí chybou.
+U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z dat FIBA LiveStats. Poslední rozpis se ukládá do `schedule.json` a použije se, když hosting neodpovídá. Když je starší než 4 dny, běh skončí chybou.
 
 Záznam FIBA LiveStats se někdy přeruší před koncem zápasu. Takový zápas má na své stránce upozornění a správný konečný výsledek, ale ze sezónních statistik se počítá jen do výher a proher. Prvních 14 dnů se při každém běhu kontroluje, jestli FIBA data doplnila, a pak se zápas přepočítá.
 
@@ -66,13 +75,16 @@ nbl_rotations/
   parser.py       # parsování PBP do datových struktur (vč. qualifiers)
   rotations.py    # výpočet rotací (stinty hráčů)
   ratings.py      # ORTG/DRTG metriky
+  lineups.py      # pětice a on/off statistiky
   stats.py        # sezónní log, agregace statistik
+  compare.py      # srovnání s minulou sezónou
   generator.py    # generování HTML + JSON pro vizualizaci
 hosting/          # PHP skript na českém hostingu, stahuje rozpis z nbl.basketball
 templates/        # Jinja2 šablony
 static/           # CSS + D3.js vizualizace
 docs/             # vygenerovaný statický web (GitHub Pages)
-games.json        # databáze dohrných zápasů
+games.json        # databáze dohraných zápasů
+schedule.json     # poslední stažený rozpis
 ```
 
 ## Závislosti

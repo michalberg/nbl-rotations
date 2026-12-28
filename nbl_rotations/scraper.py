@@ -2,6 +2,7 @@
 
 import json
 import re
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -16,6 +17,8 @@ SCHEDULE_URL = "https://michalberg.savana-hosting.cz/nbl-rozpis.php"
 # Game IDs are published about two weeks ahead, so a short outage does no harm
 MAX_SCHEDULE_AGE = timedelta(days=4)
 PRAGUE = ZoneInfo("Europe/Prague")
+SCHEDULE_JSON = Path(__file__).parent.parent / "schedule.json"
+ATTEMPTS = 3
 GAMES_JSON = Path(__file__).parent.parent / "games.json"
 GAME_DATA_DIR = Path(__file__).parent.parent / "docs" / "data"
 # How long to keep asking LiveStats for the rest of a game that broke off
@@ -23,20 +26,54 @@ RETRY_WINDOW = timedelta(days=14)
 
 
 def fetch_schedule() -> list[dict]:
-    """Download the schedule: game_id, date, time, teams, and score once finished."""
-    resp = requests.get(SCHEDULE_URL, timeout=60)
-    resp.raise_for_status()
-    data = resp.json()
+    """Return the schedule: game_id, date, time, teams, and score once finished.
+
+    Falls back to the copy saved in the repository when the hosting is unreachable.
+    """
+    saved = None
+    if SCHEDULE_JSON.exists():
+        with open(SCHEDULE_JSON) as f:
+            saved = json.load(f)
+
+    try:
+        data = _download_schedule()
+        error = data["chyba"]
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        if saved is None:
+            raise
+        data, error = saved, f"{type(e).__name__}: {e}"
 
     age = datetime.now().timestamp() - data["stazeno"]
     if age > MAX_SCHEDULE_AGE.total_seconds():
-        raise RuntimeError(f"Schedule is {age / 86400:.0f} days old, last error: {data['chyba']}")
-    if data["chyba"]:
-        print(f"  Warning: schedule is {age / 3600:.0f} h old, last error: {data['chyba']}")
+        raise RuntimeError(f"Schedule is {age / 86400:.0f} days old, last error: {error}")
+    if error:
+        print(f"  Warning: using a schedule {age / 3600:.0f} h old, last error: {error}")
 
+    # Without changes save once a day only, every save means a commit and a deployment
+    if (saved is None or data["zapasy"] != saved["zapasy"]
+            or data["stazeno"] - saved["stazeno"] > 86400):
+        with open(SCHEDULE_JSON, "w") as f:
+            json.dump({"stazeno": data["stazeno"], "zapasy": data["zapasy"]}, f,
+                      indent=1, ensure_ascii=False)
+    return data["zapasy"]
+
+
+def _download_schedule() -> dict:
+    """Download and validate the schedule; the hosting sometimes does not answer GitHub."""
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            resp = requests.get(SCHEDULE_URL, timeout=(15, 60))
+            resp.raise_for_status()
+            break
+        except requests.RequestException as e:
+            print(f"  Schedule attempt {attempt}/{ATTEMPTS} failed: {type(e).__name__}")
+            if attempt == ATTEMPTS:
+                raise
+            time.sleep(10)
+    data = resp.json()
     for g in data["zapasy"]:
         _validate(g)
-    return data["zapasy"]
+    return data
 
 
 def _validate(g: dict) -> None:
