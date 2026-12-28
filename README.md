@@ -78,8 +78,10 @@ nbl_rotations/
   compare.py      # srovnání s minulou sezónou
   generator.py    # generování HTML + JSON pro vizualizaci
 hosting/          # PHP skripty na českém hostingu: rozpis z nbl.basketball a spouštění aktualizace
-templates/        # Jinja2 šablony
-static/           # CSS + D3.js vizualizace
+templates/        # Jinja2 šablony mezivýsledků (build/, necommituje se)
+nbl_rotations/web/  # sestavení webu z dat a mezivýsledků
+static/web/       # CSS a skripty webu
+static/karty/     # písmo a podklady obrázků pro sdílení
 docs/             # vygenerovaný statický web (GitHub Pages)
 games.json        # databáze dohraných zápasů
 schedule.json     # poslední stažený rozpis

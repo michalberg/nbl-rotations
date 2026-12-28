@@ -1,0 +1,474 @@
+:root{--liga:#6000bf;--liga-tint:#f3ebfb;--oranz:#ff4800;--ink:#17130f;--seda:#5d554c;--linka:#ddd5ca;--podklad:#faf8f5;--palubovka:#edc88f;--drevo:#fbf1e1;--bila:#fff;--pismo:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--okraj:max(16px,calc((100vw - 1320px)/2))}
+:root[data-liga=zbl]{--liga:#006e4a;--syt:92%;--syt2:86%;--liga-tint:#e5f3ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bila);color:var(--ink);font:15.5px/1.45 var(--pismo);overflow-x:clip}
+h1,h2,h3{font-family:var(--pismo);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,3.2vw,36px)}h2{font-size:19px}h3{font-size:20px}
+a{color:var(--liga)}button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oranz);outline-offset:2px}
+.n{font-family:var(--pismo);font-variant-numeric:tabular-nums;font-weight:600}
+
+/* zahlavi a navigace */
+.hlava{position:relative;overflow:hidden;background:var(--liga);color:#fff;padding:0 var(--okraj)}
+.hlava>*{position:relative}
+.kurt{position:absolute;right:0;top:0;height:100%;width:min(620px,70vw);opacity:.14}
+.lista{display:flex;align-items:center;gap:32px;min-height:60px}
+.znacka{min-height:44px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 17px var(--pismo)}
+.znacka svg{width:26px;height:26px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:500;padding:10px 14px;display:flex;align-items:center;min-height:44px}
+.nav a[aria-current]{box-shadow:inset 0 -4px var(--oranz);font-weight:600}
+[aria-disabled=true]{opacity:.62;cursor:default}
+.titul{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0 26px}
+.sezona{display:flex;border:2px solid #fff;border-radius:3px}
+.sezona button{border:0;background:none;color:#fff;min-height:44px;padding:0 16px;font:600 15px var(--pismo);cursor:pointer}
+.sezona [aria-pressed=true]{background:#fff;color:var(--liga)}
+main{padding:0 var(--okraj) 64px}
+
+/* zalozky */
+.zal{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linka);margin:0 calc(var(--okraj)*-1);padding:0 var(--okraj)}
+.zal::-webkit-scrollbar{display:none}
+.zal button,.zal a{flex:none;border:0;background:none;min-height:48px;padding:0 14px;display:flex;align-items:center;font-weight:500;color:var(--seda);text-decoration:none;cursor:pointer}
+.zal button:focus-visible{outline-offset:-4px}
+.zal [aria-selected=true],.zal [aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -4px var(--oranz)}
+
+/* seznam zapasu */
+.filtr{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:16px 0}
+.filtr label{display:flex;align-items:center;gap:10px;color:var(--seda);max-width:100%}
+select{min-height:44px;padding:0 12px;border:1px solid #8c8276;border-radius:3px;background:#fff;color:var(--ink);font-size:16px;min-width:0}
+.den{padding:14px 0 22px}.den h2{font-size:18px;padding-bottom:8px}
+.zapasy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
+.zap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--linka);color:var(--seda);text-decoration:none;align-items:baseline;align-content:start}
+.zap:hover{background:var(--drevo);box-shadow:-10px 0 var(--drevo),10px 0 var(--drevo)}
+.zap b{font:500 18px/1.2 var(--pismo);font-variant-numeric:tabular-nums;text-align:right}
+.zap .v{color:var(--ink);font-weight:600}.zap b.v{font-weight:600}
+.zap small{grid-column:1/-1;font-size:14px;color:var(--seda)}
+
+/* zapas: tabule */
+.tabule{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px 28px;align-items:center;padding:4px 0 24px}
+.tabule h1{display:contents}
+.tym{font:600 clamp(15px,1.9vw,22px)/1.2 var(--pismo)}.tym:first-child{text-align:right}
+.skore{font:600 clamp(36px,4.6vw,52px)/1.05 var(--pismo);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+.skore small{display:block;font:400 14px/1.5 var(--pismo)}
+.po{display:block}
+.zpet{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+.pozn{background:var(--drevo);padding:12px 16px;margin:16px 0 0;border-radius:3px;max-width:80ch}
+
+@media(min-width:981px){.zpet{position:absolute;left:var(--okraj);top:60px}.tabule{padding-top:8px}}
+
+/* tabulka hracu s rotaci */
+.sekce{padding-top:32px}.sekce>h2{margin-bottom:10px}
+.posun{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:400;font-size:13px;color:var(--seda);text-align:right;padding:6px 4px;white-space:nowrap}
+td{padding:0 4px;text-align:right;height:40px;border-top:1px solid var(--linka);white-space:nowrap}
+td.n{font-size:14px;font-weight:400}td.n.pts{font-weight:600;font-size:14.5px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.jm{font-weight:400}.hrac{cursor:pointer}.hrac:hover>td{background:var(--drevo)}
+.roz{border:0;background:none;padding:0;min-height:28px;line-height:20px;max-width:100%;font-weight:inherit;cursor:pointer;display:flex;align-items:center;gap:7px;text-align:left}.roz::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid var(--barva);border-right:0}.roz[aria-expanded=true]::before{transform:rotate(90deg)}.profil{display:inline-flex;align-items:center;min-height:44px}.zakl .jm{font-weight:500}
+.plus{color:#0b6b2f}.minus{color:#b3261e}
+.g{padding:0 6px 0 0}
+@media(min-width:981px){.hr{table-layout:fixed}.hr>thead th{width:34px}.hr>thead>tr>.g{width:auto}.hr>thead>tr>:nth-child(3){width:50px}.hr>thead>tr>:nth-child(4){width:38px}.hr>thead>tr>:nth-child(9){width:52px}.hr>thead>tr>:nth-child(10){width:44px}.hr>thead>tr>:nth-child(11){width:40px}.hr>thead>tr>:nth-child(n+12){width:30px}.hr>thead>tr>:nth-child(14){width:38px}.hr>thead>tr>:first-child{width:130px}.hr>*>tr>:first-child{overflow:hidden;text-overflow:ellipsis}.hr>tbody>.det>td{width:auto}}
+.osa,.rot{display:flex;gap:9px;width:100%}.osa span{text-align:center;min-width:0}
+.rot{height:28px;cursor:pointer}
+.rot span{display:flex;gap:1px;min-width:0;padding:1px 0;position:relative}
+/* tenká linka mezi čtvrtinami */
+.rot span+span::before{content:"";position:absolute;left:-5px;top:0;bottom:0;width:1px;background:#d3cabd}.lavice .rot span+span::before{top:-7px}
+.rot i{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;border-radius:2px;font:600 13.5px/1 var(--pismo);font-variant-numeric:tabular-nums;color:var(--ink)}
+/* hráči tvoří souvislou mřížku, řádky nedělí linky */
+.hr>tbody>tr>td{border:0;height:28px;line-height:28px}.hr>tbody>.det>td{line-height:1.45}
+.hr>thead th{border-bottom:1px solid var(--linka)}
+.hr>tbody>tr.lavice>td{border-top:7px solid #fff;background-clip:padding-box}
+/* tlumené odstíny: celá minuta nemá plnou sytost barvy ligy */
+.rot .o100{background:var(--c100);color:var(--na)}.rot .o85{background:var(--c85);color:var(--na)}
+.rot .o50{background:color-mix(in srgb,var(--barva) 42%,#fff)}.rot .o35{background:color-mix(in srgb,var(--barva) 27%,#fff)}.rot .o20{background:color-mix(in srgb,var(--barva) 15%,#fff)}
+.t1{--barva:var(--liga);--na:#fff;--c100:color-mix(in srgb,var(--barva) var(--syt,78%),#fff);--c85:color-mix(in srgb,var(--barva) var(--syt2,68%),#fff)}.t2{--barva:var(--oranz);--na:var(--ink);--c100:#e2622f;--c85:#e8794d}
+.klic{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--barva);margin-right:8px}
+.det td{background:var(--drevo);height:auto;padding:12px;text-align:left}
+.det table{max-width:640px}.det td td{height:32px;padding:0 7px;text-align:right;border-color:#e6d5b8}.det td td:first-child{text-align:left}
+.napoveda{color:var(--seda);font-size:15px;margin:10px 0 0}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;padding:9px 12px;border-radius:3px;font-size:14px;max-width:240px}
+#tip b{display:block}
+
+@media(min-width:1180px){.hr>thead th{width:42px}.hr>thead>tr>:nth-child(3){width:58px}.hr>thead>tr>:nth-child(4){width:46px}.hr>thead>tr>:nth-child(9){width:62px}.hr>thead>tr>:nth-child(10){width:54px}.hr>thead>tr>:nth-child(11){width:48px}.hr>thead>tr>:nth-child(n+12){width:38px}.hr>thead>tr>:nth-child(14){width:46px}}
+
+/* vyvoj skore a srovnani */
+.dve{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 56px}
+#vyv svg{display:block;width:100%;height:280px;touch-action:pan-y}
+#vyv text{font:14px var(--pismo);fill:var(--seda)}#vyv .kdo{font-weight:600;fill:var(--ink)}
+#stav{min-height:24px;margin:0 0 6px}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,auto) minmax(0,1fr);gap:0 12px;align-items:baseline;padding:8px 0 0}
+.par>:first-child{text-align:left}.par>:last-child{text-align:right}.par .n{font-size:17px;font-weight:400;color:var(--seda)}.par .n.v{font-weight:600;color:var(--ink)}
+.par small{font:14px var(--pismo);color:var(--seda)}.par>span:nth-child(2){text-align:center;font-size:15px}
+.delic{display:flex;gap:2px;height:4px;margin:4px 0 4px}.delic i{background:var(--c100);border-radius:2px}
+details{margin-top:40px;border-top:1px solid var(--linka)}summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--seda)}
+.jen-mobil,.dnp,#posuv,.celkem,.dal,.pruh{display:none}
+.ram{position:relative}
+
+@media(max-width:1000px){.zapasy{grid-template-columns:repeat(2,minmax(0,1fr))}.dve{display:block}}
+@media(max-width:980px){
+ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+ .lista{min-height:52px}
+ .nav{position:fixed;z-index:8;left:0;right:0;bottom:0;margin:0;gap:0;background:#fff;border-top:1px solid var(--linka);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .nav a{flex:1;justify-content:center;color:var(--seda);padding:0 4px;min-height:56px;font-size:15px}
+ .nav a[aria-current]{color:var(--liga);box-shadow:inset 0 4px var(--liga)}
+ .titul{padding:10px 0 18px}
+ .jen-mobil{display:flex}
+ .tabule{gap:10px 12px;padding:4px 0 20px}
+ main[data-zal=rotace] :is(.box,#s-vyvoj,#s-srov),main[data-zal=box] :is(.g,.jen-rot,#s-vyvoj,#s-srov),main[data-zal=vyvoj] :is(#s-hraci,#s-srov),main[data-zal=srov] :is(#s-hraci,#s-vyvoj){display:none}
+ .sekce{padding-top:20px}
+ main[data-zal=rotace] .hr{table-layout:fixed;min-width:calc(var(--minut)*6.3px + 104px)}
+ main[data-zal=rotace] .hr>thead>tr>:first-child{width:124px}main[data-zal=rotace] .hr>thead>tr>.min{width:50px}main[data-zal=rotace] .hr>thead>tr>.pts{width:38px}
+ main[data-zal=rotace] .hr>*>tr>.pts{padding-right:0}
+ main[data-zal=rotace] .hr>*>tr:not(.det)>:is(:first-child,.pts){position:sticky;left:0;right:0;background:#fff;overflow:hidden;text-overflow:ellipsis}
+ .g{padding:0 2px 0 0}
+ .hr>tbody>.det>td>*{position:sticky;left:8px;width:calc(100vw - 48px)}
+ main[data-zal=box] .roz{min-height:40px}main[data-zal=box] .hr>tbody>tr:not(.det)>td{height:40px;border-top:1px solid var(--linka)}
+ main[data-zal=box] .hr>*>tr>:first-child{position:sticky;left:0;background:#fff;z-index:1;padding-right:10px;box-shadow:1px 0 var(--linka)}
+ main[data-zal=box] .hr>tbody>.det>td{position:relative;left:auto;z-index:3;box-shadow:none;background:var(--drevo)}
+ /* box score: tabulka pokračuje vpravo */
+ main[data-zal=box] .posun{scrollbar-width:none}main[data-zal=box] .posun::-webkit-scrollbar{display:none}
+ main[data-zal=box] .vic::after{content:"";position:absolute;right:0;top:46px;bottom:28px;width:44px;background:linear-gradient(90deg,#fff0,#fff);pointer-events:none;z-index:2}
+ main[data-zal=box] .pretece .dal{display:flex;align-items:center;gap:9px;flex:none;min-height:40px;border:1px solid var(--liga);border-radius:6px;background:#fff;color:var(--liga);padding:0 14px;font-size:14.5px;font-weight:600;cursor:pointer}
+ .dal::after,.ram:not(.vic) .dal::before{content:"";width:8px;height:8px;border:solid var(--liga);border-width:2px 2px 0 0;transform:rotate(45deg)}.ram:not(.vic) .dal::after{display:none}.ram:not(.vic) .dal::before{transform:rotate(-135deg)}
+ main[data-zal=box] .pretece .ovl{display:flex;align-items:center;gap:16px;margin-bottom:6px}.ovl .pruh{flex:1}
+ main[data-zal=box] .celkem{display:none}
+ main[data-zal=box] .pretece .pruh{display:block;position:relative;height:28px;touch-action:none;cursor:grab}
+ .pruh::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px;background:#ece7df}.pruh i{position:absolute;top:11px;height:6px;border-radius:3px;background:var(--liga)}
+ main[data-zal=rotace] .celkem{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 4px;padding:2px 0 12px;margin-bottom:4px;border-bottom:1px solid #d9c39a;line-height:1.3}
+ .celkem b{grid-column:1/-1;font-weight:600}.celkem>span{text-align:center}.celkem small{display:block;font-size:13px;color:var(--seda)}.celkem .n{font-size:16px;font-weight:600}
+ .det td{padding:8px}
+ main[data-zal=box] .hr>tbody>.det>td{padding:8px 0}main[data-zal=box] .hr>tbody>.det>td>*{left:0;width:calc(100vw - 32px)}.det td td,.det th{padding:0 clamp(2px,1.2vw,5px)}
+}
+@media(max-width:600px){
+ main[data-zal=rotace] .dnp{display:inline-block;margin-left:-20px;font-size:13px;font-weight:400}main[data-zal=rotace] .hr>*>tr>.pts{overflow:visible!important}
+ /* posuvník */
+ main[data-zal=rotace] #posuv{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:#fff;margin:0 calc(var(--okraj)*-1);padding:12px var(--okraj);border-bottom:1px solid var(--linka)}
+ #posuv>button{flex:none;width:44px;height:44px;border:0;border-radius:6px;background:var(--liga);cursor:pointer;display:grid;place-items:center}
+ #posuv>button::before{content:"";width:10px;height:10px;border:solid #fff;border-width:2.5px 2.5px 0 0;transform:translateX(-2px) rotate(45deg)}#vlevo::before{transform:translateX(2px) rotate(-135deg)!important}
+ #posuv>button:disabled{background:#ece7df;cursor:default}#posuv>button:disabled::before{border-color:#8c8276}
+ #draha{flex:1;display:flex;position:relative;height:44px;background:#ece7df;border-radius:6px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+ #draha button{position:relative;z-index:1;border:0;border-left:1px solid #cfc6b9;background:none;padding:0;font-size:14.5px;color:var(--seda);cursor:inherit}#draha button:first-child{border:0}#draha.ot button{font-size:13px}#draha.ot .kratsi{font-size:0}#draha.ot .kratsi::before{content:attr(data-k);font-size:13px}#draha .videt{color:var(--ink);font-weight:600}
+ #okno{position:absolute;top:0;bottom:0;background:#fff;border:2px solid var(--liga);border-radius:6px}
+ main[data-zal=rotace] .hr{width:calc(116px + var(--minut)*(100vw - 146px)/10 + (var(--casti) - 1)*9px);min-width:0}
+ main[data-zal=rotace] .posun{scrollbar-width:none;overscroll-behavior-x:contain}main[data-zal=rotace] .posun::-webkit-scrollbar{display:none}
+ main[data-zal=rotace] .hr>*>tr:not(.det)>:is(:first-child,.pts){z-index:2}
+ main[data-zal=rotace] .hr>*>tr:not(.det)>.pts{box-shadow:3px 0 #fff}main[data-zal=rotace] .hr>*>tr:not(.det)>:first-child{box-shadow:-3px 0 #fff}
+ .rot i{font-size:15px}.lavice .rot span+span::before{top:0}
+ main[data-zal=rotace] .hr>*>tr>.min{display:none}
+ main[data-zal=rotace] .hr>thead>tr>:first-child{width:88px}main[data-zal=rotace] .hr>thead>tr>.pts{width:26px;padding-left:0}
+ main[data-zal=rotace] .hr>tbody>tr>.pts{padding-left:0}
+ main[data-zal=rotace] .hr>tbody>.hrac>td{height:34px}main[data-zal=rotace] .rot{height:34px}
+ main[data-zal=rotace] .jm{font-size:13.5px;padding-right:3px}main[data-zal=rotace] .roz{min-height:34px;display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--barva);text-decoration-thickness:1px;text-underline-offset:4px}main[data-zal=rotace] .roz::before{display:none}
+}
+@media(max-width:640px){.zapasy{grid-template-columns:minmax(0,1fr)}.filtr label{width:100%}.filtr select{flex:1}}
+
+/* seznam hracu */
+input[type=search],input[type=number]{min-height:44px;padding:0 12px;border:1px solid #8c8276;border-radius:3px;background:#fff;color:var(--ink);font:16px var(--pismo);min-width:0}input[type=number]{width:72px}
+.tab td{height:36px}.tab thead td,.tab tbody tr:first-child td{border-top-color:var(--linka)}.vlevo{text-align:left}
+.radky th{padding:0}.radky th button{border:0;background:none;padding:0 4px;min-height:44px;width:100%;text-align:inherit;cursor:pointer;color:var(--seda)}.radky th[aria-sort$=ending] button{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--oranz)}
+.radky td:first-child a{display:inline-flex;align-items:center;min-height:36px;font-weight:500;color:var(--ink);text-decoration:none}.radky td:first-child a:hover{color:var(--liga);text-decoration:underline}.radky .raz{font-weight:600}.radky tbody tr:hover td{background:var(--drevo)}.uz{display:none}
+/* stranka hrace */
+.osoba{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:4px 0}.osoba p{margin:4px 0 0;font-size:14.5px}
+.sezona a{color:#fff;text-decoration:none;min-height:44px;padding:0 16px;display:flex;align-items:center;font-weight:600}.sezona a[aria-current]{background:#fff;color:var(--liga)}
+.osoba .sezona{border-width:1px}.osoba .sezona a{min-height:36px;padding:0 12px;font-size:14px;font-weight:500}
+.cisla{display:flex;flex-wrap:wrap;gap:8px 26px;padding:12px 0 18px}.cisla b{display:block;font-size:17px;line-height:1.3}.cisla span{font-size:13px;opacity:.85}
+.hracstr>[data-s]{display:none;padding-top:18px}
+.hracstr[data-zal=stat]>[data-s=stat],.hracstr[data-zal=rotace]>[data-s=rotace],.hracstr[data-zal=forma]>[data-s=forma],.hracstr[data-zal=strelba]>[data-s=strelba],.hracstr[data-zal=spolu]>[data-s=spolu],.hracstr[data-zal=max]>[data-s=max]{display:block}
+.hracstr .zal button{font-size:14.5px}
+/* filtry */
+#filtry,.filtry{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13.5px}#filtry>div,#srovnat>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px}#filtry span,#srovnat span{color:var(--seda);margin-right:4px}
+#filtry button,#srovnat button,.volba button{border:1px solid var(--linka);border-radius:4px;background:#fff;color:var(--seda);min-height:30px;padding:0 10px;font-size:13.5px;cursor:pointer}#filtry button:hover,#srovnat button:hover,.volba button:hover{border-color:var(--liga);color:var(--liga)}
+#filtry [aria-pressed=true],#srovnat [aria-pressed=true],.volba [aria-pressed=true]{background:var(--liga);border-color:var(--liga);color:#fff}
+#filtry input{width:46px;min-height:30px;padding:0 6px;border:1px solid var(--linka);border-radius:4px;font-size:13.5px;text-align:center;appearance:textfield;-moz-appearance:textfield}#filtry input::-webkit-inner-spin-button{display:none}
+.volba{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:10px}
+/* skupiny: jen tak široké, jak potřebují */
+.obd,.cel{font-size:13.5px;font-weight:400;color:var(--seda);margin:16px 0 8px}.cel{margin-top:22px}
+.dva{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.dva>div{display:contents}
+.hracstr section{border:1px solid #ebe5dc;border-radius:6px;padding:10px 14px 8px;max-width:100%}.hracstr section.sekce{margin-top:12px;width:fit-content}
+.hracstr section h2{font-size:13.5px;font-weight:600;line-height:1.4;margin:0 0 2px}.hracstr h3{font-size:13.5px;font-weight:500;color:var(--seda);margin:8px 0 0}.hracstr .dal2{margin-top:14px!important}
+.hracstr .tab{width:auto;font-size:14px}.hracstr .tab th{padding:3px 8px;font-size:13px}.hracstr .tab td{border:0;height:27px;padding:0 8px;line-height:1.3}.hracstr .tab tr>:first-child{padding-left:0;padding-right:14px;text-align:left}.hracstr .tab tr>:last-child{padding-right:0}
+.hracstr .tab td:first-child{color:var(--seda);font-size:13.5px}.hracstr .tab td.n{font-size:14px;font-weight:400}.hracstr .tab td:nth-child(2){font-weight:600}
+.hracstr section a{text-decoration:none}.hracstr section a:hover{text-decoration:underline}
+.zm{font-size:13px}.souc td{border-top:1px solid #ebe5dc!important}.hracstr .souc td.n{font-weight:400!important}.hracstr .pod td:first-child{padding-left:14px}.hracstr .pod td.n{font-weight:400!important}
+.kd,.vy2,.sc{color:var(--seda);font-size:13px}.hracstr .napoveda{font-size:13.5px;max-width:90ch}.hracstr section .napoveda{margin:6px 0 2px}
+/* zápasy hráče: jen graf, minuty a body */
+.moje .box{display:none!important}.moje{max-width:1000px}
+.moje .roz{width:100%;gap:8px;font-size:13.5px}.moje .kd{flex:none;width:44px;text-align:right}.moje .so{flex:1;overflow:hidden;text-overflow:ellipsis}.moje .nic::before{visibility:hidden}.moje .nic{cursor:default;color:var(--seda)}
+.moje td.n{font-size:13.5px}.moje .det table{width:auto}.moje .det td td{height:26px;font-size:13.5px}.moje .det .profil{font-size:14px;min-height:36px}
+@media(min-width:981px){.hlava:has(.osoba) .zpet{position:static;font-size:14px;min-height:32px}.moje.hr>thead>tr>:first-child{width:172px}.moje.hr>thead>tr>:nth-child(3){width:54px}.moje.hr>thead>tr>:nth-child(4){width:40px}
+ .moje .celkem{display:flex;flex-wrap:wrap;gap:4px 22px;padding-bottom:8px}.moje .celkem b{width:100%;font-weight:600;font-size:14px}.moje .celkem small{display:block;font-size:13px;color:var(--seda)}.moje .celkem .n{font-size:14px}.moje .celkem>span{text-align:center;line-height:1.35}}
+#fgraf{max-width:860px}#fgraf svg{display:block;width:100%;touch-action:pan-y}#fgraf text{font:13px var(--pismo);fill:var(--seda)}#fgraf circle[data-i]{fill:var(--liga);opacity:.42}#fstav{min-height:22px;margin:4px 0;font-size:14px}
+.podil{display:flex;gap:2px;height:12px;margin:6px 0 4px}.podil div{border-radius:2px}.z1{background:var(--c100)}.z2{background:color-mix(in srgb,var(--liga) 38%,#fff)}.z3{background:#e2622f}.hracstr{--c100:color-mix(in srgb,var(--liga) var(--syt,78%),#fff)}.zony i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}.hracstr .zony .pod td:first-child{padding-left:17px}.soucty{display:flex;gap:18px;margin:6px 0 4px;font-size:13.5px;color:var(--seda)}.soucty b{color:var(--ink);font-weight:600}
+.kt{display:none}.strely .so{display:inline-block;min-width:88px}.strely .kd{display:inline-block;min-width:52px}
+.uz2{display:block;color:var(--seda)}.hracstr .petky td:nth-child(n){font-weight:400}.hracstr .petky td:first-child{color:var(--ink)}
+.nej td:nth-child(3){text-align:left!important;padding-left:16px!important}.nej td.n small{font-weight:400;color:var(--seda);margin-left:6px;font-size:13px}.nej .kd{margin-left:6px}
+.hracstr details{margin-top:28px;font-size:14px}.hracstr dl{gap:3px 14px}.hracstr dt{font-weight:500}
+@media(max-width:980px){
+ .sir{display:none}.uz{display:block;font-size:13px;line-height:1.3;color:var(--seda);white-space:normal}
+ .radky td{height:56px}.radky td:first-child a{min-height:24px;line-height:1.25}.radky td:first-child{padding:7px 8px 7px 0;white-space:normal}.radky{table-layout:fixed}.radky th{width:46px}.radky th:first-child{width:auto}
+ main[data-zal=rotace] .moje.hr>thead>tr>:first-child{width:170px}
+ #filtry button,#srovnat button,.volba button,#filtry input{min-height:38px;padding:0 12px}#filtry input{font-size:16px;width:52px;padding:0 4px}
+}
+@media(max-width:600px){
+ .moje{max-width:none}
+ .filtr label>select,.filtr label>input{flex:1}.filtr label{width:100%}
+ .cisla{display:grid;grid-template-columns:repeat(7,auto);justify-content:space-between;gap:8px 6px}.cisla b{font-size:15.5px}
+ .hracstr>[data-s=rotace]{padding-top:0}
+ .dva>section{flex:1 1 auto}.hracstr section.sekce{width:auto}.hracstr section{padding:10px 12px 8px}.hracstr section .tab{width:100%}
+ .hracstr .tab td,.hracstr .tab th{padding-left:4px;padding-right:4px}.hracstr .tab tr>:first-child{padding-right:6px}
+ .filtry{display:block}#srovnat{margin-top:8px}#filtry{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:14px;margin:0 calc(var(--okraj)*-1);padding:0 var(--okraj)}#filtry::-webkit-scrollbar{display:none}#filtry>div{flex:none;flex-wrap:nowrap}
+ main[data-zal=rotace] .moje.hr>thead>tr>:first-child{width:88px}
+ main[data-zal=rotace] .moje.hr>tbody>tr:not(.det)>td{height:42px}main[data-zal=rotace] .moje .rot{height:40px}
+ main[data-zal=rotace] .moje .roz{min-height:42px;line-height:17px;text-decoration:none;padding:3px 0;display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:0}.moje .roz .so{flex:none;color:var(--liga)}.moje .nic .so{color:inherit}.moje .roz .kd{text-align:left;width:auto}
+ .strely .so,.strely .kd{display:block;min-width:0;line-height:1.3}.dl{display:none}.kt{display:inline}.strely .sc{display:none}.hracstr .strely td{height:42px}
+ .dvoj th,.zony th{white-space:normal;vertical-align:bottom;line-height:1.2}.hracstr .tab td:first-child{white-space:normal;line-height:1.25}.hracstr .petky td{padding-top:4px;padding-bottom:4px}
+ .hracstr .nej td{height:38px;white-space:normal;line-height:1.3}.nej td:nth-child(3){width:46%}.nej .kd{display:block;margin:0}.nej td.n small{display:block;margin:0}.vy2{display:block}
+}
+@media(max-width:340px){.hracstr section{padding:8px}.hracstr .tab td,.hracstr .tab th{padding-left:2px;padding-right:2px;letter-spacing:-.2px}}
+@media(max-width:1180px) and (min-width:981px){.kt{display:none}}
+@media(min-width:760px){.hracstr dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}}
+/* střídání řádků */
+:root{--pruh:color-mix(in srgb,var(--liga) 5%,#fff)}
+.hracstr .tab tbody tr:nth-child(odd),.radky tbody tr:nth-child(odd){background:var(--pruh)}.radky tbody tr:hover td{background:var(--drevo)!important}
+.radky td{border-top:0}.radky thead th{border-bottom:1px solid var(--linka)}
+.hracstr .tab tr>:first-child{padding-left:8px}.hracstr .tab tr>:last-child{padding-right:8px}.hracstr .tab .pod td:first-child{padding-left:25px!important}.hracstr section{padding-left:8px;padding-right:8px}.hracstr section h2,.hracstr h3,.hracstr section .napoveda,.soucty,.podil,.hracstr section>p{margin-left:8px!important;margin-right:8px!important}
+.hracstr section>p{font-size:13.5px;color:var(--seda)}.hracstr .tab td:first-child{border-radius:3px 0 0 3px}.hracstr .tab td:last-child{border-radius:0 3px 3px 0}
+.radky td:first-child,.radky th:first-child button{padding-left:8px!important}.radky td:last-child,.radky th:last-child button{padding-right:8px}
+@media(max-width:600px){.hracstr .tab tr>:first-child{padding-left:6px}.hracstr .tab tr>:last-child{padding-right:6px}.hracstr section{padding-left:5px;padding-right:5px}.radky td,.radky th button{padding-right:3px!important;padding-left:2px}.zony th{max-width:52px}.hracstr .tab .pod td:first-child{padding-left:23px!important}}
+@media(max-width:374px){.hracstr .tab td,.hracstr .tab th{padding-left:2px;padding-right:2px}.hracstr:not(.tymstr) .zony tr>:nth-child(5){display:none}}
+.dva>.sloup{display:flex;flex-direction:column;gap:12px}.sloup .tab{width:100%}
+@media(max-width:600px){.dva>.sloup{width:100%}}@media(max-width:374px){.strely tr>:nth-child(5){display:none}}
+[hidden]{display:none!important}
+/* pole ve filtrech lehce v barvě ligy */
+.filtr :is(select,input){background-color:color-mix(in srgb,var(--liga) 8%,#fff);border-color:color-mix(in srgb,var(--liga) 60%,#fff);border-radius:4px}
+.filtr :is(select,input):hover{background-color:color-mix(in srgb,var(--liga) 13%,#fff)}
+/* tymy */
+.hracstr[data-zal=tab]>[data-s=tab],.hracstr[data-zal=sest]>[data-s=sest],.hracstr[data-zal=zap]>[data-s=zap],.hracstr[data-zal=hr]>[data-s=hr],.hracstr[data-zal=nahr]>[data-s=nahr]{display:block}
+.tymstr .radky{width:auto;min-width:min(100%,560px);font-size:14px;table-layout:auto}.tymstr .radky th{width:auto;padding:0}.tymstr .radky th button{min-height:36px;padding:0 9px;font-size:13px;white-space:nowrap}.tymstr .radky td{height:30px;padding:0 9px}.tymstr .radky td:first-child{color:var(--ink)}.tymstr .radky td:first-child a,.tymstr .radky a{min-height:0;color:var(--ink);font-weight:500;text-decoration:none}.tymstr .radky a:hover{color:var(--liga);text-decoration:underline}
+.tymstr .radky td:nth-child(2):not(.raz):not(.tuc){font-weight:400}.tymstr .radky .raz.n,.tymstr .radky .tuc.n{font-weight:600}.tymstr .radky .cis,.tymstr .radky .por{color:var(--seda)!important;font-weight:400!important;width:30px;text-align:right}.tymstr .radky td.vlevo,.tymstr .radky th.vlevo button{text-align:left}
+.forma{display:inline-flex;gap:2px;vertical-align:middle}.tymstr .forma a,.vp{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:3px;font-size:13px;font-weight:600!important;text-decoration:none!important}.tymstr .forma .vy,.vp.vy{background:var(--c100);color:#fff!important}.tymstr .forma .pr,.vp.pr{background:#ece7df;color:var(--seda)!important}.vp{margin-right:8px}
+.vy.vy{margin-left:0;display:inline-grid}
+.tymstr .volba{padding-bottom:8px}.szm small.zm{display:inline-block;min-width:38px;margin-left:4px}.tymstr .obd:empty{display:none}
+.sestl small{display:block;font-size:13px;color:var(--seda)}.hracstr .sestl td{padding-top:4px;padding-bottom:4px}.hracstr .sestl td:first-child{color:var(--ink);min-width:220px;white-space:normal}.hracstr .sestl td:nth-child(2){font-weight:400}.hracstr .sestl td:last-child{font-weight:600}.sestl td:last-child small{font-weight:400}
+.stab p{max-width:80ch;color:var(--seda)}.odkaz{border:0;background:none;padding:4px;color:var(--liga);cursor:pointer;font-size:13.5px}
+.tymstr .jmena{white-space:normal}.tz td:nth-child(3){color:var(--seda)}
+.teplo{width:fit-content;margin-bottom:16px}#tepl{width:auto;border-collapse:separate;border-spacing:2px}#tepl td{width:30px;min-width:30px;height:26px;padding:0;border:0;text-align:center;font-size:13px;border-radius:2px;background:#f7f4ef;font-variant-numeric:tabular-nums}#tepl td[data-p]{background:color-mix(in srgb,var(--liga) var(--o),#fff)}#tepl .tm{color:#fff}#tepl tbody th{text-align:right;color:var(--ink);padding:0 8px 0 4px;position:sticky;left:0;background:#fff;z-index:1}#tepl thead th{height:104px;padding:0;vertical-align:bottom;position:relative}#tepl thead span{position:absolute;left:50%;bottom:4px;transform-origin:0 50%;transform:rotate(-60deg);color:var(--ink)}#tepl{padding-right:44px}
+.tymstr .posun{scrollbar-width:none}.tymstr .posun::-webkit-scrollbar{display:none}
+.tymstr .vic::after{content:"";position:absolute;right:0;top:46px;bottom:0;width:36px;background:linear-gradient(90deg,#fff0,#fff);pointer-events:none;z-index:2}
+.tymstr .pretece .ovl{display:flex;align-items:center;gap:16px;margin-bottom:6px}.tymstr .pretece .dal{display:flex;align-items:center;gap:9px;flex:none;min-height:40px;border:1px solid var(--liga);border-radius:6px;background:#fff;color:var(--liga);padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}
+.tymstr .pretece .pruh{display:block;flex:1;position:relative;height:28px;touch-action:none;cursor:grab}.tymstr .pruh::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;border-radius:3px;background:#ece7df}.tymstr .pruh i{position:absolute;top:11px;height:6px;border-radius:3px;background:var(--liga)}
+.tymstr .dal::after,.tymstr .ram:not(.vic) .dal::before{content:"";width:8px;height:8px;border:solid var(--liga);border-width:2px 2px 0 0;transform:rotate(45deg)}.tymstr .ram:not(.vic) .dal::after{display:none}.tymstr .ram:not(.vic) .dal::before{transform:rotate(-135deg)}
+@media(max-width:980px){.tymstr .radky td{height:38px}.tymstr .radky .vlevo{position:sticky;left:0;z-index:1;background:#fff}.tymstr .radky tbody tr:nth-child(odd) .vlevo{background:var(--pruh)}.tymstr .radky tr>.vlevo{padding-left:6px}}
+@media(max-width:600px){.tymstr .mob{display:none}.tymstr .cis{display:none}.tymstr .radky{min-width:100%}.tymstr .radky td,.tymstr .radky th button{padding:0 6px!important}.tymstr .radky td.vlevo{white-space:normal;line-height:1.25;min-width:112px;max-width:150px;padding:5px 6px!important}.tymstr .radky td.jmena{max-width:190px}.tymstr .ligat td.vlevo{max-width:none}.tymstr .ligat .por{width:22px}.tymstr .forma a{width:18px}.sestl small{white-space:normal}.hracstr .sestl td:first-child{min-width:120px}.tymstr .volba{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--okraj)*-1);padding-left:var(--okraj);padding-right:var(--okraj)}.tymstr .volba button{flex:none}.teplo{width:auto}.zp .kd{display:inline}.tymstr .dva>.sloup{width:100%}.tz th{white-space:normal}}
+/* telefon: obsah na celou šířku, bez rámečků */
+@media(max-width:600px){
+ :root{--okraj:12px}
+ .hracstr section{border:0;border-radius:0;padding:0;width:100%!important}.hracstr section h2,.hracstr h3,.hracstr section .napoveda,.soucty,.podil,.hracstr section>p{margin-left:0!important;margin-right:0!important}.hracstr section h2{font-size:15px;padding-bottom:2px}
+ .dva{gap:20px 14px}.dva>.sloup{gap:20px}.hracstr section.sekce{margin-top:20px}
+ .hracstr .tab tr>:first-child{padding-left:5px}.hracstr .tab tr>:last-child{padding-right:5px}
+ .zal button{padding:0 11px}
+ .petky,.sestl,.petky :is(thead,tbody),.sestl :is(thead,tbody){display:block}
+ .petky tr,.sestl tr{display:grid!important;grid-template-columns:repeat(4,1fr);padding:6px 0}.petky thead tr,.sestl thead tr{padding:0}
+ .petky tr>*,.sestl tr>*{display:block;height:auto!important;padding:1px 6px!important}.petky td:first-child,.sestl td:first-child{grid-column:1/-1;max-width:none}.petky th:first-child,.sestl th:first-child{display:none}.sestl td:last-child small{display:none}.sestl td:first-child small{display:inline;margin-left:8px}
+ .petky tr>:not(:first-child),.sestl tr>:not(:first-child){text-align:left}
+ .tymstr .sestt .jmena{min-width:150px}
+}
+@media(max-width:330px){.zal button{padding:0 9px}.cisla{gap:8px 2px}.cisla b{font-size:14.5px}#filtry button,#srovnat button,.volba button{padding:0 9px}}
+
+.zp .kd{display:inline-block;min-width:50px;color:var(--seda);font-weight:400}
+.nej .vy2{display:block;font-size:13px;color:var(--seda);white-space:nowrap}
+.szm .radky th button,.tymstr .szm th button{padding:0 6px}.tymstr .szm td{padding:0 6px}.szm small.zm{min-width:34px;margin-left:2px}
+@media(max-width:600px){.tymstr .ligat .forma a{width:16px;height:20px}.tymstr .ligat .forma{gap:1px}.tymstr .ligat td,.tymstr .ligat th button{padding:0 4px!important}.nej td:first-child{white-space:nowrap}}
+@media(max-width:374px){.tymstr .tz tr>:nth-child(3){display:none}.zony td,.zony th{letter-spacing:-.01em}.hracstr .zony tr>:first-child{padding-left:0!important}.hracstr .zony .pod td:first-child{padding-left:17px!important}.hracstr .zony i{margin-right:5px}}
+
+@media(max-width:980px){.tymstr .ligat td,.tymstr .ligat th button{padding:0 6px}}
+@media(max-width:600px){.hracstr .nej td{padding-left:4px;padding-right:4px}.nej td:last-child a{white-space:nowrap}}
+/* telefon: šest záložek v mřížce 3 × 2, všechny vidět */
+@media(max-width:600px){.zal:has(>:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;padding-top:10px;padding-bottom:10px}
+.zal:has(>:nth-child(6)) button{min-width:0;min-height:40px;height:40px;margin:0;padding:0 2px;border:1px solid var(--linka,#ddd6cb);border-radius:6px;background:#fff;font-size:14px;text-align:center;white-space:nowrap}
+.zal:has(>:nth-child(6)) button::after{display:none}
+.zal:has(>:nth-child(6)) button[aria-selected=true]{background:var(--liga);border-color:var(--liga);color:#fff}}
+@media(max-width:600px){.zal:has(>:nth-child(6)) button{justify-content:center;box-shadow:none}}
+@media(max-width:374px){.zal:has(>:nth-child(6)){grid-template-columns:1fr 1fr auto;gap:5px}.zal:has(>:nth-child(6)) button{font-size:13px;letter-spacing:-.01em}}
+
+.skd{display:inline-flex;font-variant-numeric:tabular-nums}.skd span{width:3ch;text-align:right}.skd span+span{text-align:left}
+.vp{margin-right:2px}
+/* skupiny statistik jsou hlavní volba, filtry vedlejší */
+#skup{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px;margin:0}
+#skup button{min-height:44px;height:auto;padding:0 18px;border:0;border-radius:8px;background:color-mix(in srgb,var(--liga) 11%,#fff);color:var(--liga);font-size:16px;font-weight:600}
+#skup button:hover{background:color-mix(in srgb,var(--liga) 20%,#fff)}
+#skup button[aria-pressed=true]{background:var(--liga);color:#fff}
+#filtry button,#srovnat button{border-color:transparent;background:none;color:var(--seda);font-weight:400}
+#filtry button:hover,#srovnat button:hover{color:var(--liga);text-decoration:underline}
+#filtry button[aria-pressed=true],#srovnat button[aria-pressed=true]{background:color-mix(in srgb,var(--liga) 11%,#fff);color:var(--liga);font-weight:600}
+#srovnat button[data-c]:first-child{border-color:var(--linka)}
+.tymstr .filtry{border-top:1px solid var(--linka);padding-top:8px;margin-bottom:10px}
+@media(max-width:600px){#skup{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible}#skup button{min-width:0;min-height:42px;padding:0 2px;font-size:13.5px;letter-spacing:-.01em;border-radius:6px}}
+@media(max-width:374px){#skup{grid-template-columns:1fr 1fr}#skup button{font-size:14px}}
+#filtry button[aria-pressed=true],#srovnat button[aria-pressed=true]{border-color:transparent!important}
+@media(max-width:600px){#skup button{line-height:1.15}}
+/* filtry: jemný okraj */
+#filtry button,#srovnat button,#srovnat button[data-c]:first-child{border-color:color-mix(in srgb,var(--linka) 75%,#fff)}
+#filtry button:hover,#srovnat button:hover{border-color:var(--liga);text-decoration:none}
+#filtry button[aria-pressed=true],#srovnat button[aria-pressed=true]{border-color:color-mix(in srgb,var(--liga) 35%,#fff)!important}
+/* tabulka ligy se na telefon vejde celá */
+@media(max-width:600px){.tymstr .ligat td.vlevo{min-width:0;white-space:nowrap}}
+@media(max-width:374px){.tymstr .ligat{font-size:13.5px}.tymstr .ligat td,.tymstr .ligat th button{padding:0 2px!important}.tymstr .ligat td.vlevo{padding:0 2px!important}.tymstr .ligat th button{font-size:13px;letter-spacing:-.02em}.tymstr .ligat .por{width:18px}.tymstr .ligat .forma a{width:13px}.tymstr .ligat tr>:last-child{padding-left:5px!important}}
+@media(max-width:302px){.tymstr .ligat .por{width:16px}.tymstr .ligat tr>:last-child{padding-left:3px!important}.tymstr .ligat .forma{gap:0}.tymstr .ligat .forma a{border-radius:2px}}
+
+.rozb,.tel{display:none!important}
+@media(max-width:600px){.filtry:has(.rozb){display:block;overflow:visible}.rozb{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.rozb button{position:relative;display:block;min-width:0;min-height:48px;padding:5px 26px 5px 10px;border:1px solid var(--linka);border-radius:6px;background:#fff;text-align:left;cursor:pointer;line-height:1.3}
+.rozb span{display:block;font-size:13px;color:var(--seda)}.rozb b{display:block;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rozb button::after{content:"";position:absolute;right:12px;top:17px;width:7px;height:7px;border:solid var(--liga);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rozb [aria-expanded=true]{border-color:var(--liga)}.rozb [aria-expanded=true]::after{top:22px;transform:rotate(-135deg)}
+.filtry:has(.rozb)>:is(#filtry,#srovnat){display:none!important}
+.filtry[data-otevr=filtry]>#filtry,.filtry[data-otevr=srovnat]>#srovnat{display:grid!important;gap:10px;margin:8px 0 0!important;padding:10px!important;border-radius:6px;background:var(--pruh);overflow:visible}
+.rozb~:is(#filtry,#srovnat)>div{flex-wrap:wrap}.rozb~:is(#filtry,#srovnat) button{background:#fff}.rozb~:is(#filtry,#srovnat) button[aria-pressed=true]{background:var(--liga);color:#fff}
+.rozb~#filtry span{min-width:80px}#srovnat .pc{display:none}#srovnat .tel{display:flex!important}}
+/* srovnání sezón */
+.srovstr[data-zal=tym]>[data-s=tym],.srovstr[data-zal=hrac]>[data-s=hrac],.srovstr[data-zal=klub]>[data-s=klub]{display:block}
+.srovstr>#skup{margin-top:18px}.srovstr>.filtry{margin-top:18px;border:0;padding:0}.srovstr>#skup:not([hidden])+.filtry{margin-top:0;border-top:1px solid var(--linka);padding-top:8px}.srovstr #srovnat{margin:0}
+.srovstr #srovnat button[data-m]:first-of-type{border-color:color-mix(in srgb,var(--linka) 75%,#fff)}
+.lo{color:var(--seda);font-weight:400}.lonsk,.zmeny td small{display:block;font-size:13px;color:var(--seda);font-weight:400;margin:0}
+.hracstr .zmeny td{height:38px;font-weight:400}.hracstr .zmeny td:last-child{font-weight:600}.zmeny .mez th{text-align:left!important;color:var(--ink);font-weight:600;padding-top:12px;background:#fff}.zmeny .mez{background:#fff!important}
+.srovstr .radky td{height:38px}
+@media(max-width:600px){.srovstr .radky td.vlevo{max-width:170px}}
+
+.srovstr .obd{margin-top:10px}.srovstr>.filtry{margin-bottom:0}.rok{white-space:nowrap}
+.hracstr .zmeny{width:100%}
+@media(max-width:600px){.srovstr .rozb~:is(#filtry,#srovnat)>div>span{display:none}}
+
+[data-mys] :focus-visible{outline:none}[data-mys] :is(input,select):focus-visible{outline:2px solid var(--liga);outline-offset:0}
+@media(max-width:600px){.zal:has(>:nth-child(6)){grid-template-columns:repeat(3,minmax(max-content,1fr))}}
+/* žebříčky */
+.zebstr #popis:empty{display:none}.zeb td.cis,.zeb th:first-child{width:22px;color:var(--seda)!important;font-weight:400!important;text-align:right;padding-left:4px!important}
+.hracstr .zeb td{height:38px;font-weight:400;line-height:1.25}.hracstr .zeb td.kdo{color:var(--ink);white-space:normal}.hracstr .zeb thead th:nth-child(2){text-align:left}.hracstr .zeb:not(.vyko):not(.rek):not(.milt) td:last-child,.hracstr .vyko td:nth-child(3){font-weight:600}
+.zeb td small{display:block;font-size:13px;color:var(--seda);font-weight:400;margin:0}.hracstr .zeb{width:100%}.hracstr .vyko td:last-child,.hracstr .rek td:last-child,.hracstr .vyko th:last-child{text-align:left}.hracstr .rek td:nth-child(2){font-weight:600}.rek td.kdo{max-width:230px}.hracstr .milt td b{font-weight:600}
+.zebstr .dva>section{min-width:250px}
+.zebstr .dva{align-items:flex-start}
+@media(max-width:600px){.nav a{font-size:13px}.hracstr .rek td:last-child{white-space:normal}}
+
+.hracstr.zebstr .zeb td.kdo,.hracstr.zebstr .zeb td.kdo a{text-align:left}.hracstr.zebstr .zeb td.kdo{font-weight:400}.zebstr .zeb td.cis,.zebstr .zeb.zeb th:first-child{display:table-cell}
+.zebstr .rek td.kdo{max-width:300px}
+@media(min-width:601px){.zebstr[data-zal=hr]>.dva,.zebstr[data-zal=vyk]>.dva,.zebstr[data-zal=mil]>.dva{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),400px))}.zebstr[data-zal=zapy]>.dva,.zebstr[data-zal=mil]>#popis{margin-top:18px}}
+@media(max-width:600px){.zebstr>.dva{margin-top:16px}.zebstr[data-zal=mil]>#popis{margin-top:14px}.hracstr .zeb td{padding-left:4px;padding-right:4px}.zebstr .zeb td.cis,.zebstr .zeb.zeb th:first-child{width:18px;padding-left:2px!important;padding-right:2px!important}.zebstr .vyko td:last-child a{white-space:nowrap}.zebstr .dva>section{min-width:0}}
+@media(max-width:330px){body:has(.tymstr) .cisla{grid-template-columns:repeat(5,1fr)}}
+
+@media(max-width:374px){.hracstr .vyko td,.hracstr .milt td{padding-left:2px;padding-right:2px;letter-spacing:-.01em}.zebstr .vyko td:last-child,.zebstr .vyko td:last-child a{white-space:normal}.zebstr .vyko td:last-child{min-width:92px}}
+@media(min-width:601px){.zebstr[data-zal=hr]>.dva,.zebstr[data-zal=vyk]>.dva,.zebstr[data-zal=mil]>.dva{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));max-width:1230px}.zebstr>.filtry{margin-bottom:12px}}
+@media(max-width:374px){.zebstr .vyko td:last-child{min-width:86px}.hracstr .vyko td.n{padding-left:0}}
+@media(min-width:601px) and (max-width:860px){.zebstr .dva>section{min-width:0}.zebstr .vyko td:last-child,.zebstr .vyko td:last-child a{white-space:normal}.hracstr .vyko td{padding-left:4px;padding-right:4px}}
+@media(min-width:861px){.zebstr[data-zal=vyk]>.dva{grid-template-columns:repeat(auto-fill,minmax(385px,1fr))}}
+
+/* počty střel: v řádku vždy jeden druh */
+@media(min-width:601px){.zebstr[data-zal]>.dva.po4,.zebstr[data-zal]>.dva.po2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:830px}.po4>section,.po2>section{min-width:0!important}}
+@media(min-width:1180px){.zebstr[data-zal]>.dva.po4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}.po4 td,.po4 th{padding-left:5px;padding-right:5px}}
+
+/* rekordy zápasů: všechny tabulky pod sebou se stejnými sloupci, vedle nich nejdelší střídání */
+.zebstr .rekordy{display:grid;gap:12px;min-width:0}.zebstr .rek{table-layout:fixed;width:100%}.zebstr .rek td.kdo{max-width:none}.zebstr .rek td:nth-child(2){width:74px}.zebstr .rek td:last-child{width:226px}
+@media(min-width:601px){.zebstr[data-zal=zapy]>.dva{display:grid;grid-template-columns:minmax(0,650px);gap:12px;align-items:start}.zebstr .rekordy>section{width:auto;max-width:none}.zebstr .rek td.kdo{white-space:nowrap}}
+@media(min-width:1180px){.zebstr[data-zal=zapy]>.dva{grid-template-columns:minmax(0,650px) minmax(0,480px)}}
+@media(min-width:601px) and (max-width:700px){.zebstr .rek td.kdo{white-space:normal}}
+/* telefon: název přes celou šířku, zápas pod ním, číslo vpravo */
+@media(max-width:600px){.zebstr .rekordy{gap:16px}.zebstr .rek,.zebstr .rek tbody{display:block}.zebstr .rek tr{display:grid;grid-template-columns:minmax(0,1fr) 62px;align-items:center;padding:6px 0}.zebstr .rek td,.zebstr .rek td:nth-child(2),.zebstr .rek td:last-child{display:block;width:auto;height:auto;padding:0 6px}.zebstr .rek td:nth-child(2){grid-column:2;grid-row:1/3}.zebstr .rek td:last-child{grid-column:1;grid-row:2;white-space:normal}.zebstr .rek td:last-child a{white-space:nowrap;margin-right:8px}.zebstr .rek td:last-child small{display:inline-block;white-space:nowrap}.zebstr .rek tr{padding:8px 0}.zebstr .rek td{line-height:1.35}.zebstr .rek td:nth-child(2){font-size:16px}}
+/* žebříčky: číselné sloupce všude stejně široké, takže stojí pod sebou i mezi tabulkami */
+.zebstr .zeb:not(.vyko):not(.rek):not(.milt){table-layout:fixed;width:100%}.zebstr .zeb:not(.vyko):not(.rek):not(.milt) th:first-child{width:30px}.zebstr .zeb:not(.vyko):not(.rek):not(.milt) th:nth-child(n+3){width:52px}.zebstr .zeb:not(.vyko):not(.rek):not(.milt) th:nth-child(n+3):last-child{width:72px}
+/* telefon: jméno a tým, pod nimi zápas, číslo samostatně vpravo */
+@media(max-width:600px){
+.zebstr .zeb:not(.vyko):not(.rek):not(.milt) th:first-child{width:24px}
+.zebstr .zeb:not(.vyko):not(.rek):not(.milt) td:last-child,.zebstr .vyko td:nth-child(3),.zebstr .milt td:nth-child(4){font-size:16px;letter-spacing:0}
+.zebstr .vyko,.zebstr .vyko :is(thead,tbody),.zebstr .milt,.zebstr .milt :is(thead,tbody){display:block;width:100%}
+.zebstr .vyko tr{display:grid;grid-template-columns:24px minmax(0,1fr) 70px;align-items:center}
+.zebstr .milt tr{display:grid;grid-template-columns:24px max-content minmax(0,1fr) 60px;align-items:center}
+.zebstr :is(.vyko,.milt) tbody tr{padding:7px 0}
+.zebstr.hracstr :is(.vyko,.milt) :is(td,th){display:block;width:auto;min-width:0;height:auto;padding:0 6px 0 0!important;line-height:1.4;letter-spacing:0}
+.zebstr.hracstr :is(.vyko,.milt) td.cis{grid-column:1;grid-row:1;align-self:start;padding-left:4px!important}
+.zebstr .vyko .kdo{grid-column:2}.zebstr .vyko td:nth-child(3){grid-column:3;grid-row:1/3;text-align:right}.zebstr .vyko td:last-child{grid-column:2;grid-row:2}.zebstr .vyko th:last-child{display:none!important}
+.zebstr .milt .kdo{grid-column:2/4}.zebstr .milt td:nth-child(3){grid-column:2;grid-row:2;text-align:left;color:var(--seda)}.zebstr .milt td:nth-child(5){grid-column:3;grid-row:2;text-align:left;color:var(--seda);font-weight:400}.zebstr .milt td:nth-child(5)::before{content:"průměr "}.zebstr .milt td:nth-child(4){grid-column:4;grid-row:1/3;text-align:right;font-weight:600}
+.zebstr .milt th:nth-child(2){grid-column:2/4}.zebstr .milt th:is(:nth-child(3),:nth-child(5)){display:none!important}.zebstr .milt th:nth-child(4){grid-column:4;text-align:right}
+.zebstr :is(.vyko,.milt) td.kdo a,.zebstr .vyko td:last-child a{margin-right:8px;white-space:nowrap}.zebstr :is(.vyko,.milt) td.kdo small,.zebstr .vyko td:last-child small{display:inline-block;white-space:nowrap}
+}
+@media(max-width:600px){.zebstr .zeb:not(.vyko):not(.rek):not(.milt) th:nth-child(n+3){width:36px}.zebstr .zeb:not(.vyko):not(.rek):not(.milt) th:nth-child(n+3):last-child{width:56px}.zebstr .zeb:not(.vyko):not(.rek):not(.milt) :is(td,th).kdo,.zebstr .zeb:not(.vyko):not(.rek):not(.milt) :is(td,th):nth-child(n+3){padding-left:2px}.zebstr .zeb:not(.vyko):not(.rek):not(.milt) tbody td{padding-top:4px;padding-bottom:4px}.zebstr .milt td:nth-child(3){padding-right:12px!important}}
+@media(max-width:600px){.zebstr .vyko tr{grid-template-columns:24px minmax(0,1fr) max-content}.zebstr .milt tr{grid-template-columns:24px max-content minmax(0,1fr) max-content}.zebstr.hracstr :is(.vyko,.milt) :is(td,th){padding-right:4px!important}.zebstr :is(.vyko,.milt) td.kdo a,.zebstr .vyko td:last-child a{margin-right:6px}}
+/* telefon: jméno hlavní odkaz, zápas pod ním tlumeně */
+@media(max-width:600px){.zebstr.hracstr :is(.vyko,.milt) td.kdo a{font-weight:600}.zebstr.hracstr .vyko td:last-child a{color:var(--ink);font-size:13px;font-weight:400}.zebstr.hracstr .vyko td:last-child a:is(:hover,:active){color:var(--liga)}}
+
+/* seznam hráčů se skupinami statistik */
+.hrseznam .filtr{padding:14px 0}.hrseznam .filtry{margin-top:0}.tymstr .hrl td.tymsl,.tymstr .hrl th.tymsl button{text-align:left;color:var(--seda)}.tymstr .hrl td.tymsl.raz.n{font-weight:400;color:var(--ink)}.tymstr .hrl td:nth-child(2) a{color:var(--liga)}.hrseznam .obd{margin:0 0 8px}
+@media(max-width:980px){.tymstr .hrl .tymsl{display:none}.tymstr .hrl td.vlevo{line-height:1.25;padding-top:5px;padding-bottom:5px}.tymstr .hrl .uz{display:block;font-weight:400;margin:0}}
+@media(max-width:600px){.hrseznam .filtr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0}.hrseznam .filtr label{display:block;font-size:13px;min-width:0}.hrseznam .filtr :is(input,select){display:block;width:100%;min-width:0;margin-top:3px;box-sizing:border-box}}
+@media(min-width:981px){.hrseznam #skup{gap:7px}.hrseznam #skup button{padding:0 13px;font-size:15.5px}}
+.tymstr .hrl th.vlevo button,.tymstr .hrl td.vlevo{padding-left:6px!important}.tymstr .hrl.szm small.zm{min-width:40px;margin-left:5px;white-space:nowrap}
+@media(max-width:600px){.tymstr .hrl td.vlevo{min-width:128px;max-width:160px}.hrseznam .filtr select{font-size:15px;padding:0 4px 0 8px}}
+
+/* nahrávky: řaditelné tabulky, dvojice přes celou šířku, hráči vedle sebe */
+.tymstr .nahr{min-width:100%}.tymstr .nahr td.vlevo a{color:var(--liga)}.tymstr .nahr .tm{display:inline;margin-left:8px;font-size:13px;font-weight:400;color:var(--seda)}.tymstr .nahr th.vlevo button,.tymstr .nahr td.vlevo{padding-left:6px!important}
+@media(min-width:601px){.zebstr[data-zal]>.dva.po1{grid-template-columns:minmax(0,1fr);max-width:830px}}
+@media(min-width:1180px){.zebstr[data-zal]>.dva.po1{grid-template-columns:1fr 1fr;max-width:1200px}.po1>section:first-child{grid-column:1/3}}
+@media(max-width:600px){.tymstr .nahr td.vlevo{min-width:140px;max-width:180px}.tymstr .nahr .tm{display:block;margin:0}}
+
+/* záhlaví: hřiště v rozměrech FIBA, název webu, úvod na první stránce */
+.kurt{width:auto;height:calc(100% - 20px);top:10px;right:var(--okraj);opacity:.2;stroke-width:1.1}
+.znacka{gap:11px;line-height:1.15}.znacka svg{width:34px;height:34px;flex:none}.znacka small{display:block;font-size:13px;font-weight:400;margin-top:2px}
+.hlava:has(.uvod) .znacka small{display:none}.uvod{padding:26px 0 34px;max-width:660px}.uvod h1{font-size:clamp(27px,3.6vw,42px)}.uvod p{margin:12px 0 0;font-size:17px;line-height:1.4;max-width:46ch}.hlava:has(.uvod) .kurt{opacity:.38}
+.nadp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:22px 0 6px}.nadp h2{font-size:24px}
+.nadp .sezona{border-color:var(--liga)}.nadp .sezona button{color:var(--liga)}.nadp .sezona button[aria-pressed=true]{background:var(--liga);color:#fff}
+@media(max-width:980px){.uvod{padding:12px 0 24px}.hlava:has(.uvod) .kurt{opacity:.2}}
+@media(max-width:600px){.uvod p{font-size:16px}.nadp{padding:16px 0 4px}.nadp h2{font-size:22px}}
+
+/* menu je hlavní, sezóna vedlejší volba hned u nadpisu */
+.nav a{font-weight:600}.sezona,.osoba .sezona{border:1px solid rgb(255 255 255/.45);border-radius:6px;overflow:hidden}.sezona button,.sezona a,.osoba .sezona a{min-height:34px;padding:0 11px;font-size:14px;font-weight:500}.sezona [aria-pressed=true],.sezona a[aria-current]{background:rgb(255 255 255/.16);color:#fff;font-weight:600}
+.titul,.osoba{justify-content:flex-start}.nadp{justify-content:flex-start;gap:10px 20px}.nadp .sezona{border-color:var(--linka)}.nadp .sezona button{color:var(--seda)}.nadp .sezona button[aria-pressed=true]{background:color-mix(in srgb,var(--liga) 11%,#fff);color:var(--liga)}
+.kurt,.hlava:has(.uvod) .kurt{display:none}.uvod p{text-wrap:balance}
+@media(min-width:981px){.nav a{font-size:16.5px}}
+@media(min-width:1100px){.kurt,.hlava:has(.uvod) .kurt{display:block;top:66px;height:calc(100% - 80px);opacity:.42}}
+@media(max-width:980px){.sezona button,.sezona a,.osoba .sezona a{min-height:38px}}
+
+@media(max-width:600px){.jen-pc{display:none}.zapstr .filtr{grid-template-columns:1fr;padding:8px 0}}
+.zapstr .filtr{padding:10px 0}
+
+/* výběr sezóny v horní liště */
+.sezona,.osoba .sezona{display:none}.vsez{display:flex;align-items:center;margin-left:16px;padding-left:20px;border-left:1px solid rgb(255 255 255/.3)}.vsez[hidden]{display:none}.lista .vsez{order:3}.lista .nav{margin-left:auto}.lista{gap:0}.znacka{margin-right:24px}
+.vsez span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vsez select{appearance:none;border:1px solid rgb(255 255 255/.45);border-radius:6px;color:#fff;font-size:14px;font-weight:500;min-height:34px;padding:0 28px 0 11px;cursor:pointer;background:no-repeat right 10px center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")}.vsez select:disabled{opacity:1;border-color:transparent;background-image:none;padding-right:11px;cursor:default}.vsez option{color:#17130f}
+.vsez select:focus-visible{outline-color:#fff!important}
+.zapstr .den{border:0;padding:0;margin-top:20px}.zapstr .den h2{font-size:18px;padding:0 0 8px;margin:0}.zapstr .den:first-child{margin-top:14px}
+@media(max-width:980px){.vsez{margin-left:auto;padding-left:0;border:0}.vsez select{min-height:38px}.znacka{margin-right:12px;padding:6px 0}}
+
+/* značka psaná políčky a míč v pozadí */
+.napis{display:block}.znacka .napis{width:auto;height:21px}.znacka .kos{width:38px;height:38px}.znacka small{margin-top:5px}.zb{fill:#fff}.zd{fill:color-mix(in srgb,var(--liga) 26%,#fff)}.zo{fill:var(--oranz)}.hlava:has(.uvod) .znacka .napis{height:27px}
+.tb{stroke:#fff}.td{stroke:color-mix(in srgb,var(--liga) 26%,#fff)}.to{stroke:var(--oranz)}
+.hlava>.poz{position:absolute;top:0;right:0;height:100%;width:min(520px,60%)}
+@media(max-width:600px){.hlava>.poz{opacity:.7;width:75%}}
+@media(max-width:600px){.znacka .kos{width:34px;height:34px}.znacka{gap:9px}.znacka .napis,.hlava:has(.uvod) .znacka .napis{height:19px}}
+@media(max-width:374px){.znacka{margin-right:8px;gap:7px}.znacka .kos{width:30px;height:30px}.znacka .napis,.hlava:has(.uvod) .znacka .napis{height:16.5px}.znacka small{max-width:118px}}
+/* zápasy: stejná tabulka jako na ostatních stránkách, celý řádek vede na zápas */
+.zapstr .zaps{width:auto;min-width:min(100%,660px)}.zapstr .zaps th{text-align:left;padding:0 9px;height:32px;font-size:13px}.zapstr .zaps tr.zr{position:relative}.zapstr .zaps td{height:32px;padding:0 9px;color:var(--seda);text-align:left;font-weight:400;white-space:nowrap}.zapstr .zaps td.v,.zapstr .zaps b.v{color:var(--ink);font-weight:600}
+.zapstr .zaps .dt{color:var(--ink);width:84px}.zapstr .dn{display:inline-block;width:20px;color:var(--seda)}.zapstr .zaps .sk a{font-weight:400;color:var(--seda);text-decoration:none;font-variant-numeric:tabular-nums}.zapstr .sk b{font-weight:400;display:inline-block;min-width:25px}.zapstr .sk b:first-child{text-align:right}.zapstr .sk i{font-style:normal;padding:0 2px}.zapstr .sk small{margin-left:10px;font-size:13px;color:var(--seda)}
+.zapstr .prv:not(:first-child) td{border-top:1px solid var(--linka)}
+@media(max-width:600px){.zapstr .zaps,.zapstr .zaps tbody{display:block;width:100%}.zapstr .zaps thead{display:none}.zapstr .zaps tr.zr{display:grid;grid-template-columns:68px minmax(0,1fr) auto;padding:7px 6px;border-radius:4px}.zapstr .zaps tr.zr:nth-child(odd){background:var(--pruh)}.zapstr .zaps td,.zapstr .zaps .dt{display:block;width:auto;height:auto;padding:0;border:0!important;background:none!important;line-height:1.5;font-size:14.5px;white-space:normal}
+.zapstr .zaps td:nth-child(1){grid-row:1/3}.zapstr .zaps td:nth-child(2){grid-column:2;grid-row:1}.zapstr .zaps td:nth-child(3){grid-column:2;grid-row:2}.zapstr .zaps .sk{grid-column:3;grid-row:1/3;text-align:right;padding-left:10px}.zapstr .sk a{display:block}.zapstr .sk b{display:block;text-align:right}.zapstr .sk i{display:none}.zapstr .sk small{position:absolute;left:6px;top:30px;margin:0}}
+.zapstr.zapstr .den h2{padding-left:0}@media(max-width:374px){.hlava:not(:has(.uvod)) .lista{padding-top:6px}}
+.zapstr .zaps.zaps.zaps tr td.v:nth-child(n){font-weight:600;color:var(--ink)}
+@media(max-width:600px){.zapstr .zaps.zaps tr.zr{grid-template-columns:50px minmax(0,1fr) auto}.zapstr .zaps.zaps td:nth-child(n){font-size:14px;line-height:1.5}.zapstr .zaps.zaps td:is(:nth-child(2),:nth-child(3)){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zapstr .zaps.zaps .dt{font-size:13px}.zapstr .zaps.zaps .dt .dn{display:block;width:auto}.zapstr .zaps.zaps td.sk{display:contents}.zapstr .zaps .sk a{grid-column:3;grid-row:1/3;padding-left:8px;font-size:14px;line-height:1.5}.zapstr .zaps .sk small{position:static;grid-column:2;grid-row:3}}
+.zapstr .zaps.zaps .sk small{text-align:left}
+/* hover: celý řádek jednou barvou, zřetelně tmavší než pruh */
+.zapstr .zaps.zaps tr.zr{cursor:pointer}.zapstr .zaps.zaps tr.zr td{background:none!important}.zapstr .zaps.zaps .sk a:hover{text-decoration:none}
+@media(hover:hover){.zapstr .zaps.zaps tr.zr:hover{background:color-mix(in srgb,var(--liga) 17%,#fff)}.zapstr .zaps.zaps tr.zr:hover :is(td,a,b,i,small,.dn){color:var(--ink)}}
+@media(max-width:600px){.zapstr .zaps.zaps .sk small{padding-left:6px}}
+/* hlavní menu: stejný princip nahoře i dole, bílé písmo na barvě ligy, aktuální stránka jako bílé pole */
+.nav a[aria-current]{background:#fff;color:var(--liga);box-shadow:none;font-weight:700}
+@media(min-width:981px){.nav{gap:6px}.nav a{font-size:18px;font-weight:700;padding:0 15px;min-height:42px;border-radius:6px}.nav a:not([aria-current]):hover{background:rgb(255 255 255/.18)}}
+@media(max-width:980px){.nav{background:var(--liga);border:0;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));gap:2px;box-shadow:0 -2px 10px rgb(0 0 0/.22)}.nav a{color:#fff;font-size:17px;font-weight:700;min-height:50px;border-radius:6px}.nav a[aria-current]{color:var(--liga);box-shadow:none}}
+@media(max-width:600px){.nav a{font-size:14.5px;padding:0 2px;flex:1 1 auto}}
+@media(max-width:374px){.nav{padding-left:3px;padding-right:3px;gap:0}.nav a{font-size:13px;letter-spacing:-.01em}}
+/* oranžová linka na hraně barevné plochy: pod celým záhlavím, na telefonu nad spodní lištou */
+@media(min-width:981px){.hlava{border-bottom:4px solid var(--oranz)}}
+@media(max-width:980px){.nav{border-top:4px solid var(--oranz)}body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+
+/* patička */
+main{padding-bottom:36px}.pata{padding:0 var(--okraj) 18px;font-size:13px;color:var(--seda)}.pata a{color:inherit;text-decoration:underline;text-decoration-color:var(--linka);text-underline-offset:3px}.pata a:hover{color:var(--liga);text-decoration-color:currentColor}
+@media(max-width:980px){.pata a{display:inline-block;padding:8px 0}}
+.pata{margin:0 var(--okraj);padding:12px 0 18px;border-top:1px solid var(--linka)}@media(max-width:980px){.pata{padding:5px 0 10px}}

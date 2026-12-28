@@ -2,15 +2,16 @@
 """NBL Rotations - CLI entry point."""
 
 import argparse
+import shutil
 import sys
-from pathlib import Path
 
 from nbl_rotations.fetcher import fetch_game, load_game_ids
 from nbl_rotations.parser import parse_game
 from nbl_rotations.rotations import calculate_rotations
 from nbl_rotations.ratings import calculate_player_ratings
 from nbl_rotations.generator import (
-    build_game_json, apply_result, generate_site, generate_index,
+    DOCS_DIR as BUILD_DIR, NON_LEAGUE_GAMES,
+    build_game_json, apply_result, prepare_build_dir, save_game_data,
     generate_player_pages, generate_team_data,
     generate_stats_pages, generate_leaderboard_pages,
     generate_top_games_page, generate_milestones_page,
@@ -20,6 +21,7 @@ from nbl_rotations.generator import (
     _date_to_season as date_to_season,
 )
 from nbl_rotations.stats import add_result_only, empty_season_log, update_season_log, save_season_log
+from nbl_rotations.web import build_site
 from nbl_rotations.scraper import (
     fetch_schedule, find_finished_games, find_repaired_games,
     load_games_json, update_games,
@@ -119,16 +121,12 @@ def main():
                 game_json = process_game(g["game_id"], g)
                 new_games_data.append(game_json)
 
-            print(f"\nGenerating {len(new_games_data)} new game pages...")
-            generate_site(new_games_data)
-
-            # Regenerate index with ALL games from games.json
-            print("Regenerating index with all games...")
-            generate_index(load_games_json())
-
-            # Aggregated pages: rebuild only the seasons the new games belong to
-            for season in sorted({date_to_season(g["date"]) for g in new_games}):
+            save_game_data(new_games_data)
+            # Rebuild only the seasons the new games belong to
+            seasons = sorted({date_to_season(g["date"]) for g in new_games})
+            for season in seasons:
                 _generate_season(season)
+            build_site(seasons)
             print(f"\nDone! {len(new_games)} new games processed.")
         elif args.generate:
             print("  No new games to generate.")
@@ -141,11 +139,13 @@ def main():
             print("No games in games.json. Run --scrape first.")
             sys.exit(1)
         print(f"\nGenerating static site...")
-        generate_site(all_games_data)
-        # Oldest first, so that player/index.html ends up with the latest season
-        for season in sorted({date_to_season(g["date"]) for g in all_games_data}):
+        save_game_data(all_games_data)
+        # Oldest first, the comparison reads the previous season
+        seasons = sorted({date_to_season(g["date"]) for g in all_games_data})
+        for season in seasons:
             _generate_season(season, [g for g in all_games_data
                                       if date_to_season(g["date"]) == season])
+        build_site(seasons)
         print(f"\nDone! {len(all_games_data)} games processed.")
         return
 
@@ -172,19 +172,17 @@ def main():
             print(f"  Cached.")
         return
 
-    # Process all games
-    games_data = []
-    for gid in game_ids:
-        game_json = process_game(gid)
-        games_data.append(game_json)
-
-    # Generate static site
-    print("\nGenerating static site...")
-    generate_site(games_data)
-    print("\nGenerating player pages...")
-    generate_player_pages(games_data)
-    print("\nGenerating team data...")
-    generate_team_data(games_data)
+    # Process the given games and rebuild the seasons they belong to
+    games_meta = {g["game_id"]: g for g in load_games_json()}
+    unknown = [gid for gid in game_ids if gid not in games_meta]
+    if unknown:
+        print(f"Not in games.json: {', '.join(unknown)}. Run --scrape first.")
+        sys.exit(1)
+    save_game_data([process_game(gid, games_meta[gid]) for gid in game_ids])
+    seasons = sorted({date_to_season(games_meta[gid]["date"]) for gid in game_ids})
+    for season in seasons:
+        _generate_season(season)
+    build_site(seasons)
     print("\nDone! Open docs/index.html in your browser.")
 
 
@@ -193,19 +191,24 @@ def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
     print(f"\n=== Season {season} ===")
     if games_data is None:
         games_data = _load_and_build_games(season)
+    games_data = [g for g in games_data if g["gameId"] not in NON_LEAGUE_GAMES]
     unify_player_names(games_data)
+    # Everything of the season is generated anew, so nothing outdated may stay behind
+    prepare_build_dir()
+    for old in ("data/player", "data/team", "player", "stats", "leaderboard"):
+        shutil.rmtree(BUILD_DIR / old / season, ignore_errors=True)
     # Incomplete games count only into wins and losses, not into any other statistics
     incomplete = [g for g in games_data if "incomplete" in g]
     games_data = [g for g in games_data if "incomplete" not in g]
-    docs_path = Path(__file__).parent / "docs"
+    docs_path = BUILD_DIR
 
     print("Generating player and team pages...")
     generate_player_pages(games_data, incomplete)
     generate_team_data(games_data)
     print("Generating top games page...")
-    generate_top_games_page(games_data)
+    generate_top_games_page(games_data, docs_path)
     print("Generating ratings pages...")
-    generate_ratings_pages(games_data)
+    generate_ratings_pages(games_data, docs_path)
     print("Generating assist pairs...")
     generate_assist_pairs_data(games_data, docs_path)
     # Stats pages read the assist pairs and ratings generated above
@@ -216,7 +219,7 @@ def _generate_season(season: str, games_data: list[dict] | None = None) -> None:
 def _update_and_generate_stats(games_data: list[dict], incomplete: list[dict],
                                games_meta: list[dict], season: str) -> None:
     """Update the season log and regenerate stats/leaderboard pages."""
-    docs_path = Path(__file__).parent / "docs"
+    docs_path = BUILD_DIR
 
     # games_data always holds the whole season, so corrections replace old entries
     log = empty_season_log()

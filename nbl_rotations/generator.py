@@ -2,7 +2,6 @@
 
 import json
 from collections import Counter
-import shutil
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -18,8 +17,22 @@ from .compare import PreviousSeason, previous_season
 
 PROJECT_DIR = Path(__file__).parent.parent
 TEMPLATES_DIR = PROJECT_DIR / "templates"
-STATIC_DIR = PROJECT_DIR / "static"
-DOCS_DIR = PROJECT_DIR / "docs"
+
+# Relegation play-off Zlín – Hradec Králové (April 2026) does not belong to the league:
+# the games have their own pages, but count into no statistics or standings
+NON_LEAGUE_GAMES = {"2842864", "2842865"}
+
+# Aggregated pages rendered here are only an input for the web package, which builds docs/.
+# build/data is a link to docs/data, where the JSON data of all seasons stay.
+DOCS_DIR = PROJECT_DIR / "build"
+
+
+def prepare_build_dir() -> None:
+    """Create build/ with the link to docs/data."""
+    DOCS_DIR.mkdir(exist_ok=True)
+    data = DOCS_DIR / "data"
+    if not data.is_symlink():
+        data.symlink_to("../docs/data", target_is_directory=True)
 
 
 _LAYUP_SUBTYPES = frozenset({
@@ -282,6 +295,13 @@ def _build_minute_data(
 
     pbp_events = _build_pbp_events(game)
 
+    # A player's own actions belong to their minute even when recorded in the second
+    # of a substitution or at the final buzzer, when the player is formally off court
+    own_events: dict[tuple, list] = {}
+    for e in pbp_events:
+        minute = min(total_minutes - 1, int(e.abs_time // 60))
+        own_events.setdefault((e.team_number, e.shirt_number, minute), []).append(e)
+
     teams = {}
     for tno in [1, 2]:
         team_players = rotations[tno]
@@ -312,9 +332,8 @@ def _build_minute_data(
                         on_court_seconds += overlap_end - overlap_start
                         intervals.append((overlap_start, overlap_end))
 
-                # Filter events to this minute + on-court time
+                # Plus/minus counts points scored during the on-court time
                 plus_minus = 0
-                minute_events = []
                 for e in pbp_events:
                     if e.abs_time < minute_start or e.abs_time >= minute_end:
                         continue
@@ -328,12 +347,10 @@ def _build_minute_data(
                                     plus_minus += e.points
                                 else:
                                     plus_minus -= e.points
-                            minute_events.append(e)
                             break
 
-                # Collect individual stats from filtered events
                 stats = _collect_player_stats(
-                    minute_events, pr.shirt_number, tno)
+                    own_events.get((tno, pr.shirt_number, m), []), pr.shirt_number, tno)
 
                 is_on_court = on_court_seconds > 0
                 full_minute = on_court_seconds >= 59.5
@@ -570,14 +587,6 @@ def _build_score_timeline(game: GameData) -> list[dict]:
             timeline.append({"t": round(t, 1), "s1": s1, "s2": s2})
             last_s1, last_s2 = s1, s2
     return timeline
-
-
-def _format_date(date_str: str) -> str:
-    """Convert YYYY-MM-DD to d.M.YYYY (no leading zeros)."""
-    if not date_str or date_str.count("-") != 2:
-        return date_str
-    parts = date_str.split("-")
-    return f"{int(parts[2])}.{int(parts[1])}.{parts[0]}"
 
 
 def _compute_stints(player: dict) -> list[tuple]:
@@ -830,132 +839,12 @@ def _compute_season_stats(games: list[dict]) -> tuple[dict, dict]:
     return totals, averages
 
 
-def generate_site(games_data: list[dict]):
-    """Generate the full static site into docs/."""
-    DOCS_DIR.mkdir(exist_ok=True)
-    (DOCS_DIR / "game").mkdir(exist_ok=True)
-    (DOCS_DIR / "data").mkdir(exist_ok=True)
-    (DOCS_DIR / "js").mkdir(exist_ok=True)
-    (DOCS_DIR / "css").mkdir(exist_ok=True)
-
-    # Copy static files
-    for js_name in ["rotations-chart.js", "player-chart.js", "season-compare.js"]:
-        js_src = STATIC_DIR / "js" / js_name
-        if js_src.exists():
-            shutil.copy2(js_src, DOCS_DIR / "js" / js_name)
-    css_src = STATIC_DIR / "css" / "style.css"
-    if css_src.exists():
-        shutil.copy2(css_src, DOCS_DIR / "css" / "style.css")
-
-    # Set up Jinja2
-    env = _template_env()
-
-    # Generate per-game pages
-    games_index = []
+def save_game_data(games_data: list[dict]) -> None:
+    """Write the JSON data of the given games to docs/data."""
+    prepare_build_dir()
     for game_json in games_data:
-        game_id = game_json["gameId"]
-
-        # Write JSON data
-        data_path = DOCS_DIR / "data" / f"{game_id}.json"
-        with open(data_path, "w") as f:
+        with open(DOCS_DIR / "data" / f"{game_json['gameId']}.json", "w") as f:
             json.dump(game_json, f)
-
-        # Render game page
-        date = game_json.get("date", "")
-        date_formatted = _format_date(date)
-        nav_season = _date_to_season(date)
-        template = env.get_template("game.html")
-        html = template.render(
-            game=game_json, game_id=game_id, date_formatted=date_formatted,
-            nav_base="../", nav_active="games", nav_season=nav_season,
-        )
-        game_html_path = DOCS_DIR / "game" / f"{game_id}.html"
-        with open(game_html_path, "w") as f:
-            f.write(html)
-        games_index.append({
-            "gameId": game_id,
-            "team1": game_json["team1"],
-            "team2": game_json["team2"],
-            "date": date,
-            "date_formatted": _format_date(date),
-            "season": nav_season,
-            "numOT": game_json.get("numOT", 0),
-        })
-        print(f"  Generated: game/{game_id}.html")
-
-    # Sort by date descending (newest first)
-    games_index.sort(key=lambda g: g["date"], reverse=True)
-
-    # Render index page
-    nav_season = _date_to_season(games_index[0]["date"]) if games_index else "2025-26"
-    template = env.get_template("index.html")
-    html = template.render(
-        games=games_index,
-        nav_base="", nav_active="games", nav_season=nav_season,
-    )
-    with open(DOCS_DIR / "index.html", "w") as f:
-        f.write(html)
-    print(f"  Generated: index.html ({len(games_index)} games)")
-
-
-def generate_index(all_games_meta: list[dict]):
-    """Regenerate only the index page from games.json metadata.
-
-    Each entry needs: game_id, date, team1, team2, score1, score2.
-    Reads existing per-game data files for team names/scores.
-    """
-    DOCS_DIR.mkdir(exist_ok=True)
-    (DOCS_DIR / "css").mkdir(exist_ok=True)
-
-    # Copy CSS
-    css_src = STATIC_DIR / "css" / "style.css"
-    if css_src.exists():
-        shutil.copy2(css_src, DOCS_DIR / "css" / "style.css")
-
-    games_index = []
-    for g in all_games_meta:
-        game_id = g["game_id"]
-        # Check if per-game data exists
-        data_path = DOCS_DIR / "data" / f"{game_id}.json"
-        if data_path.exists():
-            with open(data_path) as f:
-                game_json = json.load(f)
-            date = g.get("date", game_json.get("date", ""))
-            games_index.append({
-                "gameId": game_id,
-                "team1": game_json["team1"],
-                "team2": game_json["team2"],
-                "date": date,
-                "date_formatted": _format_date(date),
-                "season": _date_to_season(date),
-                "numOT": game_json.get("numOT", 0),
-            })
-        else:
-            # Use metadata from games.json directly
-            date = g.get("date", "")
-            games_index.append({
-                "gameId": game_id,
-                "team1": {"name": g["team1"], "score": g["score1"]},
-                "team2": {"name": g["team2"], "score": g["score2"]},
-                "date": date,
-                "date_formatted": _format_date(date),
-                "season": _date_to_season(date),
-                "numOT": 0,
-            })
-
-    # Sort by date descending
-    games_index.sort(key=lambda x: x["date"], reverse=True)
-
-    env = _template_env()
-    nav_season = _date_to_season(games_index[0]["date"]) if games_index else "2025-26"
-    template = env.get_template("index.html")
-    html = template.render(
-        games=games_index,
-        nav_base="", nav_active="games", nav_season=nav_season,
-    )
-    with open(DOCS_DIR / "index.html", "w") as f:
-        f.write(html)
-    print(f"  Generated: index.html ({len(games_index)} games)")
 
 
 def generate_player_pages(all_games_data: list[dict], incomplete: list[dict] = ()):
