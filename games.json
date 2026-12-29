@@ -2340,26 +2340,6 @@
     "tvcom": "05707d73-e1bd-4c21-9fd2-a5e9036e91c0"
   },
   {
-    "game_id": "875030",
-    "date": "2018-05-11",
-    "team1": "Fio banka J. Hradec",
-    "team2": "Královští sokoli",
-    "score1": 96,
-    "score2": 93,
-    "phase": "Baráž o KNBL",
-    "tvcom": "661a721b-598f-45c7-8904-7ebee76cc9ef"
-  },
-  {
-    "game_id": "875031",
-    "date": "2018-05-13",
-    "team1": "Královští sokoli",
-    "team2": "Fio banka J. Hradec",
-    "score1": 102,
-    "score2": 91,
-    "phase": "Baráž o KNBL",
-    "tvcom": "555b3f51-39f4-449f-b44d-30cac753f190"
-  },
-  {
     "game_id": "875837",
     "date": "2018-05-16",
     "team1": "BK KVIS Pardubice",
@@ -4820,16 +4800,6 @@
     "tvcom": "8a909c94-32f0-470d-abdd-dbd153cec140"
   },
   {
-    "game_id": "1143802",
-    "date": "2019-05-10",
-    "team1": "GBA EU",
-    "team2": "Fio banka J. Hradec",
-    "score1": 106,
-    "score2": 98,
-    "phase": "Baráž o KNBL",
-    "tvcom": "02c03b04-9b4f-4d41-8ff8-183009475877"
-  },
-  {
     "game_id": "1145569",
     "date": "2019-05-10",
     "team1": "BK ARMEX ENERGY Děčín",
@@ -4840,16 +4810,6 @@
     "tvcom": "89cd46cb-6b74-49f2-ba8e-e1ac864419be"
   },
   {
-    "game_id": "1143803",
-    "date": "2019-05-11",
-    "team1": "Fio banka J. Hradec",
-    "team2": "Královští sokoli",
-    "score1": 93,
-    "score2": 90,
-    "phase": "Baráž o KNBL",
-    "tvcom": "e4c23609-adac-4dd5-a637-0187edd8f3ed"
-  },
-  {
     "game_id": "1145570",
     "date": "2019-05-11",
     "team1": "BK ARMEX ENERGY Děčín",
@@ -4858,16 +4818,6 @@
     "score2": 80,
     "phase": "Play off",
     "tvcom": "729b9888-d292-4232-9f3b-bdf80b795acc"
-  },
-  {
-    "game_id": "1143804",
-    "date": "2019-05-12",
-    "team1": "Královští sokoli",
-    "team2": "GBA EU",
-    "score1": 94,
-    "score2": 82,
-    "phase": "Baráž o KNBL",
-    "tvcom": "6be1e352-67db-4627-86a0-36eee45253ed"
   },
   {
     "game_id": "1145571",
@@ -11270,16 +11220,6 @@
     "tvcom": "0703d099-0e29-4db7-a47e-00d0b8e03840"
   },
   {
-    "game_id": "2089648",
-    "date": "2022-05-06",
-    "team1": "SK Slavia Praha",
-    "team2": "GBA Lions Jindřichův Hradec",
-    "score1": 74,
-    "score2": 78,
-    "phase": "Baráž o KNBL 2022/2023",
-    "tvcom": "47a8a46a-5e8e-463c-84c1-9375343fcf61"
-  },
-  {
     "game_id": "2089501",
     "date": "2022-05-07",
     "team1": "PUMPA Basket Brno",
@@ -11298,16 +11238,6 @@
     "score2": 100,
     "phase": "Play off",
     "tvcom": "41089f7c-df88-49f8-86a4-92f246590a63"
-  },
-  {
-    "game_id": "2089649",
-    "date": "2022-05-08",
-    "team1": "GBA Lions Jindřichův Hradec",
-    "team2": "SK Slavia Praha",
-    "score1": 64,
-    "score2": 78,
-    "phase": "Baráž o KNBL 2022/2023",
-    "tvcom": "a972df4e-a39d-48fe-a9a8-868fff3ef136"
   },
   {
     "game_id": "2089503",
@@ -13808,26 +13738,6 @@
     "score2": 76,
     "phase": "Play-off",
     "tvcom": "584d16f2-934d-4181-865c-4e1c2ff4eb41"
-  },
-  {
-    "game_id": "2268666",
-    "date": "2023-05-05",
-    "team1": "Sršni Photomate Písek",
-    "team2": "Královští sokoli",
-    "score1": 100,
-    "score2": 85,
-    "phase": "Baráž o NBL 23/24",
-    "tvcom": "d03068bd-861d-421a-8f63-1df5736c88a8"
-  },
-  {
-    "game_id": "2268667",
-    "date": "2023-05-08",
-    "team1": "Královští sokoli",
-    "team2": "Sršni Photomate Písek",
-    "score1": 62,
-    "score2": 90,
-    "phase": "Baráž o NBL 23/24",
-    "tvcom": "4f812a47-3fa6-4ed4-be3b-2778518a595d"
   },
   {
     "game_id": "2272458",
@@ -16430,16 +16340,6 @@
     "tvcom": "1ddf1af6-8404-498a-8f15-4b9725b2173d"
   },
   {
-    "game_id": "2441542",
-    "date": "2024-05-07",
-    "team1": "Tuři Svitavy",
-    "team2": "SK Slavia Praha",
-    "score1": 87,
-    "score2": 103,
-    "phase": "Baráž o NBL 24/25",
-    "tvcom": "a80aa0e6-b161-457b-8acf-27b21ee7d111"
-  },
-  {
     "game_id": "2441408",
     "date": "2024-05-08",
     "team1": "BK ARMEX ENERGY Děčín",
@@ -16458,16 +16358,6 @@
     "score2": 92,
     "phase": "Play-off",
     "tvcom": "1ea15e2b-edac-4c39-847a-52fdb3bb0577"
-  },
-  {
-    "game_id": "2441543",
-    "date": "2024-05-09",
-    "team1": "SK Slavia Praha",
-    "team2": "Tuři Svitavy",
-    "score1": 92,
-    "score2": 69,
-    "phase": "Baráž o NBL 24/25",
-    "tvcom": "eeb5b2fc-ff70-411d-88e8-a7c6c90661b4"
   },
   {
     "game_id": "2441401",
@@ -18910,16 +18800,6 @@
     "tvcom": "8ff5ef20-eb2f-4412-becf-96179e5bb9b9"
   },
   {
-    "game_id": "2651153",
-    "date": "2025-04-25",
-    "team1": "BK GAPA Hradec Králové",
-    "team2": "GBA Lions Jindřichův Hradec",
-    "score1": 92,
-    "score2": 67,
-    "phase": "Baráž o NBL 25/26",
-    "tvcom": "c295dc23-6fcd-43e7-982c-aee95c1d8d66"
-  },
-  {
     "game_id": "2650793",
     "date": "2025-04-25",
     "team1": "NH Ostrava",
@@ -18968,16 +18848,6 @@
     "score2": 76,
     "phase": "Play-off",
     "tvcom": "78b5f653-6d96-4a72-945a-5dbbda46cc1f"
-  },
-  {
-    "game_id": "2651154",
-    "date": "2025-04-28",
-    "team1": "GBA Lions Jindřichův Hradec",
-    "team2": "BK GAPA Hradec Králové",
-    "score1": 95,
-    "score2": 87,
-    "phase": "Baráž o NBL 25/26",
-    "tvcom": "9b3b19dc-f934-4b7f-9fb9-b5d960203766"
   },
   {
     "game_id": "2648248",
@@ -21330,16 +21200,6 @@
     "tvcom": "2b79780c-5088-4d70-af2c-914b4a9ae0d1"
   },
   {
-    "game_id": "2842864",
-    "date": "2026-04-27",
-    "team1": "SKB FASTAV Zlín",
-    "team2": "BK GAPA Hradec Králové",
-    "score1": 56,
-    "score2": 81,
-    "phase": "Baráž o NBL 26/27",
-    "tvcom": "89c80965-2566-43a1-9a37-ac0fd635b59c"
-  },
-  {
     "game_id": "2840887",
     "date": "2026-04-27",
     "team1": "PUMPA Basket Brno",
@@ -21368,16 +21228,6 @@
     "score2": 98,
     "phase": "Play-off",
     "tvcom": "74af16a4-ad45-455b-b50e-e2a6f71f40aa"
-  },
-  {
-    "game_id": "2842865",
-    "date": "2026-04-29",
-    "team1": "BK GAPA Hradec Králové",
-    "team2": "SKB FASTAV Zlín",
-    "score1": 94,
-    "score2": 62,
-    "phase": "Baráž o NBL 26/27",
-    "tvcom": "29f45652-05f1-49ab-8212-9dbe614f362b"
   },
   {
     "game_id": "2840890",

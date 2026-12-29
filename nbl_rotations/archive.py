@@ -9,6 +9,7 @@ import re
 
 import requests
 
+from .generator import is_league_game
 from .scraper import load_games_json, save_games_json
 
 ARCHIVE_URL = "https://nbl.basketball/zapasy"
@@ -59,7 +60,8 @@ def add_seasons(first: int, last: int) -> list[dict]:
     by_id = {g["game_id"]: g for g in known}
     added = []
     for year in range(first, last + 1):
-        season = fetch_season(year)
+        # Relegation games against second-league teams (baráž) do not belong to the league
+        season = [g for g in fetch_season(year) if is_league_game(g)]
         for g in season:
             if g["game_id"] in by_id:
                 # Known games only learn the phase and the video
