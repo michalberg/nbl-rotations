@@ -488,3 +488,7 @@ main{padding-bottom:36px}.pata{padding:0 var(--okraj) 18px;font-size:13px;color:
 @media(min-width:1240px){.hrseznam #skup{gap:6px}.hrseznam #skup button{padding:0 10px;font-size:15px}}
 @media(min-width:680px){.clhr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;max-width:760px}.clhr>section{grid-column:1/3}.clhr section{width:auto;max-width:none}.clhr .tab{width:100%}}
 @media(min-width:1240px){.clhr{grid-template-columns:270px 340px minmax(0,570px);max-width:none}.clhr>section{grid-column:auto}}
+/* percentil v lize */
+.pct{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}.pct i{width:52px;height:8px;border-radius:2px;background:#e9e2d8;overflow:hidden}.pct u{display:block;height:100%;background:color-mix(in srgb,var(--liga) 45%,#fff)}.pct.vys u{background:var(--liga)}.pct.niz u{background:#e2622f}.pct b{min-width:22px;text-align:right;font-weight:600;color:var(--ink)}
+[data-s=stat]>#stat>.napoveda{max-width:90ch}
+@media(max-width:600px){.pct{gap:5px}.pct i{width:36px}}

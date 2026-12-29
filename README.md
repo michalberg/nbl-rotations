@@ -12,7 +12,7 @@ Vizualizace rotací hráčů a statistická analýza české basketbalové ligy 
 - **Herní situace** – body ze ztrát, z vymezeného území (paint), z druhých šancí, z rychlých protiútoků, z lavičky, největší vedení, nejdelší scoring run
 
 ### Statistiky hráčů
-- Sezónní průměry a celkové hodnoty
+- Sezónní průměry a celkové hodnoty, na stránce hráče i percentil v lize
 - Leaderboard (TOP hráči v každé kategorii)
 - **Forma** – trend výkonnosti v čase
 - **Dvojice** – nejčastější přihrávkové dvojice (passer → scorer)

@@ -45,7 +45,7 @@ def hraci(MIN,prestav):
         c=x['srov'];m=next((y for y in vse.values() if c and y['jm']==x['jm'] and y['s']==c['season']),None)
         if m: c['games']=[dict(date=e['d'],sec=e['sec'],pm=e['pm'],team=e['t'],**e['s'],**{f'q{i+1}':q[2].get('pts',0) for i,q in enumerate(e['q'][:4])}) for e in m['hry'] if not e.get('dnp')]
         if not c or not c['games']: x['srov']=None
-    for s in prestav: poradi_clutch(vse,s)
+    for s in prestav: poradi_clutch(vse,s);percentily(vse,s)
     for x in vse.values():
         d=DATA/'hraci'/x['s'];d.mkdir(parents=True,exist_ok=True)
         (DATA/f"hraci/{x['id']}.js").write_text('vykresli('+json.dumps({k:v for k,v in x.items() if k not in('pru','pr')},ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8')
@@ -66,6 +66,29 @@ def poradi_clutch(vse,s):
             k='c_'+k;H=[v[k] for v in V.values() if k not in POK or v[POK[k]]>=5]
             if k not in POK or c[POK[k]]>=5: r[k[2:]]=1+sum(v>c[k] for v in H)
         vse[i]['cr']=r
+def percentily(vse,s):
+    """Kolik procent srovnávaných hráčů je horších; jen hráči s aspoň 10 minutami na zápas a třetinou zápasů"""
+    V={}
+    for i,x in vse.items():
+        H=[e for e in x['hry'] if not e.get('dnp')]
+        if x['s']==s and H: V[i]=(H,len(H),sum(e['sec'] for e in H)/len(H))
+    mx=max((v[1] for v in V.values()),default=0);R={}
+    for i,(H,n,m) in V.items():
+        if m<600 or n*3<mx: continue
+        S={k:sum(e['s'].get(k,0) for e in H) for k in STAT};r={k:S[k]/n for k in('pts','reb','oreb','dreb','ast','stl','blk','pfd')}
+        r.update(tov=-S['tov']/n,pf=-S['pf']/n,pm=sum(e['pm'] for e in H)/n)
+        r['per']=(sum(S[k] for k in('pts','reb','ast','stl','blk'))-(S['fga']-S['fgm'])-(S['fta']-S['ftm'])-S['tov'])/n
+        # úspěšnost až od jednoho pokusu na zápas
+        for k in('fg','fg2','fg3','ft'):
+            if S[k+'a']>=n: r[k]=S[k+'m']/S[k+'a']
+        if S['fga']>=n: r.update(efg=(S['fgm']+.5*S['fg3m'])/S['fga'],ts=S['pts']/2/(S['fga']+.44*S['fta']))
+        R[i]={k:round(v,6) for k,v in r.items()}
+    for i,r in R.items():
+        p={}
+        for k,v in r.items():
+            J=[q[k] for h,q in R.items() if h!=i and k in q]
+            if J: p[k]=int((sum(y<v for y in J)+.5*sum(y==v for y in J))/len(J)*100+.5)
+        vse[i]['pct']=dict(n=len(R),**p)
 def seznam(s,vse):
     """data/hraci-seznam-{s}.js: všechny skupiny statistik hráčů, hodnoty z dnešní stránky Statistiky hráčů"""
     h=(SRC/f'stats/{s}/players.html').read_text(encoding='utf-8');P=konst(h,'PLAYERS');C=konst(h,'COMPARE');G=konst(h,'GAME_META')
