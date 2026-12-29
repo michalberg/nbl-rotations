@@ -1,6 +1,6 @@
 {const D={},MES=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec']
 let s=new URLSearchParams(location.search).get('s');if(!SEZ.includes(s))s=SEZ[0]
-let sk='zakl',o='all',srv='',zm=false,vel='2'
+let sk='zakl',o='all',srv='',zm=false,vel='2',cast=''
 const od=t=>`<a href="${U.tym(`${s}/${t.sl}`)}"><span class="dl">${esc(t.n)}</span><span class="kt">${esc(D[s].tymy[t.sl]?.k||t.n)}</span></a>`
 // skupiny statistik: [klíč, nadpis, vysvětlení, méně je lépe, druh]
 const SK={zakl:['Základní',[['ptsZ','PTS','body na zápas'],['rebZ','REB','doskoky na zápas'],['orebZ','OREB','útočné doskoky'],['drebZ','DREB','obranné doskoky'],['astZ','AST','asistence'],['stlZ','STL','zisky'],['blkZ','BLK','bloky'],['tovZ','TO','ztráty',1],['pfZ','PF','osobní chyby',1],['pfdZ','PFD','získané fauly'],['pts','Body celkem','',0,'n']]],
@@ -14,13 +14,20 @@ const SK={zakl:['Základní',[['ptsZ','PTS','body na zápas'],['rebZ','REB','dos
  dd:['Výjimečné výkony',[['dd','DD','double-double hráčů',0,'n'],['td','TD','triple-double hráčů',0,'n'],['pts20','20+\u00a0bodů','výkony hráčů',0,'n'],['pts30','30+\u00a0bodů','výkony hráčů',0,'n']]]}
 const vyber=(G,o)=>o[0]==='m'?G.filter(g=>g.date.startsWith(o.slice(1))):o.startsWith('last')?G.slice(-o.slice(4)):o.startsWith('first')?G.slice(0,o.slice(5)):G
 function minule(G,C){if(o[0]==='m'){const[r,m]=o.slice(1).split('-');return G.filter(g=>g.date.startsWith(`${r-1}-${m}`))}if(o.startsWith('first'))return G.slice(0,o.slice(5));return srv==='datum'?G.filter(g=>g.date<=C.do):G}
+// části sezóny: základní, nadstavba ve skupinách A1 a A2, play-off; u rozehrané sezóny je liga zatím neoznačuje
+const POZN={'':'',z:'',n:' Výsledky základní části se do\u00a0nadstavby započítávají, týmy skupiny A1 jsou vždy před A2.',p:' Včetně předkola a\u00a0zápasů o\u00a0udržení, bez baráže.',vse:' Všechny zápasy sezóny včetně play-off, bez baráže.'}
+function casti(L){const F=L.faze||{},K=new Set(Object.values(F)),V=[['z','Základní část'],...(K.has('a')?[['n','Po\u00a0nadstavbě']]:[]),...(K.has('p')?[['p','Play-off']]:[]),['vse','Celá sezóna']],e=$('cast');e.hidden=!K.has('a')&&!K.has('p')
+ if(e.hidden)return poradi(L);if(!V.some(v=>v[0]===cast))cast=K.has('a')?'n':'z'
+ cipy(e,V,cast,k=>{cast=k;kresli()});const T={z:'z',n:'zab',p:'p'}[cast],P=poradi({...L,zap:T?L.zap.filter(z=>T.includes(F[z[0]]||'z')):L.zap})
+ if(cast!=='n')return P;const A=new Set(L.zap.filter(z=>F[z[0]]==='a').flatMap(z=>[z[2],z[3]]));return[...P.filter(t=>A.has(t.sl)),...P.filter(t=>!A.has(t.sl))].map((t,i)=>({...t,por:i+1}))}
 function kresli(){const L=D[s];if(!L){nacti(`${U.data}tymy/${s}.js`);return}
- document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('nadpis').textContent=`Týmy NBL ${s}`;vyberTymu(s)
+ document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));vyberTymu(s)
  L.G??=Object.fromEntries(Object.entries(L.tymy).map(([k,t])=>[k,rozbal(L.klice,t.g)]));if(L.srov)L.srov.G??=Object.fromEntries(Object.entries(L.srov.tymy).map(([k,t])=>[k,rozbal(L.srov.klice,t.g)]))
  // tabulka ligy
- const P=poradi(L).map(t=>({...t,n:L.tymy[t.sl]?.n||t.sl})),po=(a,b)=>`${a}–${b}`
+ const P=casti(L).map(t=>({...t,n:L.tymy[t.sl]?.n||t.sl})),po=(a,b)=>`${a}–${b}`
+ nadData($('liga'),`Tabulka ${roky(s)}${$('cast').hidden?'':{z:' po\u00a0základní části',n:' po\u00a0nadstavbě',p:', play-off',vse:', celá sezóna'}[cast]}`)
  tabulka($('liga'),[{n:'#',t:'pořadí',f:t=>-t.por,h:t=>t.por,cl:'por'},{n:'Tým',f:t=>t.n,h:od,v:1},{n:'Z',t:'zápasy',f:t=>t.z,h:t=>t.z},{n:'V',t:'výhry',f:t=>t.v,h:t=>t.v,cl:'tuc'},{n:'P',t:'prohry',f:t=>t.p,h:t=>t.p,l:1},{n:'%',t:'úspěšnost',f:t=>t.v/t.z,h:t=>Math.round(t.v/t.z*100)},{n:'Skóre',f:t=>t.d,h:t=>`${t.d}:${t.i}`,mob:1},{n:'Rozdíl',f:t=>t.d-t.i,h:t=>`<span class="${tr(t.d-t.i)}">${zn(t.d-t.i)}</span>`,mob:1},{n:'Doma',f:t=>t.dv/(t.dv+t.dp||1),h:t=>po(t.dv,t.dp),mob:1},{n:'Venku',f:t=>t.vv/(t.vv+t.vp||1),h:t=>po(t.vv,t.vp),mob:1},{n:'Forma',t:'posledních pět zápasů, nejnovější vpravo',f:t=>t.H.slice(-5).filter(h=>h.w).length,h:t=>`<span class="forma">${t.H.slice(-5).map(h=>`<a class="${h.w?'vy':'pr'}" href="${U.zapas(h.i)}" title="${krd(h.d)} ${h.h?'':'@ '}${esc(L.tymy[h.o]?.k||h.o)} ${h.m}:${h.s}">${h.w?'V':'P'}</a>`).join('')}</span>`}],P,{raz:0,cl:'ligat'})
- $('lpozn').textContent=`Při stejném počtu výher rozhodují vzájemné zápasy, pak celkové skóre.${P.some(t=>t.z>40)?' Tabulka počítá všechny zápasy sezóny včetně play-off, bez baráže.':''}`
+ $('lpozn').textContent=`Při stejném počtu výher rozhodují vzájemné zápasy, pak celkové skóre.${POZN[$('cast').hidden?'':cast]}`
  stat();sestavy()}
 function stat(){const L=D[s],C=sk==='clutch'?null:L.srov;if(!C)srv='';const vs=[...new Set(Object.values(L.G).flat().map(g=>g.date.slice(0,7)))].sort(),nej=Math.max(...Object.values(L.G).map(g=>g.length))
  if(BEZ_SITUACI(s)&&sk==='situ')sk='zakl';cipy($('skup'),Object.entries(SK).filter(([k])=>k!=='situ'||!BEZ_SITUACI(s)).map(([k,v])=>[k,v[0]]),sk,k=>{sk=k;stat()})
@@ -30,11 +37,12 @@ function stat(){const L=D[s],C=sk==='clutch'?null:L.srov;if(!C)srv='';const vs=[
  $('filtry').onclick=$('srovnat').onclick=e=>{const d=e.target.dataset;if(d.o)o=d.o;else if(d.c!=null)srv=d.c;else if(d.zm)zm=!zm;else return;stat()}
  $('filtry').onchange=e=>{const n=+e.target.value;if(n>0){o=e.target.dataset.n+n;stat()}}
  const R=Object.entries(L.G).map(([sl,G])=>({sl,n:L.tymy[sl].n,...spocti(vyber(G,o)),B:srv&&C.G[sl]?spocti(minule(C.G[sl],C)):null})).filter(t=>t.gp)
- $('obd').textContent=srv?`Barevně změna proti sezóně ${C.s}. Bez čísla jsou týmy, které tehdy v\u00a0lize nehrály.`:sk==='clutch'?CLT:''
+ $('obd').textContent=srv?`Barevně změna proti sezóně ${C.s}. Bez čísla jsou týmy, které tehdy v\u00a0lize nehrály.`:sk==='clutch'?CLT:Object.values(L.faze||{}).includes('p')&&o==='all'?'Statistiky počítají celou sezónu včetně nadstavby a\u00a0play-off, týmy proto mají různý počet zápasů.':''
  const sl=SK[sk][1].filter(x=>!BEZ_SITUACI(s)||!SITUACE.test(x[0])).map(([k,n,t,l,d])=>{const h=x=>d==='mz'?x[k+'m']:d==='zap'?x[k]?.[k]:x[k],zmena=x=>!x.B||d==='n'||d==='mz'||d==='zap'||h(x.B)==null||h(x)==null?null:+(+h(x).toFixed(1)-+h(x.B).toFixed(1)).toFixed(1)
   return{n,t:t||'',l,f:x=>srv&&zm?zmena(x):h(x),h:x=>{const v=d==='mz'?`${x[k+'m']}/${x[k+'a']}`:d==='n'?x[k]:d==='zap'?(x[k]?`<a href="${U.zapas(x[k].game_id)}" title="${krd(x[k].date)} ${x[k].isHome?'':'@ '}${x[k].pts}:${x[k].opp_pts}">${x[k][k]}</a>`:'–'):d==='vp'?`${x.c_v}–${x.c_z-x.c_v}`:d==='cas'?mmss(x[k]):d==='sk'?`${x.c_pts}:${x.c_opp}`:d==='zn'?`<span class="${tr(x[k])}">${zn(x[k])}</span>`:d==='z'?barva(x[k]):c1(x[k]),q=zmena(x);return v+(q==null?'':`<small class="zm ${d==='neu'?'':tr(l?-q:q)}">${zn1(q)}</small>`)}}})
+ nadData($('stat'),`Statistiky týmů ${roky(s)}`)
  tabulka($('stat'),[{n:'Tým',f:t=>t.n,h:od,v:1},...(sk==='clutch'?[]:[{n:'Z',t:'zápasy',f:t=>t.gp,h:t=>t.gp}]),...sl],R,{raz:sk==='clutch'?3:2,dolu:sk==='clutch'||!SK[sk][1][0][3]||(srv&&zm),cis:1,cl:srv?'szm':''})}
-function sestavy(){const L=D[s];cipy($('vel'),VEL,vel,k=>{vel=k;sestavy()});$('spozn').textContent=`Sestavy, které spolu odehrály aspoň ${L.min[vel]}\u00a0minut.`
+function sestavy(){const L=D[s];cipy($('vel'),VEL,vel,k=>{vel=k;sestavy()});nadData($('spozn'),`Sestavy ${roky(s)}`);$('spozn').textContent=`Sestavy, které spolu odehrály aspoň ${L.min[vel]}\u00a0minut.`
  $('sest').innerHTML=['Nejlepší v\u00a0lize','Nejhorší v\u00a0lize'].map((n,i)=>`<section><h2>${n}</h2><table class="tab sestl"><thead><tr><th>Hráči</th><th>MIN</th><th>ORTG</th><th>DRTG</th><th title="Stabilizovaný NET">Stab. NET</th></tr></thead><tbody>${L.kom[vel][i].map(c=>`<tr><td>${sest(c[0])}<small><a href="${U.tym(`${s}/${c[7]}`)}#zal-sest">${esc(L.tymy[c[7]]?.k||c[7])}</a></small></td><td class="n">${c[1]}</td><td class="n">${c1(c[2])}</td><td class="n">${c1(c[3])}</td><td class="n" title="naměřený NET ${zn1(c[4])}, spolehlivost ${SPOL[c[6]]}">${barva(c[5])}<small>${SPOL[c[6]]}</small></td></tr>`).join('')}</tbody></table></section>`).join('')}
 window.liga=L=>{D[L.s]=L;if(L.s===s)kresli()}
 document.querySelector('.sezona').onclick=e=>{if(e.target.dataset.s){s=e.target.dataset.s;o='all';srv='';kresli()}}

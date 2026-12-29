@@ -26,7 +26,7 @@ function volby(){const c=(k,v,n,a)=>`<button data-${k}="${v}" aria-pressed="${a}
  if(z==='hr')rozbalovaci([...(f?[['filtry',na?'Minut aspoň':'Odehráno aspoň',pop(min)]]:[]),['srovnat','Počet jmen',poc]])
  const S=z==='hr'?HR:z==='vyk'?VY:z==='mil'?MI:null;$('skup').hidden=!S;if(S)cipy($('skup'),Object.entries(S).map(([k,v])=>[k,v[0]]),sk[z],k=>{sk[z]=k;kresli()});return lim(min)}
 function kresli(){const L=D[s];if(!L){nacti(`${U.data}zebricky-${s}.js`);return}
- document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('nadpis').textContent=`Žebříčky NBL ${s}`
+ document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
  const m=document.querySelector('#zal [data-z=mil]');m.hidden=!L.mil.length;if(z==='mil'&&!L.mil.length){z='hr';document.querySelector('#zal [data-z=hr]').click();return}
  const l=volby();let o='',po=''
  if(z==='hr'){if(sk.hr==='hris'){po='Výkon týmu v'+N+'době, kdy je hráč na hřišti. Změna je rozdíl proti době, kdy na hřišti není.';o=HR.hris[1].map(([n,k,d,f])=>box(n,['Hráč','MIN',n==='Změna NET'?'Změna':n],L.R.filter(r=>r[k]!=null&&r[3]>=l).sort((a,b)=>(b[k]-a[k])*d).slice(0,poc).map(r=>[kdo(r[0],r[1],r[2]),r[3],f(r[k])]))).join('')}
@@ -40,7 +40,7 @@ function kresli(){const L=D[s];if(!L){nacti(`${U.data}zebricky-${s}.js`);return}
   o=MILN.map(([k,krok,,n],i)=>bl(n,['Hráč','Má','Chybí','Průměr'],KAR.flatMap(p=>{const cil=dalsi(p.c[i],krok),zb=cil-p.c[i];return zb<=dosahne(p.p[i])?[ra(p,p.c[i],cil,zb,p.p[i])]:[]}),'milt')).join('')
    +bl('Odehrané zápasy',['Hráč','Má','Chybí'],KAR.flatMap(p=>{const cil=dalsi(p.z,50),zb=cil-p.z;return zb<=3?[ra(p,p.z,cil,zb)]:[]}),'milt')}
  if(z==='mil'&&sk.mil==='sez'){po='Hráči, kterým do dalšího násobku 100 chybí nejvýš jeden a'+N+'půl průměrného zápasu.';o=L.mil.map(([n,R])=>box(esc(n),['Hráč','Má','Chybí','Průměr'],[...R].sort((a,b)=>a[5]/a[6]-b[5]/b[6]).map(r=>[kdo(r[0],r[1],r[2]),`<span class="lo">${ce(r[3]).replace('.',',')}</span>${N}→${N}${r[4]}`,`<b>${ce(r[5]).replace('.',',')}</b>`,c1(r[6])]),'milt')).join('')}
- $('popis').textContent=po;$('obsah').innerHTML=o;if(z==='hr'&&sk.hr==='nahr')nahravky(L);$('obsah').className='dva'+(z==='hr'&&sk.hr==='nahr'?' po1':z==='hr'&&sk.hr==='poct'?' po4':z==='vyk'&&sk.vyk==='stre'?' po2':'')}
+ nadData($('popis'),z==='mil'&&sk.mil==='kar'?'Milníky kariéry v\u00a0NBL':`${{hr:'Hráči',vyk:'Nejlepší výkony',zapy:'Rekordy zápasů',mil:'Milníky'}[z]} v\u00a0sezóně ${roky(s)}`);$('popis').textContent=po;$('obsah').innerHTML=o;if(z==='hr'&&sk.hr==='nahr')nahravky(L);$('obsah').className='dva'+(z==='hr'&&sk.hr==='nahr'?' po1':z==='hr'&&sk.hr==='poct'?' po4':z==='vyk'&&sk.vyk==='stre'?' po2':'')}
 window.milniky=d=>{KAR=d.h;kresli()}
 window.nactiZeb=d=>{D[d.s]=d;if(d.s===s)kresli()}
 document.querySelector('.sezona').onclick=e=>{if(e.target.dataset.s){s=e.target.dataset.s;kresli()}}

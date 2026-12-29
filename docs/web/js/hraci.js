@@ -21,7 +21,7 @@ function bunky([k,n,t,d,l]){const mz=d==='mz',f=d==='min'?x=>sec(x[k]):mz?x=>x[k
   if(d==='max'){const z=x.best[k];return`<a href="${U.zapas(z[1])}" title="${esc(D[s].z[z[1]]||'')}">${k==='minutes_seconds'?mmss(v):k==='plus_minus'?zn(v):v}</a>`}return c1(v)}
  return{n,t:t||'',l,k,f:x=>srv&&zm?zmena(x):f(x),h:x=>{const q=srv?zmena(x):null;return h(x)+(q==null?(srv&&SK[sk][4]&&!mz&&d!=='n'&&d!=='zn'?'<small class="zm"></small>':''):`<small class="zm ${d==='min'||k==='usagePct'?'':tr(l?-q:q)}">${d==='min'?(q<0?'−':'+')+mmss(Math.abs(q)):zn1(q)}</small>`)}}}
 function kresli(){const L=D[s];if(!L){nacti(`${U.data}hraci-seznam-${s}.js`);return}
- document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('nadpis').textContent=`Hráči NBL ${s}`
+ document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
  const tymy=[...new Set(L.P.flatMap(p=>p.teams))].sort((a,b)=>a.localeCompare(b,'cs'));if(!tymy.includes(tym))tym='';$('tym').innerHTML='<option value="">Všechny týmy</option>'+tymy.map(t=>`<option${t===tym?' selected':''}>${esc(t)}</option>`).join('')
  cipy($('skup'),Object.entries(SK).map(([k,v])=>[k,v[0]]),sk,k=>{sk=k;raz=null;dolu=true;$('stat').innerHTML='';kresli()})
  const C=SK[sk][4]?L.C:null;if(!C)zm=false;const S=C?srv:'',hr=sk==='hris',cl=sk==='clutch',vm=hr||cl,mx=Math.max(...L.P.map(p=>p.gp)),lim=m=>vm?MINH.find(x=>x[0]===m)[cl?2:1]:Math.round(m*mx),pop=m=>m?`${lim(m)}${N}${vm?'minut':lim(m)===1?'zápas':lim(m)<5?'zápasy':'zápasů'}`:'všichni',m=pul(),ci=(k,v,n,a)=>`<button data-${k}="${v}" aria-pressed="${a}">${n}</button>`
@@ -34,7 +34,7 @@ function kresli(){const L=D[s];if(!L){nacti(`${U.data}hraci-seznam-${s}.js`);ret
  const sl=[{n:'Hráč',t:'řadit podle příjmení',k:'pr',f:p=>p.pr+' '+p.jm,h:od,v:1},{n:'Tým',k:'tym',f:p=>p.tym,h:p=>odkTym(s,p.tym),l:1,cl:'tymsl'},...(cl?[]:[{n:'Z',t:'odehrané zápasy',k:'gp',f:p=>p.gp,h:p=>p.gp}]),...SK[sk][1].filter(x=>!BEZ_SITUACI(s)||!SITUACE.test(x[0])).map(bunky)]
  raz??=SK[sk][2];$('nic').hidden=!!R.length;$('stat').hidden=!R.length
  $('obd').textContent=`Hráčů: ${R.length}${R.length<L.P.length?` z${N}${L.P.length}`:''}.${S?` Barevně změna proti sezóně ${C.s}. Bez čísla jsou hráči, kteří tehdy v${N}lize nehráli.`:''}${cl?' '+CLT:''}`
- tabulka($('stat'),sl,R,{raz:sl.findIndex(x=>x.k===raz),dolu,cis:1,cl:'hrl'+(S?' szm':''),po:(r,d)=>{raz=sl[r].k;dolu=d}})}
+ nadData($('obd'),`Hráči v\u00a0sezóně ${roky(s)}`);tabulka($('stat'),sl,R,{raz:sl.findIndex(x=>x.k===raz),dolu,cis:1,cl:'hrl'+(S?' szm':''),po:(r,d)=>{raz=sl[r].k;dolu=d}})}
 window.nactiHrace=L=>{const r=K=>x=>Object.fromEntries(K.map((k,i)=>[k,x[i]]));L.P=L.P.map(x=>{const p=r(L.K)(x);for(const[a,b]of[['fgPct','fga'],['fg2Pct','fg2a'],['fg3Pct','fg3a'],['ftPct','fta'],['tsPct','fga'],['efgPct','fga']])if(!p[b]&&!(a==='tsPct'&&p.fta))p[a]=null;p.tym=p.teams.join(' → ');return p});D[L.s]=L;if(L.s===s)kresli()}
 document.querySelector('.sezona').onclick=e=>{if(e.target.dataset.s){s=e.target.dataset.s;srv='';zm=false;kresli()}}
 $('hledej').oninput=kresli;$('tym').onchange=e=>{tym=e.target.value;kresli()}

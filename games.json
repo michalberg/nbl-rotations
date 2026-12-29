@@ -21615,7 +21615,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 79,
-    "score2": 109
+    "score2": 109,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890469",
@@ -21623,7 +21624,8 @@
     "team1": "USK Praha",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 80,
-    "score2": 88
+    "score2": 88,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890470",
@@ -21631,7 +21633,8 @@
     "team1": "BK Opava",
     "team2": "NH Ostrava",
     "score1": 77,
-    "score2": 89
+    "score2": 89,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890471",
@@ -21639,7 +21642,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "PUMPA Basket Brno",
     "score1": 85,
-    "score2": 79
+    "score2": 79,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890467",
@@ -21647,7 +21651,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "Sršni Photomate Písek",
     "score1": 78,
-    "score2": 80
+    "score2": 80,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890472",
@@ -21655,7 +21660,8 @@
     "team1": "BK Olomoucko",
     "team2": "BK GAPA Hradec Králové",
     "score1": 81,
-    "score2": 93
+    "score2": 93,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890473",
@@ -21663,7 +21669,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "BK GAPA Hradec Králové",
     "score1": 111,
-    "score2": 87
+    "score2": 87,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890474",
@@ -21671,7 +21678,8 @@
     "team1": "BK Olomoucko",
     "team2": "BK KVIS Pardubice",
     "score1": 54,
-    "score2": 100
+    "score2": 100,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890475",
@@ -21679,7 +21687,8 @@
     "team1": "NH Ostrava",
     "team2": "PUMPA Basket Brno",
     "score1": 85,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890476",
@@ -21687,7 +21696,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "BK Opava",
     "score1": 114,
-    "score2": 81
+    "score2": 81,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890477",
@@ -21695,7 +21705,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "USK Praha",
     "score1": 74,
-    "score2": 57
+    "score2": 57,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890478",
@@ -21703,7 +21714,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 115,
-    "score2": 74
+    "score2": 74,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890480",
@@ -21711,7 +21723,8 @@
     "team1": "USK Praha",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 80,
-    "score2": 89
+    "score2": 89,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890481",
@@ -21719,7 +21732,8 @@
     "team1": "BK Opava",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 83,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890482",
@@ -21727,7 +21741,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 96,
-    "score2": 108
+    "score2": 108,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890484",
@@ -21735,7 +21750,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "BK KVIS Pardubice",
     "score1": 78,
-    "score2": 88
+    "score2": 88,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890479",
@@ -21743,7 +21759,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "Sršni Photomate Písek",
     "score1": 81,
-    "score2": 88
+    "score2": 88,
+    "phase": "Základní část"
   },
   {
     "game_id": "2890483",
@@ -21751,7 +21768,8 @@
     "team1": "BK Olomoucko",
     "team2": "NH Ostrava",
     "score1": 77,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2892252",
@@ -21759,7 +21777,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "BK KVIS Pardubice",
     "score1": 82,
-    "score2": 92
+    "score2": 92,
+    "phase": "Základní část"
   },
   {
     "game_id": "2892253",
@@ -21767,7 +21786,8 @@
     "team1": "NH Ostrava",
     "team2": "BK GAPA Hradec Králové",
     "score1": 89,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2892254",
@@ -21775,7 +21795,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "BK Olomoucko",
     "score1": 88,
-    "score2": 62
+    "score2": 62,
+    "phase": "Základní část"
   },
   {
     "game_id": "2892255",
@@ -21783,7 +21804,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "PUMPA Basket Brno",
     "score1": 86,
-    "score2": 78
+    "score2": 78,
+    "phase": "Základní část"
   },
   {
     "game_id": "2892256",
@@ -21791,7 +21813,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "BK Opava",
     "score1": 86,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2892257",
@@ -21799,7 +21822,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "USK Praha",
     "score1": 81,
-    "score2": 84
+    "score2": 84,
+    "phase": "Základní část"
   },
   {
     "game_id": "2893123",
@@ -21807,7 +21831,8 @@
     "team1": "USK Praha",
     "team2": "Sršni Photomate Písek",
     "score1": 105,
-    "score2": 89
+    "score2": 89,
+    "phase": "Základní část"
   },
   {
     "game_id": "2893124",
@@ -21815,7 +21840,8 @@
     "team1": "BK Opava",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 92,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2893125",
@@ -21823,7 +21849,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 75,
-    "score2": 101
+    "score2": 101,
+    "phase": "Základní část"
   },
   {
     "game_id": "2893126",
@@ -21831,7 +21858,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "NH Ostrava",
     "score1": 110,
-    "score2": 98
+    "score2": 98,
+    "phase": "Základní část"
   },
   {
     "game_id": "2893258",
@@ -21839,7 +21867,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "PUMPA Basket Brno",
     "score1": 83,
-    "score2": 68
+    "score2": 68,
+    "phase": "Základní část"
   },
   {
     "game_id": "2893259",
@@ -21847,7 +21876,8 @@
     "team1": "BK Olomoucko",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 51,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2899969",
@@ -21855,7 +21885,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "BK KVIS Pardubice",
     "score1": 105,
-    "score2": 60
+    "score2": 60,
+    "phase": "Základní část"
   },
   {
     "game_id": "2900036",
@@ -21863,7 +21894,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 99,
-    "score2": 93
+    "score2": 93,
+    "phase": "Základní část"
   },
   {
     "game_id": "2900037",
@@ -21871,7 +21903,8 @@
     "team1": "USK Praha",
     "team2": "BK Opava",
     "score1": 88,
-    "score2": 97
+    "score2": 97,
+    "phase": "Základní část"
   },
   {
     "game_id": "2900135",
@@ -21879,7 +21912,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "BK Olomoucko",
     "score1": 102,
-    "score2": 66
+    "score2": 66,
+    "phase": "Základní část"
   },
   {
     "game_id": "2900136",
@@ -21887,7 +21921,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "PUMPA Basket Brno",
     "score1": 69,
-    "score2": 83
+    "score2": 83,
+    "phase": "Základní část"
   },
   {
     "game_id": "2906538",
@@ -21895,7 +21930,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "BK Olomoucko",
     "score1": 88,
-    "score2": 61
+    "score2": 61,
+    "phase": "Základní část"
   },
   {
     "game_id": "2909042",
@@ -21903,7 +21939,8 @@
     "team1": "BK Olomoucko",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 72,
-    "score2": 81
+    "score2": 81,
+    "phase": "Základní část"
   },
   {
     "game_id": "2910248",
@@ -21911,7 +21948,8 @@
     "team1": "BK Opava",
     "team2": "Sršni Photomate Písek",
     "score1": 77,
-    "score2": 88
+    "score2": 88,
+    "phase": "Základní část"
   },
   {
     "game_id": "2910249",
@@ -21919,7 +21957,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 95,
-    "score2": 111
+    "score2": 111,
+    "phase": "Základní část"
   },
   {
     "game_id": "2910250",
@@ -21927,7 +21966,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 79,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2910251",
@@ -21935,7 +21975,8 @@
     "team1": "NH Ostrava",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 91,
-    "score2": 79
+    "score2": 79,
+    "phase": "Základní část"
   },
   {
     "game_id": "2910404",
@@ -21943,7 +21984,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "USK Praha",
     "score1": 91,
-    "score2": 80
+    "score2": 80,
+    "phase": "Základní část"
   },
   {
     "game_id": "2921929",
@@ -21951,7 +21993,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 81,
-    "score2": 89
+    "score2": 89,
+    "phase": "Základní část"
   },
   {
     "game_id": "2922249",
@@ -21959,7 +22002,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "NH Ostrava",
     "score1": 87,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2922250",
@@ -21967,7 +22011,8 @@
     "team1": "USK Praha",
     "team2": "BK Olomoucko",
     "score1": 85,
-    "score2": 61
+    "score2": 61,
+    "phase": "Základní část"
   },
   {
     "game_id": "2922251",
@@ -21975,7 +22020,8 @@
     "team1": "BK Opava",
     "team2": "PUMPA Basket Brno",
     "score1": 72,
-    "score2": 75
+    "score2": 75,
+    "phase": "Základní část"
   },
   {
     "game_id": "2923364",
@@ -21983,7 +22029,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "BK KVIS Pardubice",
     "score1": 64,
-    "score2": 83
+    "score2": 83,
+    "phase": "Základní část"
   },
   {
     "game_id": "2923365",
@@ -21991,7 +22038,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "BK GAPA Hradec Králové",
     "score1": 77,
-    "score2": 84
+    "score2": 84,
+    "phase": "Základní část"
   },
   {
     "game_id": "2927620",
@@ -21999,7 +22047,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "Sršni Photomate Písek",
     "score1": 82,
-    "score2": 95
+    "score2": 95,
+    "phase": "Základní část"
   },
   {
     "game_id": "2927621",
@@ -22007,7 +22056,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "USK Praha",
     "score1": 85,
-    "score2": 93
+    "score2": 93,
+    "phase": "Základní část"
   },
   {
     "game_id": "2927622",
@@ -22015,7 +22065,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 98,
-    "score2": 74
+    "score2": 74,
+    "phase": "Základní část"
   },
   {
     "game_id": "2927623",
@@ -22023,7 +22074,8 @@
     "team1": "NH Ostrava",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 82,
-    "score2": 61
+    "score2": 61,
+    "phase": "Základní část"
   },
   {
     "game_id": "2931311",
@@ -22031,7 +22083,8 @@
     "team1": "BK Opava",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 96,
-    "score2": 121
+    "score2": 121,
+    "phase": "Základní část"
   },
   {
     "game_id": "2931565",
@@ -22039,7 +22092,8 @@
     "team1": "NH Ostrava",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 82,
-    "score2": 64
+    "score2": 64,
+    "phase": "Základní část"
   },
   {
     "game_id": "2931566",
@@ -22047,7 +22101,8 @@
     "team1": "USK Praha",
     "team2": "BK KVIS Pardubice",
     "score1": 85,
-    "score2": 102
+    "score2": 102,
+    "phase": "Základní část"
   },
   {
     "game_id": "2932740",
@@ -22055,7 +22110,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 99,
-    "score2": 84
+    "score2": 84,
+    "phase": "Základní část"
   },
   {
     "game_id": "2932741",
@@ -22063,7 +22119,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 89,
-    "score2": 91
+    "score2": 91,
+    "phase": "Základní část"
   },
   {
     "game_id": "2932742",
@@ -22071,7 +22128,8 @@
     "team1": "BK Opava",
     "team2": "BK GAPA Hradec Králové",
     "score1": 83,
-    "score2": 75
+    "score2": 75,
+    "phase": "Základní část"
   },
   {
     "game_id": "2936752",
@@ -22079,7 +22137,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 89,
-    "score2": 78
+    "score2": 78,
+    "phase": "Základní část"
   },
   {
     "game_id": "2936753",
@@ -22087,7 +22146,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "BK Olomoucko",
     "score1": 81,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2938852",
@@ -22095,7 +22155,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 114,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2938697",
@@ -22103,7 +22164,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "BK GAPA Hradec Králové",
     "score1": 82,
-    "score2": 64
+    "score2": 64,
+    "phase": "Základní část"
   },
   {
     "game_id": "2938698",
@@ -22111,7 +22173,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "BK Opava",
     "score1": 99,
-    "score2": 80
+    "score2": 80,
+    "phase": "Základní část"
   },
   {
     "game_id": "2938699",
@@ -22119,7 +22182,8 @@
     "team1": "NH Ostrava",
     "team2": "USK Praha",
     "score1": 82,
-    "score2": 85
+    "score2": 85,
+    "phase": "Základní část"
   },
   {
     "game_id": "2938700",
@@ -22127,7 +22191,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 92,
-    "score2": 66
+    "score2": 66,
+    "phase": "Základní část"
   },
   {
     "game_id": "2938921",
@@ -22135,7 +22200,8 @@
     "team1": "BK Olomoucko",
     "team2": "Sršni Photomate Písek",
     "score1": 65,
-    "score2": 92
+    "score2": 92,
+    "phase": "Základní část"
   },
   {
     "game_id": "2941615",
@@ -22143,7 +22209,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "BK KVIS Pardubice",
     "score1": 75,
-    "score2": 81
+    "score2": 81,
+    "phase": "Základní část"
   },
   {
     "game_id": "2943464",
@@ -22151,7 +22218,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 100,
-    "score2": 79
+    "score2": 79,
+    "phase": "Základní část"
   },
   {
     "game_id": "2943465",
@@ -22159,7 +22227,8 @@
     "team1": "NH Ostrava",
     "team2": "BK Opava",
     "score1": 77,
-    "score2": 72
+    "score2": 72,
+    "phase": "Základní část"
   },
   {
     "game_id": "2943466",
@@ -22167,7 +22236,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "BK KVIS Pardubice",
     "score1": 108,
-    "score2": 109
+    "score2": 109,
+    "phase": "Základní část"
   },
   {
     "game_id": "2943467",
@@ -22175,7 +22245,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "BK Olomoucko",
     "score1": 106,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2943577",
@@ -22183,7 +22254,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 107,
-    "score2": 98
+    "score2": 98,
+    "phase": "Základní část"
   },
   {
     "game_id": "2943551",
@@ -22191,7 +22263,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "USK Praha",
     "score1": 97,
-    "score2": 71
+    "score2": 71,
+    "phase": "Základní část"
   },
   {
     "game_id": "2945549",
@@ -22199,7 +22272,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "Sršni Photomate Písek",
     "score1": 53,
-    "score2": 84
+    "score2": 84,
+    "phase": "Základní část"
   },
   {
     "game_id": "2945550",
@@ -22207,7 +22281,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "NH Ostrava",
     "score1": 90,
-    "score2": 98
+    "score2": 98,
+    "phase": "Základní část"
   },
   {
     "game_id": "2945551",
@@ -22215,7 +22290,8 @@
     "team1": "USK Praha",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 98,
-    "score2": 84
+    "score2": 84,
+    "phase": "Základní část"
   },
   {
     "game_id": "2945552",
@@ -22223,7 +22299,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 79,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2947652",
@@ -22231,7 +22308,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "BK Opava",
     "score1": 90,
-    "score2": 89
+    "score2": 89,
+    "phase": "Základní část"
   },
   {
     "game_id": "2947450",
@@ -22239,7 +22317,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "PUMPA Basket Brno",
     "score1": 87,
-    "score2": 83
+    "score2": 83,
+    "phase": "Základní část"
   },
   {
     "game_id": "2947653",
@@ -22247,7 +22326,8 @@
     "team1": "NH Ostrava",
     "team2": "BK Olomoucko",
     "score1": 100,
-    "score2": 78
+    "score2": 78,
+    "phase": "Základní část"
   },
   {
     "game_id": "2947654",
@@ -22255,7 +22335,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "BK GAPA Hradec Králové",
     "score1": 93,
-    "score2": 78
+    "score2": 78,
+    "phase": "Základní část"
   },
   {
     "game_id": "2947894",
@@ -22263,7 +22344,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 105,
-    "score2": 83
+    "score2": 83,
+    "phase": "Základní část"
   },
   {
     "game_id": "2947895",
@@ -22271,7 +22353,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "USK Praha",
     "score1": 82,
-    "score2": 76
+    "score2": 76,
+    "phase": "Základní část"
   },
   {
     "game_id": "2952391",
@@ -22279,7 +22362,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "BK Opava",
     "score1": 105,
-    "score2": 80
+    "score2": 80,
+    "phase": "Základní část"
   },
   {
     "game_id": "2953275",
@@ -22287,7 +22371,8 @@
     "team1": "BK Olomoucko",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 76,
-    "score2": 100
+    "score2": 100,
+    "phase": "Základní část"
   },
   {
     "game_id": "2953273",
@@ -22295,7 +22380,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "Sršni Photomate Písek",
     "score1": 111,
-    "score2": 74
+    "score2": 74,
+    "phase": "Základní část"
   },
   {
     "game_id": "2953274",
@@ -22303,7 +22389,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "NH Ostrava",
     "score1": 85,
-    "score2": 101
+    "score2": 101,
+    "phase": "Základní část"
   },
   {
     "game_id": "2953276",
@@ -22311,7 +22398,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 76,
-    "score2": 74
+    "score2": 74,
+    "phase": "Základní část"
   },
   {
     "game_id": "2953277",
@@ -22319,7 +22407,8 @@
     "team1": "BK Opava",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 93,
-    "score2": 85
+    "score2": 85,
+    "phase": "Základní část"
   },
   {
     "game_id": "2953278",
@@ -22327,7 +22416,8 @@
     "team1": "USK Praha",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 99,
-    "score2": 79
+    "score2": 79,
+    "phase": "Základní část"
   },
   {
     "game_id": "2954133",
@@ -22335,7 +22425,8 @@
     "team1": "BK Olomoucko",
     "team2": "BK Opava",
     "score1": 59,
-    "score2": 75
+    "score2": 75,
+    "phase": "Základní část"
   },
   {
     "game_id": "2955455",
@@ -22343,7 +22434,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "BK GAPA Hradec Králové",
     "score1": 95,
-    "score2": 53
+    "score2": 53,
+    "phase": "Základní část"
   },
   {
     "game_id": "2956013",
@@ -22351,7 +22443,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 97,
-    "score2": 62
+    "score2": 62,
+    "phase": "Základní část"
   },
   {
     "game_id": "2956014",
@@ -22359,7 +22452,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "BK Olomoucko",
     "score1": 90,
-    "score2": 71
+    "score2": 71,
+    "phase": "Základní část"
   },
   {
     "game_id": "2956015",
@@ -22367,7 +22461,8 @@
     "team1": "NH Ostrava",
     "team2": "BK KVIS Pardubice",
     "score1": 93,
-    "score2": 94
+    "score2": 94,
+    "phase": "Základní část"
   },
   {
     "game_id": "2956213",
@@ -22375,7 +22470,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "USK Praha",
     "score1": 119,
-    "score2": 114
+    "score2": 114,
+    "phase": "Základní část"
   },
   {
     "game_id": "2956214",
@@ -22383,7 +22479,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "BK Opava",
     "score1": 85,
-    "score2": 72
+    "score2": 72,
+    "phase": "Základní část"
   },
   {
     "game_id": "2957004",
@@ -22391,7 +22488,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "NH Ostrava",
     "score1": 92,
-    "score2": 97
+    "score2": 97,
+    "phase": "Základní část"
   },
   {
     "game_id": "2958888",
@@ -22399,7 +22497,8 @@
     "team1": "BK Olomoucko",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 70,
-    "score2": 87
+    "score2": 87,
+    "phase": "Základní část"
   },
   {
     "game_id": "2959013",
@@ -22407,7 +22506,8 @@
     "team1": "PUMPA Basket Brno",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 99,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2959208",
@@ -22415,7 +22515,8 @@
     "team1": "NH Ostrava",
     "team2": "Sršni Photomate Písek",
     "score1": 93,
-    "score2": 83
+    "score2": 83,
+    "phase": "Základní část"
   },
   {
     "game_id": "2959209",
@@ -22423,7 +22524,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "SK Slavia Praha ERA NBK",
     "score1": 76,
-    "score2": 71
+    "score2": 71,
+    "phase": "Základní část"
   },
   {
     "game_id": "2959210",
@@ -22431,7 +22533,8 @@
     "team1": "BK ARMEX ENERGY Děčín",
     "team2": "BK GAPA Hradec Králové",
     "score1": 71,
-    "score2": 73
+    "score2": 73,
+    "phase": "Základní část"
   },
   {
     "game_id": "2959211",
@@ -22439,7 +22542,8 @@
     "team1": "BK Opava",
     "team2": "USK Praha",
     "score1": 83,
-    "score2": 94
+    "score2": 94,
+    "phase": "Základní část"
   },
   {
     "game_id": "2900134",
@@ -22447,7 +22551,8 @@
     "team1": "Sršni Photomate Písek",
     "team2": "NH Ostrava",
     "score1": 119,
-    "score2": 109
+    "score2": 109,
+    "phase": "Základní část"
   },
   {
     "game_id": "2960918",
@@ -22455,7 +22560,8 @@
     "team1": "USK Praha",
     "team2": "PUMPA Basket Brno",
     "score1": 93,
-    "score2": 82
+    "score2": 82,
+    "phase": "Základní část"
   },
   {
     "game_id": "2960919",
@@ -22463,7 +22569,8 @@
     "team1": "BK Loko BaliMania Plzeň",
     "team2": "BK Olomoucko",
     "score1": 82,
-    "score2": 66
+    "score2": 66,
+    "phase": "Základní část"
   },
   {
     "game_id": "2960920",
@@ -22471,7 +22578,8 @@
     "team1": "SLUNETA Ústí nad Labem",
     "team2": "BK GAPA Hradec Králové",
     "score1": 93,
-    "score2": 96
+    "score2": 96,
+    "phase": "Základní část"
   },
   {
     "game_id": "2962233",
@@ -22479,7 +22587,8 @@
     "team1": "SK Slavia Praha ERA NBK",
     "team2": "Sršni Photomate Písek",
     "score1": 86,
-    "score2": 92
+    "score2": 92,
+    "phase": "Základní část"
   },
   {
     "game_id": "2962311",
@@ -22487,7 +22596,8 @@
     "team1": "NH Ostrava",
     "team2": "BK ARMEX ENERGY Děčín",
     "score1": 82,
-    "score2": 91
+    "score2": 91,
+    "phase": "Základní část"
   },
   {
     "game_id": "2962234",
@@ -22495,7 +22605,8 @@
     "team1": "BK KVIS Pardubice",
     "team2": "SLUNETA Ústí nad Labem",
     "score1": 78,
-    "score2": 80
+    "score2": 80,
+    "phase": "Základní část"
   },
   {
     "game_id": "2962312",
@@ -22503,7 +22614,8 @@
     "team1": "BK GAPA Hradec Králové",
     "team2": "BK Loko BaliMania Plzeň",
     "score1": 87,
-    "score2": 72
+    "score2": 72,
+    "phase": "Základní část"
   },
   {
     "game_id": "2962313",
@@ -22511,7 +22623,8 @@
     "team1": "BK Olomoucko",
     "team2": "USK Praha",
     "score1": 74,
-    "score2": 87
+    "score2": 87,
+    "phase": "Základní část"
   },
   {
     "game_id": "2962314",
@@ -22519,6 +22632,7 @@
     "team1": "PUMPA Basket Brno",
     "team2": "BK Opava",
     "score1": 79,
-    "score2": 72
+    "score2": 72,
+    "phase": "Základní část"
   }
 ]

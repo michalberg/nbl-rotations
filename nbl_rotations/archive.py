@@ -19,7 +19,7 @@ FIRST_YEAR = 2017
 def fetch_season(year: int) -> list[dict]:
     """Games of the season starting in `year`, in the games.json format."""
     resp = requests.get(ARCHIVE_URL, params={"y": year, "d_od": "", "d_do": "", "k": 0},
-                        headers={"User-Agent": "nbldata.cz"}, timeout=60)
+                        headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
     resp.raise_for_status()
     return parse_schedule(resp.text)
 

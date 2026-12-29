@@ -15,8 +15,11 @@ def tymy(Z,znam,prestav):
     """Z: zápasy, znam: známé profily hráčů; prestav: sezóny s novými daty, ostatní se načtou z docs/"""
     vse={};Z=[z for z in Z if not z.get("bar")]
     for s in sorted({z['s'] for z in Z}):
+        faze={z['i']:z['f'] for z in Z if z['s']==s and z.get('f')}
         if s not in prestav:
-            vse[s]=json.loads((DATA/f'tymy/{s}.js').read_text(encoding='utf-8')[len('liga('):-1]);continue
+            f=DATA/f'tymy/{s}.js';vse[s]=json.loads(f.read_text(encoding='utf-8')[len('liga('):-1])
+            if vse[s].get('faze')!=faze: vse[s]['faze']=faze;f.write_text('liga('+json.dumps(vse[s],ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8')
+            continue
         h=(SRC/f'stats/{s}/teams.html').read_text(encoding='utf-8');T=konst(h,'TEAMS_GAMES');C=konst(h,'COMPARE');SP=konst(h,'SHOT_PROFILE')['by_team'];AP=konst(h,'ASSIST_PAIRS')['by_team']
         hry=[json.load(open(SRC/f"data/{z['i']}.json")) for z in sorted((z for z in Z if z['s']==s),key=lambda z:(z['d'],z['i']))]
         ck={(g['gameId'],_slugify(g['team'+n]['name'])):clutch(g,n) for g in hry for n in'12'}
@@ -31,7 +34,7 @@ def tymy(Z,znam,prestav):
             a=sorted(([*sest(c),sl] for sl,t in L.items() for c in t['lineups'].get(n,[]) if c['minutes']>=_MIN_MINUTES[n]),key=lambda c:-c[5]);kom[n]=[a[:5],a[::-1][:5]]
         vse[s]=dict(s=s,klice=K,tymy={sl:dict(n=j(t['name']),k=mesto(t['name']),g=[[g.get(k) for k in K] for g in t['games']]) for sl,t in T.items()},
             zap=[[z['i'],z['d'],_slugify(g['team1']['name']),_slugify(g['team2']['name']),z['x'],z['y'],z['o']] for z,g in ((z,next(g for g in hry if g['gameId']==z['i'])) for z in Z if z['s']==s)],
-            srov=dict(s=C['season'],do=C['cutoff'],klice=kc,tymy={sl:dict(n=j(t['name']),g=[[g.get(k) for k in kc] for g in t['games']]) for sl,t in C['teams'].items()}) if C and C.get('teams') else None,kom=kom,min=_MIN_MINUTES)
+            srov=dict(s=C['season'],do=C['cutoff'],klice=kc,tymy={sl:dict(n=j(t['name']),g=[[g.get(k) for k in kc] for g in t['games']]) for sl,t in C['teams'].items()}) if C and C.get('teams') else None,kom=kom,min=_MIN_MINUTES,faze=faze)
         d=DATA/'tymy'/s;d.mkdir(parents=True,exist_ok=True)
         (DATA/f'tymy/{s}.js').write_text('liga('+json.dumps(vse[s],ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8')
         for sl,t in T.items():
@@ -84,14 +87,14 @@ def stranky(stranka,vse,M,sez):
     zk='<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></main><div id="tip" hidden></div>'
     zal=lambda Q:'<div class="zal" id="zal" role="tablist">'+''.join(f'<button role="tab" data-z="{k}" aria-selected="{"true" if i==0 else "false"}">{n}</button>' for i,(k,n) in enumerate(Q))+'</div>'
     js='<script src="js/tabulka.js"></script><script src="js/tymstat.js"></script>'
-    stranka('team/index.html',f'Týmy NBL {sez[0]}','tymy','Tabulka ligy, statistiky týmů a nejlepší sestavy.',f'<div class="titul"><h1 id="nadpis">Týmy NBL {sez[0]}</h1><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div>{VYBER}</div>',
-      '<main data-zal="tab" class="hracstr tymstr">'+zal([('tab','Tabulka'),('stat','Statistiky'),('sest','Sestavy')])+'<div data-s="tab"><div id="liga"></div><p class="napoveda" id="lpozn"></p></div>'
+    stranka('team/index.html',f'Týmy NBL {sez[0]}','tymy','Tabulka ligy, statistiky týmů a nejlepší sestavy.',f'<div class="titul"><h1 id="nadpis">Týmy NBL</h1><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div>{VYBER}</div>',
+      '<main data-zal="tab" class="hracstr tymstr">'+zal([('tab','Tabulka'),('stat','Statistiky'),('sest','Sestavy')])+'<div data-s="tab"><div class="volba sk2" id="cast" role="group" aria-label="Část sezóny" hidden></div><div id="liga"></div><p class="napoveda" id="lpozn"></p></div>'
       '<div data-s="stat"><div class="volba" id="skup" role="group" aria-label="Skupina statistik"></div><div class="filtry"><div id="filtry"></div><div id="srovnat"></div></div><p class="obd" id="obd"></p><div id="stat"></div></div>'
-      f'<div data-s="sest"><div class="volba" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div class="dva" id="sest"></div>{STAB}</div>'+zk,
+      f'<div data-s="sest"><div class="volba sk2" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div class="dva" id="sest"></div>{STAB}</div>'+zk,
       f'<script>const SEZ={json.dumps(sez)}</script>{js}<script src="js/tymy.js"></script>')
     for i,S in M.items():
         s,sl=i.split('/');n=vse[s]['tymy'][sl]['n']
         stranka(f'team/{i}.html',f'{n} {s}','tymy',f'Zápasy, hráči, střelba, sestavy a nahrávky týmu v sezóně {s}.','<a class="zpet" href="../index.html">Všechny týmy</a><div class="osoba"><div><h1 id="jmeno"></h1><p id="kde"></p></div>'+VYBER+'<div class="sezona" id="sez" hidden></div></div><div class="cisla" id="cisla"></div>',
       '<main data-zal="zap" class="hracstr tymstr">'+zal([('zap','Zápasy'),('hr','Hráči'),('stat','Statistiky'),('strelba','Střelba'),('sest','Sestavy'),('nahr','Nahrávky'),('clutch','Clutch time'),*([('zkus','Zkušenosti')] if s==sez[0] else [])])+
-      f'<div data-s="zap" id="p-zap"></div><div data-s="hr" id="p-hr"></div><div data-s="stat" id="p-stat"></div><div data-s="strelba" id="p-strelba"></div><div data-s="sest"><div class="volba" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div id="sest"></div>{STAB}</div><div data-s="nahr" id="p-nahr"></div><div data-s="clutch" id="p-clutch"></div><div data-s="zkus" id="p-zkus"></div>'+zk,
+      f'<div data-s="zap" id="p-zap"></div><div data-s="hr" id="p-hr"></div><div data-s="stat" id="p-stat"></div><div data-s="strelba" id="p-strelba"></div><div data-s="sest"><div class="volba sk2" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div id="sest"></div>{STAB}</div><div data-s="nahr" id="p-nahr"></div><div data-s="clutch" id="p-clutch"></div><div data-s="zkus" id="p-zkus"></div>'+zk,
       f'<script>const STRANKA="{i}",SEZONY={json.dumps(S)}</script>{js}<script src="js/tym.js"></script>',karta=f'team/{i}',znaky=[n,f'Statistiky týmu, sezóna {s}'])

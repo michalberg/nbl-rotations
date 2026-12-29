@@ -69,7 +69,9 @@ U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z d
 
 Zápasy z rozpisu dostanou stránku asi dva týdny předem (srovnání soupeřů, forma, vzájemné zápasy), po odehrání ji na stejné adrese nahradí stránka zápasu. Přenos a záznam na TVCOM bere web z rozpisu ligy (`tvcom` v `schedule.json`), přehrávač se načte až po klepnutí.
 
-Přenos se statistikami (`prenos/`) kreslí přes přehrávač TVCOM vrstvu s hráči na hřišti a posledními akcemi. Průběh zápasu bere ze skriptu `hosting/nbl-zive.php`, který zeštíhlí data FIBA LiveStats. Přehrávač svou pozici nesděluje, takže divák opíše hodiny z obrazu a vrstva se podle nich zpozdí. Místní náhled: `ZIVE=$PWD/hosting/nbl-zive.php php -S 127.0.0.1:8014 -t docs hosting/mistni-nahled.php`.
+Přenos se statistikami (`prenos/`) kreslí přes přehrávač TVCOM vrstvu s hráči na hřišti a posledními akcemi. Průběh zápasu bere ze skriptu `hosting/nbl-zive.php`, který zeštíhlí data FIBA LiveStats. Přehrávač svou pozici nesděluje. V Chromu a Edge na počítači si stránka po souhlasu se sdílením karty čte hodiny a skóre z grafiky v obraze (`js/obraz.js`, zná grafiku TVCOM a České televize), jinde divák klepne ve chvíli, kdy padne koš, nebo opíše čas. Místní náhled: `ZIVE=$PWD/hosting/nbl-zive.php php -S 127.0.0.1:8014 -t docs hosting/mistni-nahled.php`.
+
+Halu, diváky, rozhodčí a trenéry zápasů drží `data/details.json`, stránky sekce Liga tvoří `web/league.py`. Trenéry má FIBA LiveStats, ostatní web ligy. U nových zápasů je doplní aktualizace přes `hosting/nbl-rozpis.php?zapas=…`, celé znovu je načte `python main.py --details` (jen z českého počítače). `data/history.json` obsahuje nominace rozhodčích od roku 1998 a návštěvnost před rokem 2017.
 
 Milníky hráčů (`web/milestones.py`, `js/milniky.js`) sčítají celou kariéru v lize. Sezóny před rokem 2017 a zápasy, které LiveStats nemá celé, doplňuje `data/careers.json` z profilů na nbl.basketball. Soubor se obnovuje ručně příkazem `python main.py --careers`, hlavně když do ligy přijdou noví hráči.
 

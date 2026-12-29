@@ -1,5 +1,5 @@
 // Přenos se statistikami: vrstva přes přehrávač TVCOM. Přehrávač svou pozici cizí stránce nesdělí, proto se vrstva
-// řídí hodinami zápasu, které divák opíše z obrazu. Skóre, čas a fauly týmů ukazuje už grafika přenosu, tady se neopakují.
+// řídí hodinami zápasu: na počítači si je přečte z obrazu (obraz.js), jinak je divák opíše nebo klepne, když padne koš. Skóre, čas a fauly týmů ukazuje už grafika přenosu, tady se neopakují.
 {const Q=new URLSearchParams(location.search),ID=/^\d+$/.test(Q.get('z'))?Q.get('z'):'',TV=/^[0-9a-f-]{36}$/.test(Q.get('tv'))?Q.get('tv'):'',N='\u00a0'
 const ZDROJ=(['127.0.0.1','localhost'].includes(location.hostname)?'/':'https://michalberg.savana-hosting.cz/')+'nbl-zive.php?z='+ID
 const ODHAD=40,KARTA=7000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
@@ -96,9 +96,10 @@ function kresli(S){
 // zápas, který skončí během sledování, se dohraje v živém režimu
 let zazn=false;const zaznam=()=>zazn
 // při hvizdu hodiny v obraze stojí, v záznamu je pak divák pustí znovu
+let sledovani=null
 const PISKOT=new Set(['foul','timeout','jumpball','period'])
 function tik(){if(!D)return
- let c;if(zaznam()){const n=Date.now();if(bezi&&poz){const nove=Math.max(0,poz[1]-(n-cas0)/1000),st=D.akce.slice(index).find(e=>e[0]===poz[0]&&e[1]<poz[1]&&PISKOT.has(e[4]));if(st&&nove<=st[1]){poz=[poz[0],st[1]];pust(false)}else poz=[poz[0],nove]}cas0=n;c=poz}
+ let c;if(zaznam()){const n=Date.now();if(bezi&&poz&&sledovani)poz=[poz[0],Math.max(0,poz[1]-(n-cas0)/1000)];else if(bezi&&poz){const nove=Math.max(0,poz[1]-(n-cas0)/1000),st=D.akce.slice(index).find(e=>e[0]===poz[0]&&e[1]<poz[1]&&PISKOT.has(e[4]));if(st&&nove<=st[1]){poz=[poz[0],st[1]];pust(false)}else poz=[poz[0],nove]}cas0=n;c=poz}
  else c=hodinyV(ted()-zpozdeni)||(hod[0]&&[hod[0][1],hod[0][2]])
  if(!c)return
  const n=kolik(c[0],Math.ceil(c[1]-.01)),u=uplynulo(...c);if(minule!=null&&n>index&&u>=minule&&u-minule<25)novinky(index,n);else if(minule!=null&&(u<minule-1||u-minule>=25)){fronta=[];karta=null}
@@ -110,11 +111,48 @@ function pust(b){bezi=b;cas0=Date.now();$('beh').textContent=b?'Zastavit hodiny'
 function nastav(e){e.preventDefault();const p=+$('ctv').value,m=/^\s*(\d{1,2})[:.,](\d{2})\s*$/.exec($('hodiny').value),s=m?+m[1]*60+ +m[2]:NaN,z=x=>$('zprava').textContent=x
  if(!(s<=delka(p)))return z(`Čas zapiš jako na${N}grafice v${N}obraze, například 7:34.`)
  if(zaznam()){poz=[p,s];minule=null;pust(true);return z(`Hodiny běží od ${hh(s)}. Při hvizdu se samy zastaví, až se v${N}obraze rozběhnou, spusť je znovu.`)}
- // okamžik, kdy data ukazovala stejný čas: co uplynulo od té doby, je zpoždění obrazu
- const c=uplynulo(p,s);let t=null;for(let i=0;i<hod.length&&t==null;i++){const h=hod[i],u=uplynulo(h[1],h[2]);if(u>=c){const g=hod[i-1];if(!g){if(u===c)t=h[0];break}const v=uplynulo(g[1],g[2]);t=u>v?g[0]+(h[0]-g[0])*(c-v)/(u-v):h[0]}}
- if(t==null)return z(hod.length&&uplynulo(...hod.at(-1).slice(1))<c?`Data zatím k${N}tomuto času nedošla, zkus to za chvíli.`:'Tak daleko zpátky data nesahají.')
+ const v=slad(p,s);z(v===true?`Obraz je ${Math.round(zpozdeni)}${N}s za daty, vrstva se podle něj zpozdila.`:v)}
+// okamžik, kdy data ukazovala stejný čas: co uplynulo od té doby, je zpoždění obrazu
+function okamzik(p,s){const c=uplynulo(p,s);let t=null;for(let i=0;i<hod.length&&t==null;i++){const h=hod[i],u=uplynulo(h[1],h[2]);if(u>=c){const g=hod[i-1];if(!g){if(u===c)t=h[0];break}const v=uplynulo(g[1],g[2]);t=u>v?g[0]+(h[0]-g[0])*(c-v)/(u-v):h[0]}}
+ return t}
+function slad(p,s,kdy=ted()){const t=okamzik(p,s);if(t==null)return(hod.length&&uplynulo(...hod.at(-1).slice(1))<uplynulo(p,s)?`Data zatím k${N}tomuto času nedošla, zkus to za chvíli.`:'Tak daleko zpátky data nesahají.')
  // sekunda rezervy: koš se nesmí ve vrstvě objevit dřív než v obraze
- zpoz(ted()-t+1);z(`Obraz je ${Math.round(zpozdeni)}${N}s za daty, vrstva se podle něj zpozdila.`)}
+ zpoz(kdy-t+1);return true}
+
+// koš podle klepnutí: vezme nejbližší koš v datech, šipkami se přejde na sousední, okamžik klepnutí zůstává
+let kos=null
+function ukazKos(){const{K,k,kdy}=kos,n=K[k],e=D.akce[n];let a=0,b=0;for(const x of D.akce.slice(0,n+1)){if(x[2]===1)a+=body(x);else b+=body(x)}
+ if(zaznam()){poz=[e[0],Math.max(0,e[1]-(Date.now()/1000-kdy))];minule=null;pust(true)}else{const v=slad(e[0],e[1],kdy+rozdil);if(v!==true){$('zprava').textContent=v;return}}
+ const h=D.tymy[e[2]-1].h[e[3]];$('kos').hidden=false;$('kosco').innerHTML=`Sladěno na stav <b>${a}:${b}</b>, ${esc(h?.[0]||krat(e[2]-1))}, ${e[4]==='3pt'?'trojka':e[4]==='freethrow'?'trestný hod':'dvojka'}`;$('zprava').textContent='Když v\u00a0obraze svítí jiné skóre, přejdi šipkou na správný koš.';tik()}
+function padlKos(){if(!D)return;const kdy=Date.now()/1000,K=D.akce.map((e,i)=>body(e)?i:-1).filter(i=>i>=0);if(!K.length)return
+ const c=zaznam()?poz:hodinyV(ted()-zpozdeni),u=c?uplynulo(...c):0;let k=0;K.forEach((i,j)=>{if(Math.abs(uplynulo(D.akce[i][0],D.akce[i][1])-u)<Math.abs(uplynulo(D.akce[K[k]][0],D.akce[K[k]][1])-u))k=j});kos={K,k,kdy};ukazKos()}
+
+// čtení hodin z obrazu: prohlížeč nasnímá tuto kartu, výřez s přehrávačem se čte jen v počítači diváka
+const UMI='CropTarget'in window&&!!navigator.mediaDevices?.getDisplayMedia
+const stavCteni=x=>$('zprava').textContent=x
+async function sleduj(){if(sledovani)return konecCteni()
+ let S;try{S=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser',width:{ideal:3840},height:{ideal:2160},frameRate:{ideal:10},cursor:'never'},audio:false,preferCurrentTab:true})}catch{return stavCteni('Bez sdílení karty hodiny přečíst nejde. Čas můžeš opsat nebo klepnout, když padne koš.')}
+ const st=S.getVideoTracks()[0];try{await st.cropTo(await CropTarget.fromElement($('video').firstElementChild))}catch{st.stop();return stavCteni('Ke čtení je potřeba sdílet tuto kartu, ne okno ani celou obrazovku.')}
+ const w=document.createElement('video');w.muted=true;w.srcObject=S;await w.play();sledovani={S,w,min:null,zmena:0,videt:0,odhady:[]};st.onended=konecCteni
+ $('cist').textContent='Přestat číst';$('cist').setAttribute('aria-pressed',true);$('ladit').classList.add('cte');stavCteni('Hledám hodiny v\u00a0obraze.');sledovani.casovac=setInterval(precti,250)}
+function konecCteni(){if(!sledovani)return;clearInterval(sledovani.casovac);sledovani.S.getTracks().forEach(t=>t.stop());sledovani=null;$('cist').textContent='Číst čas z\u00a0obrazu';$('cist').setAttribute('aria-pressed',false);$('ladit').classList.remove('cte');stavCteni('Čtení skončilo, statistiky jedou dál podle posledního času.')}
+// čtvrtinu grafika v prodloužení neukazuje číslem, pak ji určí skóre; přečtené skóre musí sedět s daty kolem toho času
+function sediSkore(p,s,a,b){let x=0,y=0;const c=uplynulo(p,s);let ok=!a&&!b&&c<60;for(const e of D.akce){const u=uplynulo(e[0],e[1]);if(u>c+20)break;if(e[2]===1)x+=body(e);else if(e[2]===2)y+=body(e);if(x===a&&y===b)ok=true;else if(u<c-20)ok=false}return ok}
+function precti(){const s=sledovani,w=s.w,W=w.videoWidth,H=w.videoHeight,n=Date.now();if(!D||!W)return
+ // přehrávač nemusí mít poměr 16:9, obraz je pak uprostřed
+ const sw=Math.min(W,H*16/9),sh=sw*9/16,c=s.c??=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d',{willReadFrequently:true}).drawImage(w,(W-sw)/2,(H-sh)/2,sw,sh,0,0,sw,sh)
+ const r=OBRAZ.precti(c,sw,sh,s.druh);if(!r){if(n-s.videt>3000){s.druh=null;s.min=null;if(zaznam()&&bezi)pust(false);stavCteni(s.videt?'Grafika teď v\u00a0obraze není, čekám na ni.':sw<840?'Hodiny zatím nevidím. Zvětši okno, obraz je na čtení malý.':'Hledám hodiny v\u00a0obraze.')}return}
+ const maS=r.s1!=null&&r.s2!=null,P=r.ctv?[r.ctv]:[...new Set(D.akce.map(e=>e[0]))].reverse(),p=maS?P.find(p=>r.z<=delka(p)&&sediSkore(p,r.z,r.s1,r.s2)):s.p===r.ctv||!r.ctv?s.p:null
+ // skóre v datech ještě není nebo se právě přepisuje: stačí čtvrtina z předchozího čtení, nová až po šesti shodných
+ s.bez=p!=null||s.pct!==r.ctv?0:(s.bez||0)+1;s.pct=r.ctv;const q=p??(r.ctv&&(r.ctv===s.p||s.bez>=5)&&r.z<=600?r.ctv:null);if(q==null)return
+ s.druh=r.druh;const m=s.min;s.min=[q,r.z,n];s.videt=n
+ // jedno čtení nestačí, druhé musí navazovat
+ if(!m||m[0]!==q||m[1]<r.z||m[1]-r.z>(n-m[2])/1000+1.5)return
+ s.p=q;if(m[1]!==r.z)s.zmena=n
+ stavCteni('Čas se čte z\u00a0obrazu, statistiky se slaďují samy.')
+ if(zaznam()){const jede=n-s.zmena<1600;if(!poz||poz[0]!==q||!jede||Math.abs(poz[1]-r.z)>1.2||m[1]!==r.z){poz=[q,r.z];cas0=n}if(bezi!==jede)pust(jede);return}
+ // živě drží vrstvu zpoždění, aby jela i bez grafiky; mění se až podle víc čtení
+ if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);if(s.odhady.length>7)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o)}
 function zpoz(v){zpozdeni=Math.max(0,v);ladeno=true;uloz('zpozdeni',zpozdeni.toFixed(1));minule=null}
 
 async function nacti(){let d;try{const r=await fetch(ZDROJ);d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return setTimeout(nacti,D?5000:20000)}
@@ -128,7 +166,9 @@ $('casti').onclick=e=>{const k=e.target.dataset.cast;if(!k)return;document.query
 addEventListener('resize',()=>sek=-1)
 const scena=$('scena'),Z=ROZPIS.find(z=>z.i===ID);if(Z){$('t1').textContent=Z.a;$('t2').textContent=Z.b}
 if(TV)$('video').innerHTML=`<iframe src="https://embed.tvcom.cz/${TV}/" title="Přenos na TVCOM" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`
-$('ladit').onsubmit=nastav;$('beh').onclick=()=>pust(!bezi)
+$('ladit').onsubmit=nastav;$('beh').onclick=()=>pust(!bezi);$('padl').onclick=padlKos;{const jde=UMI&&!!TV,NAP='Aby statistiky seděly s\u00a0obrazem, klepni ve chvíli, kdy padne koš, nebo opiš čas z\u00a0grafiky.';$('cist').hidden=$('rucne').hidden=!jde;$('cist').onclick=sleduj;$('ladit').classList.toggle('autom',jde)
+ $('zprava').textContent=jde?'Prohlížeč se zeptá na sdílení této karty a\u00a0statistiky se pak slaďují samy podle hodin v\u00a0obraze. Obraz zůstává v\u00a0tvém počítači.':NAP
+ $('rucne').onclick=()=>{const r=$('ladit').classList.toggle('autom');$('rucne').setAttribute('aria-expanded',!r);if(!r)stavCteni(NAP)}}document.querySelectorAll('[data-kos]').forEach(b=>b.onclick=()=>{const k=kos.k+ +b.dataset.kos;if(k>=0&&k<kos.K.length){kos.k=k;ukazKos()}})
 document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{const v=+b.dataset.pos;if(zaznam()){if(poz)poz=[poz[0],Math.min(delka(poz[0]),Math.max(0,poz[1]-v))];minule=null;tik()}else{zpoz(zpozdeni-v);$('zprava').textContent=`Zpoždění ${Math.round(zpozdeni)}${N}s.`}})
 const prepni=k=>{panel[k]=!panel[k];ukaz()},ukaz=()=>{for(const k in panel){$(k).hidden=!panel[k];document.querySelectorAll(`[data-panel=${k}]`).forEach(b=>b.setAttribute('aria-pressed',panel[k]))}}
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>prepni(b.dataset.panel));ukaz()

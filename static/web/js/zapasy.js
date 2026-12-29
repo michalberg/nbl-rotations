@@ -7,7 +7,7 @@ function kresli(){
  const vs=sezona(),mesice=[...new Set(vs.map(z=>z.d.slice(0,7)))],tymy=[...new Set(vs.flatMap(z=>[z.a,z.b]))].sort((a,b)=>a.localeCompare(b,'cs'))
  if(!tymy.includes(tym))tym='';if(mes!=='all'&&!mesice.includes(mes))mes=tym?'all':mesice[0]
  document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sez))
- $('nadpis').textContent=`Zápasy ${sez}`
+ $('nadpis').textContent=`Zápasy`
  const cip=(k,n)=>`<button data-o="${k}" aria-pressed="${k===mes}">${n}</button>`
  rozbalovaci([['filtry','Období',mes==='all'?'celá sezóna':M[mes.slice(5)-1]]]);$('filtry').innerHTML=`<div><span class="jen-pc">Období</span>${cip('all','Vše')}${[...mesice].reverse().map(m=>cip(m,M[m.slice(5)-1])).join('')}</div>`
  $('tym').innerHTML='<option value="">Všechny týmy</option>'+tymy.map(t=>`<option${t===tym?' selected':''}>${esc(t)}</option>`).join('')

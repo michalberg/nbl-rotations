@@ -1,0 +1,18 @@
+// návštěvnost: sezóna po týmech, vývoj ligy a klubů, nejvyšší návštěvy
+{const N='\u00a0',SEZ=Object.keys(NAVST.s).sort(),LET=SEZ.at(-1),ti=v=>v==null?'–':String(v).replace(/\B(?=(\d{3})+$)/g,N),kr=d=>{const[r,m,n]=d.split('-');return`${+n}.${N}${+m}.`}
+let sez=LET,vid='sez'
+const zmena=(a,b)=>b?Math.round((a/b-1)*100):null,zmH=(a,b)=>{const z=zmena(a,b);return z==null?'–':`<span class="${tr(z)}">${zn(z)}${N}%</span>`}
+const topT=L=>`<table class="tab radky ntop"><tbody>${L.map(([n,i,d,a,b])=>`<tr><td class="n"><b>${ti(n)}</b></td><td class="vlevo"><a href="${U.zapas(i)}">${esc(a)} – ${esc(b)}</a><small>${datum(d)}</small></td></tr>`).join('')}</tbody></table>`
+function kresli(){const S=NAVST.s[sez],i=SEZ.indexOf(sez),pred=SEZ[i-1]
+ document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sez))
+ const proti=S.do?`stejné části sezóny ${roky(pred)}`:pred?`sezóně ${roky(pred)}`:''
+ const R=[...Object.entries(NAVST.stare).map(([s,[z,p,c]])=>({s,z,p,c,st:1})),...SEZ.map(s=>({s,...NAVST.s[s]}))].sort((a,b)=>a.s<b.s?-1:1),mx=Math.max(...R.map(r=>r.p)),gr=R.filter(r=>r.s>'2015')
+ cipy($('nvol'),[['sez','Sezóna po týmech'],['klub','Kluby napříč sezónami'],['top','Nejvyšší návštěvy']],vid,k=>{vid=k;kresli()})
+ nadData($('obsah'),vid==='sez'?`Návštěvnost v\u00a0sezóně ${roky(sez)}`:vid==='klub'?'Průměr diváků na\u00a0domácí zápas':'');$('nvol').dataset.vid=vid;document.querySelector('.vsez').hidden=vid==='klub'
+ $('obsah').innerHTML=vid==='sez'?`<p class="nsou"><b>${ti(S.p)}</b> diváků na${N}zápas${S.l?`, ${zmH(S.p,S.l)} proti ${proti}, kdy to bylo ${ti(S.l)}`:''}. Celkem ${ti(S.c)}${N}diváků v${N}${S.z}${N}zápasech. ${S.pozn}</p>
+<div class="nhor"><div id="ntymy"></div><section><h2>Průměr ligy po sezónách</h2><div class="kgraf">${gr.map(r=>`<div class="ksl${r.s===sez?' ted':''}" title="${roky(r.s)}: ${ti(r.p)} diváků na zápas, ${r.z} zápasů${r.pozn?'. '+r.pozn:''}"><b>${ti(r.p)}</b><i style="height:${r.p/mx*78}%"></i><span>${r.s.slice(2)}</span></div>`).join('')}</div><p class="napoveda">V${N}letech 2019 až 2022 návštěvy ovlivnil covid, v${N}sezóně 2020/21 je průměr jen ze ${NAVST.s['2020-21'].z}${N}zápasů s${N}diváky.</p></section></div><p class="obd">${S.l?`Změna je proti ${proti}${S.do?` (do ${kr(S.do)} ${S.do.slice(0,4)})`:''}. `:''}${sez===LET?`Zaplnění počítá s${N}kapacitou, kterou klub uvádí na webu ligy, a${N}u${N}některých hal chybí. `:''}Zápasy bez údaje o${N}divácích se nepočítají.</p>`:vid==='top'?`<div class="dva nah ntopy"><section><h2>Nejvyšší návštěvy ${roky(sez)}</h2>${topT(S.top)}</section><section><h2>Nejvyšší návštěvy od roku 2017</h2>${topT(NAVST.top)}</section></div>`:`<div id="nkluby"></div>`
+ if(vid==='sez')tabulka($('ntymy'),[{n:'Tým',v:1,f:t=>t.k,h:t=>`<a href="${U.tym(t.id)}"><span class="dl">${esc(t.n)}</span><span class="kt">${esc(t.k)}</span></a>`},{n:'Průměr',f:t=>t.p,h:t=>ti(t.p),cl:'tuc'},...(S.l?[{n:'Změna',t:'proti '+proti,f:t=>zmena(t.p,t.l),h:t=>zmH(t.p,t.l)}]:[]),...(sez===LET?[{n:'Zaplnění',t:'průměrný podíl obsazených míst',f:t=>t.nap,h:t=>t.nap==null?'–':t.nap+N+'%'}]:[]),{n:'Zápasy',t:'domácí zápasy s údajem o divácích',f:t=>t.z,h:t=>t.z},{n:'Nejvyšší',f:t=>t.max,h:t=>`<a href="${U.zapas(t.mi)}">${ti(t.max)}</a>${N}<small>${esc(t.ms)}</small>`}],S.t,{raz:1})
+ if(vid!=='klub')return;const K={};for(const s of SEZ)for(const t of NAVST.s[s].t)(K[t.k]??={k:t.k})[s]=t.p
+ const ob=SEZ;tabulka($('nkluby'),[{n:'Klub',v:1,f:k=>k.k,h:k=>esc(k.k)},...ob.map(s=>({n:roky(s).slice(2),t:NAVST.s[s].pozn,f:k=>k[s],h:k=>ti(k[s]),cl:s===sez?'tuc':''}))],Object.values(K),{raz:1+ob.indexOf(sez)})}
+document.querySelector('.sezona').onclick=e=>{if(e.target.dataset.s){sez=e.target.dataset.s;kresli()}}
+kresli()}

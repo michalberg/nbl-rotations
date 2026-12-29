@@ -85,6 +85,7 @@ def _validate(g: dict) -> None:
         and all(re.fullmatch(r"[\w .,\-]{2,60}", g[t]) for t in ("team1", "team2"))
         and all(type(g[s]) is int for s in ("score1", "score2") if s in g)
         and re.fullmatch(r"[0-9a-f-]{36}", g.get("tvcom") or "0" * 36)
+        and re.fullmatch(r"[0-9]+", g.get("liga") or "0")
     )
     if not ok:
         raise ValueError(f"Unexpected value in schedule: {g!r}")

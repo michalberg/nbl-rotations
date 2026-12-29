@@ -2,10 +2,12 @@
 """NBL Rotations - CLI entry point."""
 
 import argparse
+import json
 import shutil
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 from nbl_rotations.fetcher import fetch_game, load_game_ids, load_raw
 from nbl_rotations.parser import parse_game
@@ -28,9 +30,11 @@ from nbl_rotations.stats import (
 from nbl_rotations.web import build_site, previews
 from nbl_rotations.archive import add_seasons
 from nbl_rotations.careers import update_careers
+from nbl_rotations.details import add_livestats, fetch_league_pages, load_details, update_recent
 from nbl_rotations.scraper import (
     fetch_schedule, find_finished_games, find_repaired_games,
-    load_games_json, update_games,
+    load_games_json,
+    save_games_json, update_games,
 )
 
 
@@ -93,6 +97,17 @@ def process_game(game_id: str, meta: dict | None = None) -> dict:
     return game_json
 
 
+
+def fill_phases(new_games: list[dict]) -> None:
+    """The schedule has no phase; the league's game page tells it, and with it relegation games."""
+    games, details = load_games_json(), load_details()
+    missing = [g for g in [*games, *new_games] if not g.get("phase") and details.get(g["game_id"], {}).get("phase")]
+    for g in missing:
+        g["phase"] = details[g["game_id"]]["phase"]
+    if missing:
+        save_games_json(games)
+
+
 def main():
     parser = argparse.ArgumentParser(description="NBL Rotations - play-by-play analysis")
     parser.add_argument("games_file", nargs="?", help="Text file with game IDs (one per line)")
@@ -103,6 +118,7 @@ def main():
     parser.add_argument("--archive", nargs=2, type=int, metavar=("FIRST", "LAST"),
                         help="Add past seasons by their starting years, e.g. 2017 2024")
     parser.add_argument("--all", action="store_true", help="Process all games from games.json")
+    parser.add_argument("--details", action="store_true", help="Fetch halls, referees, coaches and attendance of all games")
     parser.add_argument("--careers", action="store_true", help="Fetch pre-2017 career totals of current players")
     args = parser.parse_args()
 
@@ -127,6 +143,10 @@ def main():
                 print(f"  LiveStats data completed: {g['date']} {g['team1']} - {g['team2']}")
             new_games = new_games + repaired
 
+        raw = {g["game_id"]: load_raw(g, date_to_season(g["date"])) for g in new_games}
+        details_changed = update_recent(schedule, raw)
+        fill_phases(new_games)
+
         if args.generate and new_games:
             # Process only new games (fetch FIBA data + generate per-game HTML)
             new_games_data = []
@@ -141,11 +161,21 @@ def main():
                 _generate_season(season)
             build_site(seasons)
             print(f"\nDone! {len(new_games)} new games processed.")
-        elif args.generate and previews.zastarale():
-            print("  Upcoming games changed.")
+        elif args.generate and (details_changed or previews.zastarale()):
+            print("  Upcoming games or game details changed.")
             build_site([])
         elif args.generate:
             print("  No new games to generate.")
+        return
+
+    # --details mode: halls, referees and attendance from the league site, coaches from the cache
+    if args.details:
+        print("Fetching game details...")
+        games = load_games_json()
+        fetch_league_pages(games)
+        paths = {g["game_id"]: Path("cache") / f"{g['game_id']}.json" for g in games}
+        add_livestats({i: json.loads(p.read_text()) for i, p in paths.items() if p.exists()})
+        fill_phases([])
         return
 
     # --careers mode: totals from before 2017/18 for players new in the league

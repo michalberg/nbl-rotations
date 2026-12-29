@@ -12,6 +12,8 @@ const BEZ_SITUACI=s=>s<'2019',SITUACE=/^(uze|sc|fto|bl)[A-Z]/
 const skryjSituace=(s,el)=>{if(!BEZ_SITUACI(s))return
  el.querySelectorAll('section').forEach(x=>{if(/V.jaké situaci|Body podle situace/.test(x.querySelector('h2')?.textContent))x.remove()})
  el.querySelectorAll('tr').forEach(x=>{if(/^(Podíl bodů|Zblokované střely|podíl ze všech střel|Vymezené území|z.(protiútoku|vymezeného území|druhých šancí))$/.test(x.cells[0]?.textContent.trim()))x.remove()})}
+// nadpis nad daty říká, které sezóny se týkají
+const roky=s=>s.replace('-','/'),nadData=(el,t)=>{let h=el.previousElementSibling;if(!h?.classList.contains('nadd')){h=document.createElement('h2');h.className='nadd';el.before(h)}h.textContent=t;h.hidden=!t}
 const datum=d=>{const[r,m,n]=d.split('-');return`${+n}.\u00a0${+m}.\u00a0${r}`}
 
 const $=i=>document.getElementById(i),mmss=s=>`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`,
@@ -42,8 +44,9 @@ const srovNazev=(srv,s,d)=>!srv?'bez srovnání':srv==='celek'?`s\u00a0${s}`:`do
 document.addEventListener('pointerdown',()=>document.documentElement.dataset.mys='',true);document.addEventListener('keydown',e=>{if(e.key==='Tab')delete document.documentElement.dataset.mys},true)
 
 // výběr sezóny v horní liště: ovládá tlačítka nebo odkazy .sezona na stránce, volba platí i na dalších stránkách
-document.addEventListener('DOMContentLoaded',()=>{const z=document.querySelector('.sezona'),L=document.querySelector('.vsez');if(!z||!L)return;const S=L.querySelector('select'),V=()=>[...z.querySelectorAll('button,a')]
+document.addEventListener('DOMContentLoaded',()=>{const z=document.querySelector('.sezona'),L=document.querySelector('.vsez');if(!z||!L)return;const S=L.querySelector('select'),H=document.querySelector('.titul h1,.nadp h2')||document.querySelector('.osoba>div'),V=()=>[...z.querySelectorAll('button,a')]
  const akt=b=>b.getAttribute('aria-pressed')==='true'||b.hasAttribute('aria-current'),stav=()=>{const O=V();L.hidden=!O.length;S.innerHTML=O.map(b=>`<option${akt(b)?' selected':''}>${esc(b.textContent.trim())}</option>`).join('');S.disabled=O.length<2}
+ if(H){H.after(L);L.classList.add('unad')}
  S.onchange=()=>{try{sessionStorage.sezona=S.value}catch{}V().find(b=>b.textContent.trim()===S.value)?.click()}
  new MutationObserver(stav).observe(z,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-current']});stav()
  let u=new URLSearchParams(location.search).get('s')||'';if(!u)try{u=sessionStorage.sezona}catch{}if(u){const b=V().find(b=>b.tagName==='BUTTON'&&b.textContent.trim()===u);if(b&&!akt(b))b.click()}})

@@ -2,13 +2,14 @@
 import hashlib,html,json,re
 from ..generator import is_league_game,_date_to_season,_slugify
 from ..scraper import load_games_json
-from . import brand,cards,comparison,leaderboards,milestones,players,previews,redirects,teams
+from ..details import load_details
+from . import brand,cards,comparison,leaderboards,league,milestones,players,previews,redirects,teams
 from .paths import DATA,OUT,SRC,STATIC
 
 WEB='https://nbldata.cz/'
 NAZEV='NBL data'
 POPISEK='statistiky české basketbalové ligy'
-MENU=[('zapasy','Zápasy','index.html'),('hraci','Hráči','player/index.html'),('tymy','Týmy','team/index.html'),('zebricky','Žebříčky','leaderboard/index.html'),('srovnani','Srovnání','comparison/index.html')]
+MENU=[('zapasy','Zápasy','index.html'),('hraci','Hráči','player/index.html'),('tymy','Týmy','team/index.html'),('zebricky','Žebříčky','leaderboard/index.html'),('liga','Liga','liga/index.html')]
 ZKRATKY=[('MIN','odehrané minuty'),('PTS','body'),('REB','doskoky'),('AST','asistence'),('STL','zisky'),('BLK','bloky'),('FG','střelba z&nbsp;pole, proměněné/vystřelené'),('3PT','trojky'),('FT','trestné hody'),('TO','ztráty'),('PF','osobní chyby'),('+/−','rozdíl skóre v&nbsp;době, kdy byl hráč na hřišti'),('DNP','hráč nenastoupil')]
 
 
@@ -58,7 +59,7 @@ def _zapasy(prestav):
         i=z['game_id'];s=_date_to_season(z['date']);nova=s in prestav
         # hotové sezóny se v CI znovu nepočítají, stačí jejich data z webu
         g=json.loads((SRC/f'data/{i}.json').read_text() if nova else (DATA/f'zapasy/{i}.js').read_text(encoding='utf-8')[len('vykresli('):-1])
-        Z.append(dict(i=i,d=z['date'],s=s,a=j(g['team1']['name']),b=j(g['team2']['name']),x=g['team1']['score'],y=g['team2']['score'],o=g.get('numOT',0),**({'bar':1} if not is_league_game(z) else {})))
+        Z.append(dict(i=i,d=z['date'],s=s,a=j(g['team1']['name']),b=j(g['team2']['name']),x=g['team1']['score'],y=g['team2']['score'],o=g.get('numOT',0),**({'bar':1} if not is_league_game(z) else {}),**({'f':f} if (f:=league.faze(z)) else {})))
         if not nova: continue
         for t in'12':
             for p in g['players'][t]:
@@ -82,14 +83,14 @@ def _zapasy(prestav):
 
 
 def _stranky_zapasu(stranka,Z):
-    tv=previews.prenosy(load_games_json())
+    tv=previews.prenosy(load_games_json());D=load_details()
     for z in Z:
         d='.\u00a0'.join(str(int(x)) for x in reversed(z['d'].split('-')))
         stranka(f"game/{z['i']}.html",f"{z['a']} {z['x']}:{z['y']} {z['b']}",'zapasy',f'Střídání po minutách, box score a vývoj skóre. NBL, {d}.',
           '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore" id="skore"></div><div class="tym" id="t2"></div></div>',
           '<main data-zal="rotace"><div class="zal jen-mobil" id="zal" role="tablist"><button role="tab" data-z="rotace" aria-selected="true">Rotace</button><button role="tab" data-z="box" aria-selected="false">Box score</button><button role="tab" data-z="vyvoj" aria-selected="false">Vývoj</button><button role="tab" data-z="srov" aria-selected="false">Statistiky</button></div><p class="pozn" id="pozn" hidden></p><div id="tv"></div>'
           '<div id="s-hraci"><div id="posuv" role="group" aria-label="Posun grafu"><button id="vlevo" aria-label="Dřívější čtvrtina"></button><div id="draha"><i id="okno"></i></div><button id="vpravo" aria-label="Další čtvrtina"></button></div><div id="hraci"></div><p class="napoveda jen-rot">Jedno políčko je minuta, číslo v&nbsp;něm body hráče. Čím světlejší políčko, tím kratší část minuty byl na hřišti. Klepnutím na jméno hráče otevřeš statistiky po čtvrtinách.</p></div>'
-          '<div class="dve"><section class="sekce" id="s-vyvoj"><h2>Vývoj skóre</h2><p id="stav"></p><div id="vyv"><div id="graf"></div></div><p id="lgd"></p><p id="clutch" hidden></p></section><section class="sekce" id="s-srov"><h2>Statistiky týmů</h2><div id="srovtab"></div></section></div>'
+          '<div class="dve"><section class="sekce" id="s-vyvoj"><h2>Vývoj skóre</h2><p id="stav"></p><div id="vyv"><div id="graf"></div></div><p id="lgd"></p><p id="clutch" hidden></p></section><section class="sekce" id="s-srov"><h2>Statistiky týmů</h2><div id="srovtab"></div></section></div>'+league.udaje(z,D)+
           '<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in ZKRATKY)+'</dl></details></main><div id="tip" hidden></div>',
           f'<script>const STRANKA="{z["i"]}",SEZONA="{z["s"]}",TVCOM="{tv.get(z["i"],"")}",LETOS={int(z["s"]==Z[0]["s"])}</script><script src="js/tvcom.js"></script><script src="js/posuv.js"></script><script src="js/zapas.js"></script>',karta=f"game/{z['i']}",zapas=dict(z=z,datum=d))
 
@@ -99,12 +100,12 @@ def build_site(prestav):
     print('\n=== Web ===')
     Z,MIN=_zapasy(prestav);sez=sorted({z['s'] for z in Z},reverse=True);stranka=Stranky()
     # úvodní stránka nese letošní zápasy, starší sezóny si načte až po výběru
-    seznam={s:json.dumps([{k:v for k,v in z.items() if k!='s'} for z in Z if z['s']==s],ensure_ascii=False,separators=(',',':')) for s in sez}
+    seznam={s:json.dumps([{k:v for k,v in z.items() if k not in('s','f')} for z in Z if z['s']==s],ensure_ascii=False,separators=(',',':')) for s in sez}
     for s in sez[1:]: (DATA/f'zapasy-{s}.js').write_text(f'nactiZapasy("{s}",{seznam[s]})',encoding='utf-8')
     stranka('index.html',f'{NAZEV} – {POPISEK}','zapasy','Střídání po minutách, podrobné statistiky střelby i nahrávek, srovnání s předchozí sezónou.',
       '<div class="uvod"><h1>Statistiky české basketbalové ligy</h1><p>Střídání po minutách, podrobné statistiky střelby i nahrávek, srovnání s předchozí sezónou.</p></div>',
-      f'<main class="hracstr tymstr hrseznam zapstr"><div id="pristi" hidden></div><div class="nadp"><h2 id="nadpis">Zápasy {sez[0]}</h2><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div></div>'
-      '<div class="filtr"><label>Tým <select id="tym"></select></label></div><div class="filtry"><div id="filtry"></div></div><div id="seznam"></div></main>',
+      f'<main class="hracstr tymstr hrseznam zapstr"><div id="pristi" hidden></div><div class="nadp"><h2 id="nadpis">Zápasy</h2><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div><label class="vtym vzap"><span>Tým</span><select id="tym"></select></label></div>'
+      '<div class="filtry"><div id="filtry"></div></div><div id="seznam"></div></main>',
       f'<script>const SEZ={json.dumps(sez)},ZAPASY={{"{sez[0]}":{seznam[sez[0]]}}}</script><script src="data/web/rozpis.js"></script><script src="js/zapasy.js"></script>')
     _stranky_zapasu(stranka,Z)
     vse,presmer=players.hraci(MIN,prestav);znam=set(vse)|set(presmer)
@@ -113,6 +114,7 @@ def build_site(prestav):
     milestones.zapis(Z,vse)
     pristi=previews.stranky(stranka,Z,skupiny)
     if sez[0] in prestav: comparison.stranka(stranka,sez[0],znam)
+    league.stranky(stranka,Z)
     leaderboards.stranka(stranka,sez,Z,znam,prestav)
     redirects.stare_adresy(sez,skupiny);osirele=redirects.osirele(stranka.zapsane)
     if osirele: print('  osiřelých stránek přesměrováno',osirele)
