@@ -22,7 +22,7 @@ window.vykresli=P=>{
  const vyber=(G,o,d)=>o[0]==='m'?G.filter(g=>g[d].startsWith(o.slice(1))):o.startsWith('last')?G.slice(-o.slice(4)):o.startsWith('first')?G.slice(0,o.slice(5)):G
  const minule=o=>{const G=C.games;if(o[0]==='m'){const[r,m]=o.slice(1).split('-');return G.filter(g=>g.date.startsWith(`${r-1}-${m}`))}if(o.startsWith('first'))return G.slice(0,o.slice(5));return srv==='datum'?G.filter(g=>g.date<=C.cutoff):G}
  const ts=G=>pc(su(G,'pts'),2*(su(G,'fga')+.44*su(G,'fta'))),efg=G=>pc(su(G,'fgm')+.5*su(G,'fg3m'),su(G,'fga'))
- const stat=()=>{const G=vyber(H,o,'d'),B=srv?minule(o):null
+ const stat=()=>{if(!H.length){$('filtry').hidden=$('srovnat').hidden=true;$('stat').innerHTML='<p>V\u00a0této sezóně hráč nenastoupil, byl jen na soupisce.</p>';return}const G=vyber(H,o,'d'),B=srv?minule(o):null
   if(!G.length){$('stat').innerHTML=`<p>V\u00a0tomto období hráč nenastoupil.</p><div class="dva">${celos(1)}</div>`;return}
   // buňky srovnání: minulá hodnota a změna; l=1 znamená, že méně je lépe
   const sr=(f,form,l,neu)=>{if(!B)return[];if(!B.length)return[''];const a=f(G),b=f(B);if(a==null||b==null)return[''];const d=form==='min'?Math.floor(a)-Math.floor(b):+(+a.toFixed(1)-+b.toFixed(1)).toFixed(1);return[`<span class="zm ${neu?'':tr(l?-d:d)}" title="${C.season}: ${form==='min'?mmss(Math.floor(b)):c1(b)}">${form==='min'?(d<0?'−':d>0?'+':'')+mmss(Math.abs(d)):zn1(d)}</span>`]}

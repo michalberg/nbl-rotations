@@ -750,6 +750,7 @@ PLAYER_ALIASES = {
     "jaden-bryce-dewar": "jaden-dewar-edwards",
     "zachary-kurt-smith": "zachary-court-smith",
     "benjamin-philipp-adler": "benjamin-adler",
+    "endry-smits": "endru-davids-smits",
     "devante-rashad-keith-wallace": "devante-wallace",
     "harold-ridgeway": "harold-stephen-ridgeway",
     "jon-chrostopher-fulller": "jon-christopher-fulller",
@@ -789,18 +790,33 @@ def unify_player_names(games_data: list[dict]) -> None:
                     variants.setdefault(key, Counter())[name] += 1
                     entries.append((game, tno, p, key, name))
 
+    named = []
     for game, tno, p, key, name in entries:
         # Prefer the spelling the alias points to, then the most frequent one
         best = max(variants[key], key=lambda n: (_slugify(f"{n[0]} {n[1]}") == key, variants[key][n]))
         # A caron typed instead of an apostrophe ("D\u02c7amico")
         best = tuple(s.replace("\u02c7", "\u2019") for s in best)
+        named.append((game, tno, p, key, name, best))
+
+    # Lineups know players only by the short name, so teammates who would share it
+    # ("M. Svoboda" for both Matěj and Martin) get their full names
+    sharing: dict[tuple, set] = {}
+    for game, tno, p, key, name, best in named:
+        sharing.setdefault((game[f"team{tno}"]["name"], best[2]), set()).add(key)
+    renamed = {}
+    for game, tno, p, key, name, best in named:
+        if len(sharing[game[f"team{tno}"]["name"], best[2]]) > 1:
+            best = (best[0], best[1], f"{best[0]} {best[1]}")
         if name == best:
             continue
-        p["sourceName"] = f"{name[0]} {name[1]}"
+        if name[:2] != best[:2]:
+            p["sourceName"] = f"{name[0]} {name[1]}"
         p["firstName"], p["familyName"], p["name"] = best
-        lineups = game.get("lineups", {}).get(tno, [])
-        for i, lineup in enumerate(lineups):
-            lineups[i] = [best[2] if n == name[2] else n for n in lineup]
+        renamed[id(game), tno] = game
+    for (_, tno), game in renamed.items():
+        for m, lineup in enumerate(game.get("lineups", {}).get(tno, [])):
+            lineup[:] = [p["name"] for p in game["players"][tno]
+                         if p["minutes"][m]["onCourtSeconds"] > 30]
 
 
 def _date_to_season(date_str: str) -> str:

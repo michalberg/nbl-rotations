@@ -39,7 +39,7 @@ def hraci(MIN,prestav):
         if c: c['games']=[{**{k:g.get(k,0) for k in STAT},'date':g['date'],'sec':g.get('minutes_seconds',0),'pm':g.get('plus_minus',0),'team':j(g.get('team','')),**{q:g.get(q,0) for q in('q1','q2','q3','q4')}} for g in c['games'] if not g.get('isDNP')]
         vse[f'{s}/{f.stem}']=dict(id=f'{s}/{f.stem}',s=s,jm=j(p['firstName']+' '+p['familyName']),pr=j(p['familyName']),tymy=[j(t) for t in p['teams']],hry=hry,srov=c,
             bil={j(k):v for k,v in konst(h,'TEAM_RECORDS').items() if k in p['teams']},neup=[{**x,'team':j(x['team'])} for x in konst(h,'RESULTS_ONLY')],
-            onoff=konst(h,'ONOFF_DATA'),petky=konst(h,'BEST_QUINTETS'),useky=konst(h,'TOP_STINTS'),dvojice=konst(h,'PLAYER_PAIRS'),kr=next((n for n,c in Counter(n for q in konst(h,'BEST_QUINTETS') for n in q['players']).items() if c==len(konst(h,'BEST_QUINTETS')) and n.split('. ')[-1].lower()==j(p['familyName']).lower()),''),pru=p['seasonAverages'],gp=p['seasonTotals']['gp'])
+            onoff=konst(h,'ONOFF_DATA'),petky=konst(h,'BEST_QUINTETS'),useky=konst(h,'TOP_STINTS'),dvojice=konst(h,'PLAYER_PAIRS'),kr=next((n for n,c in Counter(n for q in konst(h,'BEST_QUINTETS') for n in q['players']).items() if c==len(konst(h,'BEST_QUINTETS')) and (n.split('. ')[-1].lower()==j(p['familyName']).lower() or n==j(p['firstName']+' '+p['familyName']))),''),pru=p['seasonAverages'],gp=p['seasonTotals']['gp'])
     # tentýž hráč v dalších sezónách, i když ho zdroj píše jinak
     osoby={}
     for x in vse.values(): osoby.setdefault(player_key(x['jm'],''),[]).append(x)
