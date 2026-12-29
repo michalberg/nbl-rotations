@@ -1,7 +1,9 @@
 {const $=i=>document.getElementById(i),M=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec']
-let sez=ZAPASY[0].s,mes='',tym=''
-const sezona=()=>ZAPASY.filter(z=>z.s===sez)
+let sez=SEZ[0],mes='',tym=''
+const sezona=()=>ZAPASY[sez]
+window.nactiZapasy=(s,Z)=>{ZAPASY[s]=Z;if(s===sez)kresli()}
 function kresli(){
+ if(!ZAPASY[sez]){const e=document.createElement('script');e.src=`${U.data}zapasy-${sez}.js`;document.body.append(e);return}
  const vs=sezona(),mesice=[...new Set(vs.map(z=>z.d.slice(0,7)))],tymy=[...new Set(vs.flatMap(z=>[z.a,z.b]))].sort((a,b)=>a.localeCompare(b,'cs'))
  if(!tymy.includes(tym))tym='';if(mes!=='all'&&!mesice.includes(mes))mes=tym?'all':mesice[0]
  document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sez))

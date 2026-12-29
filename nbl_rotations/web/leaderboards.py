@@ -29,7 +29,7 @@ def stranka(stranka,sez,Z,znam,prestav):
         A=konst(pl,'ASSIST_PAIRS_DATA');hr=lambda x:[zn(f"{x['season']}/{x['slug']}"),j(x['name']),mesto(x['team']),x['ast'],x['pts'],x.get('ast2') or 0,x.get('ast3') or 0]
         # nejlepší výkony v jednom zápase, stejná pravidla jako na dnešní stránce, deset jmen
         zaz={k:[] for k in VYK};td=[]
-        for slug,p in merge_transfers(load_season_log(D,s)['players']).items():
+        for slug,p in merge_transfers(load_season_log(s)['players']).items():
             for g in p['games']:
                 if g.get('isDNP'): continue
                 n=lambda k:g.get(k) or 0;kdo=[zn(f'{s}/{slug}'),j(p['firstName']+' '+p['familyName']),mesto(g.get('team') or p['team']),g['game_id']]

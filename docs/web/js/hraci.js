@@ -31,7 +31,7 @@ function kresli(){const L=D[s];if(!L){nacti(`${U.data}hraci-seznam-${s}.js`);ret
  $('filtry').onclick=$('srovnat').onclick=e=>{const d=e.target.dataset;if(d.min)min=+d.min;else if(d.c!=null){srv=d.c;if(!srv)zm=false}else if(d.zm)zm=!zm;else return;kresli()}
  // hledání podle jména najde i hráče pod hranicí odehraných zápasů
  const q=norm($('hledej').value.trim()),R=L.P.filter(p=>(!tym||p.teams.includes(tym))&&(q?norm(p.jm).includes(q):hr?(p.r_on_min||0)>=lim(m):cl?p.c_sek&&p.c_sek>=lim(m)*60:p.gp>=lim(m))).map(p=>({...p,B:S?L.C.h[p.slug]?.[S]:null}))
- const sl=[{n:'Hráč',t:'řadit podle příjmení',k:'pr',f:p=>p.pr+' '+p.jm,h:od,v:1},{n:'Tým',k:'tym',f:p=>p.tym,h:p=>odkTym(s,p.tym),l:1,cl:'tymsl'},...(cl?[]:[{n:'Z',t:'odehrané zápasy',k:'gp',f:p=>p.gp,h:p=>p.gp}]),...SK[sk][1].map(bunky)]
+ const sl=[{n:'Hráč',t:'řadit podle příjmení',k:'pr',f:p=>p.pr+' '+p.jm,h:od,v:1},{n:'Tým',k:'tym',f:p=>p.tym,h:p=>odkTym(s,p.tym),l:1,cl:'tymsl'},...(cl?[]:[{n:'Z',t:'odehrané zápasy',k:'gp',f:p=>p.gp,h:p=>p.gp}]),...SK[sk][1].filter(x=>!BEZ_SITUACI(s)||!SITUACE.test(x[0])).map(bunky)]
  raz??=SK[sk][2];$('nic').hidden=!!R.length;$('stat').hidden=!R.length
  $('obd').textContent=`Hráčů: ${R.length}${R.length<L.P.length?` z${N}${L.P.length}`:''}.${S?` Barevně změna proti sezóně ${C.s}. Bez čísla jsou hráči, kteří tehdy v${N}lize nehráli.`:''}${cl?' '+CLT:''}`
  tabulka($('stat'),sl,R,{raz:sl.findIndex(x=>x.k===raz),dolu,cis:1,cl:'hrl'+(S?' szm':''),po:(r,d)=>{raz=sl[r].k;dolu=d}})}

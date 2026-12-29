@@ -145,7 +145,7 @@ def parse_game(raw: dict, game_id: str = "") -> GameData:
         for _key, pl in pl_data.items():
             stats_minutes = ""
             if "sMinutes" in pl:
-                stats_minutes = pl["sMinutes"]
+                stats_minutes = str(pl["sMinutes"])  # 0 of a DNP is sometimes a number
 
             player = Player(
                 shirt_number=str(pl.get("shirtNumber", "")),

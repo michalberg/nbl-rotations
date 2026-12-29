@@ -1,7 +1,5 @@
 """Previous-season data for the season comparison switch."""
 
-from pathlib import Path
-
 from .stats import (
     _TEAM_STAT_KEYS, compute_player_season_stats, compute_team_season_stats, load_season_log, merge_transfers,
 )
@@ -9,6 +7,14 @@ from .stats import (
 # Teams that continue under another name: {season: {slug: slug in the previous season}}.
 # Teams that kept their name are matched automatically.
 TEAM_PREDECESSORS = {
+    "2018-19": {"egoe-basket-brno": "mmcite-brno"},
+    "2019-20": {"mmcite1-basket-brno": "egoe-basket-brno"},
+    "2020-21": {"basket-brno": "mmcite1-basket-brno", "kralovsti-sokoli": "kingspan-kralovsti-sokoli",
+                "era-basketball-nymburk": "cez-basketball-nymburk"},
+    "2021-22": {"bk-redstone-olomoucko": "bk-olomoucko", "bk-pardubice": "bk-jip-pardubice"},
+    "2022-23": {"bk-kvis-pardubice": "bk-pardubice"},
+    "2024-25": {"bk-olomoucko": "bk-redstone-olomoucko", "bk-armex-energy-decin": "bk-armex-decin"},
+    "2025-26": {"pumpa-basket-brno": "basket-brno"},
     "2026-27": {"sk-slavia-praha-era-nbk": "era-basketball-nymburk"},
 }
 
@@ -39,7 +45,7 @@ def previous_season(season: str) -> str:
 class PreviousSeason:
     """Data of the season before `season`, or falsy when there is none."""
 
-    def __init__(self, season: str, last_date: str, docs_path: Path):
+    def __init__(self, season: str, last_date: str):
         self.season = self.cutoff = ""
         self._teams: dict = {}
         self._players: dict = {}
@@ -49,7 +55,7 @@ class PreviousSeason:
         prev = previous_season(season)
         if not prev or not last_date:
             return
-        log = load_season_log(docs_path, prev)
+        log = load_season_log(prev)
         if not log["players"]:
             return
         self.season = prev

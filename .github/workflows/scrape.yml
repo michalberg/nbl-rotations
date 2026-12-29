@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add games.json schedule.json docs/
+          git add games.json schedule.json data/ docs/
           git diff --staged --quiet || git commit -m "Update games $(date -u +%Y-%m-%d)"
           git pull --rebase origin master
           git push

@@ -1,6 +1,6 @@
 """Sestaví web v docs/ z dat a mezivýsledků generátoru."""
 import hashlib,html,json,re
-from ..generator import NON_LEAGUE_GAMES,_date_to_season,_slugify
+from ..generator import is_league_game,_date_to_season,_slugify
 from ..scraper import load_games_json
 from . import brand,cards,comparison,leaderboards,players,redirects,teams
 from .paths import DATA,OUT,SRC,STATIC
@@ -55,9 +55,11 @@ def _zapasy(prestav):
     znam={f'{s}/{f.stem}' for s in prestav for f in (SRC/'player'/s).glob('*.html')}
     Z=[];MIN={};j=players.j;(DATA/'zapasy').mkdir(parents=True,exist_ok=True)
     for z in load_games_json():
-        i=z['game_id'];s=_date_to_season(z['date']);g=json.loads((SRC/f'data/{i}.json').read_text())
-        Z.append(dict(i=i,d=z['date'],s=s,a=j(g['team1']['name']),b=j(g['team2']['name']),x=g['team1']['score'],y=g['team2']['score'],o=g.get('numOT',0),**({'bar':1} if i in NON_LEAGUE_GAMES else {})))
-        if s not in prestav: continue
+        i=z['game_id'];s=_date_to_season(z['date']);nova=s in prestav
+        # hotové sezóny se v CI znovu nepočítají, stačí jejich data z webu
+        g=json.loads((SRC/f'data/{i}.json').read_text() if nova else (DATA/f'zapasy/{i}.js').read_text(encoding='utf-8')[len('vykresli('):-1])
+        Z.append(dict(i=i,d=z['date'],s=s,a=j(g['team1']['name']),b=j(g['team2']['name']),x=g['team1']['score'],y=g['team2']['score'],o=g.get('numOT',0),**({'bar':1} if not is_league_game(z) else {})))
+        if not nova: continue
         for t in'12':
             for p in g['players'][t]:
                 if p.get('firstName') and p.get('familyName'): p['slug']=f"{s}/{_slugify(g['team'+t]['name'])}-{_slugify(p['firstName'])}-{_slugify(p['familyName'])}"
@@ -95,11 +97,14 @@ def build_site(prestav):
     """prestav: sezóny, ke kterým generátor právě připravil mezivýsledky v build/"""
     print('\n=== Web ===')
     Z,MIN=_zapasy(prestav);sez=sorted({z['s'] for z in Z},reverse=True);stranka=Stranky()
+    # úvodní stránka nese letošní zápasy, starší sezóny si načte až po výběru
+    seznam={s:json.dumps([{k:v for k,v in z.items() if k!='s'} for z in Z if z['s']==s],ensure_ascii=False,separators=(',',':')) for s in sez}
+    for s in sez[1:]: (DATA/f'zapasy-{s}.js').write_text(f'nactiZapasy("{s}",{seznam[s]})',encoding='utf-8')
     stranka('index.html',f'{NAZEV} – {POPISEK}','zapasy','Střídání po minutách, podrobné statistiky střelby i nahrávek, srovnání s předchozí sezónou.',
       '<div class="uvod"><h1>Statistiky české basketbalové ligy</h1><p>Střídání po minutách, podrobné statistiky střelby i nahrávek, srovnání s předchozí sezónou.</p></div>',
       f'<main class="hracstr tymstr hrseznam zapstr"><div class="nadp"><h2 id="nadpis">Zápasy {sez[0]}</h2><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div></div>'
       '<div class="filtr"><label>Tým <select id="tym"></select></label></div><div class="filtry"><div id="filtry"></div></div><div id="seznam"></div></main>',
-      f'<script>const ZAPASY={json.dumps(Z,ensure_ascii=False,separators=(",",":"))}</script><script src="js/zapasy.js"></script>')
+      f'<script>const SEZ={json.dumps(sez)},ZAPASY={{"{sez[0]}":{seznam[sez[0]]}}}</script><script src="js/zapasy.js"></script>')
     _stranky_zapasu(stranka,Z)
     vse,presmer=players.hraci(MIN,prestav);znam=set(vse)|set(presmer)
     players.stranky(stranka,vse,presmer,sez,prestav)

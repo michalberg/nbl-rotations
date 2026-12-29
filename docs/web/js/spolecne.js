@@ -7,6 +7,11 @@ const odkTym=(s,n)=>String(n??'').split(' → ').map(x=>{const t=TYMY[s]?.find(t
 // výběr týmu: přejde na jeho stránku a nechá otevřenou stejnou záložku
 function vyberTymu(s,akt=''){const v=$('vtym');v.innerHTML=`<option value="">${akt?'Jiný tým':'Přejít na tým'}</option>`+TYMY[s].filter(t=>t[0]!==akt).map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('')
  v.onchange=()=>{if(v.value)location.href=U.tym(`${s}/${v.value}`)+(akt?location.hash:'')};window.onpageshow=()=>v.value=''}
+// do sezóny 2018-19 FIBA nezapisovala situaci střely (protiútok, druhá šance, vymezené území, ze ztrát) ani bloky ke střelám
+const BEZ_SITUACI=s=>s<'2019',SITUACE=/^(uze|sc|fto|bl)[A-Z]/
+const skryjSituace=(s,el)=>{if(!BEZ_SITUACI(s))return
+ el.querySelectorAll('section').forEach(x=>{if(/V.jaké situaci|Body podle situace/.test(x.querySelector('h2')?.textContent))x.remove()})
+ el.querySelectorAll('tr').forEach(x=>{if(/^(Podíl bodů|Zblokované střely|podíl ze všech střel|Vymezené území|z.(protiútoku|vymezeného území|druhých šancí))$/.test(x.cells[0]?.textContent.trim()))x.remove()})}
 const datum=d=>{const[r,m,n]=d.split('-');return`${+n}.\u00a0${+m}.\u00a0${r}`}
 
 const $=i=>document.getElementById(i),mmss=s=>`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`,

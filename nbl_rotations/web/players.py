@@ -2,7 +2,7 @@
 import json,re
 from collections import Counter
 from .paths import DATA,OUT,SRC
-MESTA=[('Děčín','Děčín'),('Plzeň','Plzeň'),('USK','USK Praha'),('Slavia','Slavia'),('Opava','Opava'),('Ostrava','Ostrava'),('Pardubice','Pardubice'),('Brno','Brno'),('Ústí','Ústí'),('Písek','Písek'),('Olomouc','Olomouc'),('Hradec','Hradec'),('Nymburk','Nymburk'),('Kolín','Kolín'),('Zlín','Zlín')]
+MESTA=[('Děčín','Děčín'),('Plzeň','Plzeň'),('USK','USK Praha'),('Slavia','Slavia'),('Opava','Opava'),('Ostrava','Ostrava'),('Pardubice','Pardubice'),('Brno','Brno'),('Ústí','Ústí'),('Písek','Písek'),('Olomouc','Olomouc'),('Jindřichův','J.\u00a0Hradec'),('Hradec','Hradec'),('sokoli','Hradec'),('Svitavy','Svitavy'),('Nymburk','Nymburk'),('Kolín','Kolín'),('Zlín','Zlín')]
 j=lambda t:' '.join(t.split())
 def mesto(t): return next((k for h,k in MESTA if h in t),j(t))
 def konst(h,n):
@@ -49,6 +49,9 @@ def hraci(MIN,prestav):
     for x in vse.values():
         d=DATA/'hraci'/x['s'];d.mkdir(parents=True,exist_ok=True)
         (DATA/f"hraci/{x['id']}.js").write_text('vykresli('+json.dumps({k:v for k,v in x.items() if k not in('pru','pr')},ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8')
+    # stránky podle dřívějšího zápisu jména by se příště načetly jako další hráči
+    for f in (DATA/'hraci').glob('*/*.js'):
+        if f'{f.parent.name}/{f.stem}' not in vse: f.unlink()
     print(len(vse),'hráčů, přesměrování',len(presmer),', bez minut',len(chybi),chybi[:3])
     return vse,presmer
 def clutch(hry):
