@@ -1,10 +1,10 @@
-// Řaditelná tabulka. sl: [{n nadpis, t vysvětlení, f hodnota, h zobrazení, v zarovnat vlevo, l méně je lépe, mob schovat na telefonu}]
+// Řaditelná tabulka. sl: [{n nadpis, t vysvětlení, f hodnota, h zobrazení, v zarovnat vlevo, l méně je lépe, mob schovat na telefonu}]; o.mimo: řádky vždy dole a bez pořadí
 const c1=v=>v==null?'–':v.toFixed(1).replace('.',','),zn1=v=>v==null?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',','),pc=(m,a)=>a?m/a*100:null
 function tabulka(el,sl,ra,o={}){
  let r=o.raz??1,d=o.dolu??true,X=0
- const kr=()=>{const s=sl[r],hod=x=>s.f(x),P=[...ra].sort((a,b)=>{const p=hod(a),q=hod(b);if(p==null)return 1;if(q==null)return-1;return(typeof p==='string'?q.localeCompare(p,'cs'):q-p)*(d?1:-1)})
+ const kr=()=>{const s=sl[r],hod=x=>s.f(x),mi=x=>o.mimo?.(x)?1:0,P=[...ra].sort((a,b)=>{if(mi(a)!==mi(b))return mi(a)-mi(b);const p=hod(a),q=hod(b);if(p==null)return 1;if(q==null)return-1;return(typeof p==='string'?q.localeCompare(p,'cs'):q-p)*(d?1:-1)})
   const c=(k,n)=>[k.v?'vlevo':'',k.mob?'mob':'',n===r?'raz':'',k.cl||''].join(' ')
-  const rd=(x,i)=>`<tr>${o.cis?`<td class="cis">${i+1}</td>`:''}${sl.map((k,n)=>`<td class="${k.v?'':'n'} ${c(k,n)}">${k.h?k.h(x,i):c1(k.f(x))}</td>`).join('')}</tr>`
+  const rd=(x,i)=>`<tr>${o.cis?`<td class="cis">${mi(x)?'':i+1}</td>`:''}${sl.map((k,n)=>`<td class="${k.v?'':'n'} ${c(k,n)}">${k.h?k.h(x,i):c1(k.f(x))}</td>`).join('')}</tr>`
   const p0=el.querySelector('.posun');if(p0)X=p0.scrollLeft
   el.innerHTML=`<div class="ram"><div class="ovl"><div class="pruh" aria-hidden="true"><i></i></div><button class="dal">Další statistiky</button></div><div class="posun"><table class="tab radky ${o.cl||''}"><thead><tr>${o.cis?'<th class="cis"></th>':''}${sl.map((k,n)=>`<th class="${c(k,n)}" title="${k.t||''}" aria-sort="${n===r?d?'descending':'ascending':'none'}"><button data-k="${n}">${k.n}</button></th>`).join('')}</tr></thead><tbody>${P.slice(0,o.max).map(rd).join('')}</tbody></table></div></div>`
   const q=el.querySelector('.posun');q.scrollLeft=X;posuvna(el.querySelector('.ram'))}
