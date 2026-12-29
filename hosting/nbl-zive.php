@@ -1,0 +1,117 @@
+<?php
+// Průběh jednoho zápasu z FIBA LiveStats pro vrstvu statistik přes přenos: ?z=ID.
+// Zdroj má půl megabajtu a nedovolí čtení z cizích stránek, proto ho hosting zeštíhlí a sdílí všem divákům.
+// Ke každému stažení si pamatuje, co ukazovaly hodiny, podle toho se vrstva zpozdí za obrazem.
+declare(strict_types=1);
+
+const SLOZKA = __DIR__ . '/nbl-zive-cache';
+const PLATNOST = 4;             // sekund mezi dotazy na zdroj, ať se dívá kdokoli
+const PLATNOST_KONEC = 86400;
+const HISTORIE = 20 * 60;       // tolik sekund hodin zpět dostane prohlížeč
+
+function zdroj(string $id): string
+{
+    // NBL_ZIVE_ZDROJ slouží jen k místnímu zkoušení
+    return (getenv('NBL_ZIVE_ZDROJ') ?: 'https://fibalivestats.dcd.shared.geniussports.com/data') . "/$id/data.json";
+}
+
+function stahni(string $id): ?array
+{
+    $c = curl_init(zdroj($id));
+    curl_setopt_array($c, [
+        CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
+        CURLOPT_TIMEOUT => 8, CURLOPT_ENCODING => '', CURLOPT_USERAGENT => 'nbldata.cz',
+    ]);
+    $t = curl_exec($c);
+    $d = curl_getinfo($c, CURLINFO_HTTP_CODE) === 200 ? json_decode((string) $t, true) : null;
+    return isset($d['tm']['1'], $d['tm']['2']) ? $d : null;
+}
+
+function sekundy(string $h): int
+{
+    $c = array_map('intval', explode(':', $h));
+    return ($c[0] ?? 0) * 60 + ($c[1] ?? 0);
+}
+
+/** Čtvrtina jako jedno číslo, prodloužení pokračují pětkou */
+function ctvrtina(array $e): int
+{
+    return (int) $e['period'] + (($e['periodType'] ?? '') === 'OVERTIME' ? 4 : 0);
+}
+
+function zestihli(array $d): array
+{
+    $tymy = [];
+    foreach (['1', '2'] as $t) {
+        $hraci = [];
+        foreach ($d['tm'][$t]['pl'] ?? [] as $n => $p) {
+            $hraci[$n] = [$p['scoreboardName'] ?? $p['name'] ?? '', (string) ($p['shirtNumber'] ?? ''), (int) ($p['starter'] ?? 0)];
+        }
+        $tymy[] = ['n' => trim(preg_replace('/\s+/u', ' ', $d['tm'][$t]['name'])), 'k' => $d['tm'][$t]['code'] ?? '', 'h' => (object) $hraci];
+    }
+    // [čtvrtina, zbývá sekund, tým, hráč, akce, druh, úspěch, skóre domácích, hostů], od začátku zápasu
+    $akce = [];
+    foreach (array_reverse($d['pbp'] ?? []) as $e) {
+        $akce[] = [ctvrtina($e), sekundy($e['gt']), (int) $e['tno'], (int) $e['pno'], $e['actionType'], $e['subType'] ?? '',
+                   (int) $e['success'], (int) $e['s1'], (int) $e['s2']];
+    }
+    $posledni = $d["pbp"][0] ?? null;
+    return ['tymy' => $tymy, 'akce' => $akce,
+            'konec' => $posledni && $posledni['actionType'] === 'game' && $posledni['subType'] === 'end',
+            'ted' => [ctvrtina(['period' => $d['period'] ?? 0, 'periodType' => $d['periodType'] ?? '']), sekundy((string) ($d['clock'] ?? '0:0'))]];
+}
+
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: *');
+header('Cache-Control: no-store');
+$id = (string) ($_GET['z'] ?? '');
+if (!preg_match('/^\d{5,9}$/D', $id)) {
+    http_response_code(400);
+    exit('{"chyba":"Chybí číslo zápasu"}');
+}
+// Jen zápasy z rozpisu letošní ligy, ať skript neslouží cizím a neplní disk
+$rozpis = is_file(__DIR__ . '/nbl-rozpis-cache.json') ? json_decode((string) file_get_contents(__DIR__ . '/nbl-rozpis-cache.json'), true) : null;
+if ($rozpis && !in_array($id, array_column($rozpis['zapasy'], 'game_id'), true)) {
+    http_response_code(404);
+    exit('{"chyba":"Zápas není v rozpisu"}');
+}
+is_dir(SLOZKA) || mkdir(SLOZKA);
+$f = fopen(SLOZKA . "/$id.json", 'c+');
+$cti = static function () use ($f): array {
+    rewind($f);
+    return json_decode((string) stream_get_contents($f), true) ?: ['pokus' => 0, 'hodiny' => []];
+};
+flock($f, LOCK_SH);
+$z = $cti();
+flock($f, LOCK_UN);
+$stare = static fn(array $z): bool => microtime(true) - $z['pokus'] >= (($z['data']['konec'] ?? false) ? PLATNOST_KONEC : PLATNOST);
+// Zdroje se ptá jen jeden dotaz, ostatní zatím dostanou poslední známý stav
+if ($stare($z) && flock($f, LOCK_EX | LOCK_NB)) {
+    $z = $cti();
+    if ($stare($z)) {
+        $d = stahni($id);
+        $z['pokus'] = $t = round(microtime(true), 1);
+        if ($d) {
+            $z['data'] = zestihli($d);
+            [$p, $s] = $z['data']['ted'];
+            $n = count($z['hodiny']);
+            // když hodiny stojí, stačí první a poslední okamžik
+            if ($n > 1 && array_slice($z['hodiny'][$n - 1], 1) === [$p, $s] && array_slice($z['hodiny'][$n - 2], 1) === [$p, $s]) {
+                array_pop($z['hodiny']);
+            }
+            $z['hodiny'][] = [$t, $p, $s];
+        }
+        rewind($f);
+        ftruncate($f, 0);
+        fwrite($f, json_encode($z, JSON_UNESCAPED_UNICODE));
+    }
+    flock($f, LOCK_UN);
+}
+if (empty($z['data'])) {
+    http_response_code(404);
+    exit('{"chyba":"Zápas zatím nemá data"}');
+}
+$od = microtime(true) - HISTORIE;
+ob_start('ob_gzhandler');
+echo json_encode(['cas' => round(microtime(true), 1), 'hodiny' => array_values(array_filter($z['hodiny'], static fn($h) => $h[0] >= $od))]
+    + $z['data'], JSON_UNESCAPED_UNICODE);

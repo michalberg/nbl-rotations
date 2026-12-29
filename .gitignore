@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .claude/
 build/
+hosting/nbl-zive-cache/

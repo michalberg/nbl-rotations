@@ -89,7 +89,7 @@ def _stranky_zapasu(stranka,Z):
           '<div id="s-hraci"><div id="posuv" role="group" aria-label="Posun grafu"><button id="vlevo" aria-label="Dřívější čtvrtina"></button><div id="draha"><i id="okno"></i></div><button id="vpravo" aria-label="Další čtvrtina"></button></div><div id="hraci"></div><p class="napoveda jen-rot">Jedno políčko je minuta, číslo v&nbsp;něm body hráče. Čím světlejší políčko, tím kratší část minuty byl na hřišti. Klepnutím na jméno hráče otevřeš statistiky po čtvrtinách.</p></div>'
           '<div class="dve"><section class="sekce" id="s-vyvoj"><h2>Vývoj skóre</h2><p id="stav"></p><div id="vyv"><div id="graf"></div></div><p id="lgd"></p><p id="clutch" hidden></p></section><section class="sekce" id="s-srov"><h2>Statistiky týmů</h2><div id="srovtab"></div></section></div>'
           '<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in ZKRATKY)+'</dl></details></main><div id="tip" hidden></div>',
-          f'<script>const STRANKA="{z["i"]}",SEZONA="{z["s"]}",TVCOM="{tv.get(z["i"],"")}"</script><script src="js/tvcom.js"></script><script src="js/posuv.js"></script><script src="js/zapas.js"></script>',karta=f"game/{z['i']}",zapas=dict(z=z,datum=d))
+          f'<script>const STRANKA="{z["i"]}",SEZONA="{z["s"]}",TVCOM="{tv.get(z["i"],"")}",LETOS={int(z["s"]==Z[0]["s"])}</script><script src="js/tvcom.js"></script><script src="js/posuv.js"></script><script src="js/zapas.js"></script>',karta=f"game/{z['i']}",zapas=dict(z=z,datum=d))
 
 
 def build_site(prestav):

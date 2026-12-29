@@ -2,7 +2,7 @@
 {const Z=ZAPAS,N='\u00a0',DN=['ne','po','út','st','čt','pá','so'],slug=n=>TYMY[Z.s].find(t=>t[1]===n)?.[0],zac=new Date(`${Z.d}T${Z.h}`)
 $('t1').innerHTML=odkTym(Z.s,Z.a);$('t2').innerHTML=odkTym(Z.s,Z.b)
 $('skore').innerHTML=`<span class="cas">${Z.h}</span><small>${DN[zac.getDay()]} ${datum(Z.d)}</small>`
-tvcom($('tv'),Z.tv,'Přenos na TVCOM')
+tvcom($('tv'),Z.tv,'Přenos na TVCOM',Z.i)
 let L,H;const hotovo=()=>{if(L&&H)kresli()}
 window.liga=d=>{L=d;hotovo()};window.nactiHrace=d=>{H=d;hotovo()}
 function kresli(){

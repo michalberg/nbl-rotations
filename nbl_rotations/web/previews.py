@@ -45,10 +45,23 @@ def _vzajemne(z,Z):
     return [[y['i'],y['d'],players.mesto(y['a']),players.mesto(y['b']),y['x'],y['y']] for y in Z if not y.get('bar') and {_klub(y['s'],y['a']),_klub(y['s'],y['b'])}==dv][:VZAJEMNYCH]
 
 
+def _prenos(stranka):
+    """Společná stránka přenosů se statistikami, zápas dostane v adrese (?z=číslo&tv=přenos)"""
+    panely='<button data-panel="hriste">Hráči na&nbsp;hřišti</button><button data-panel="tymy">Srovnání týmů</button>'
+    stranka('prenos/index.html','Přenos se statistikami','zapasy','Přenos zápasu NBL se živými statistikami přímo v obraze.',
+      '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore proti">–</div><div class="tym" id="t2"></div></div>',
+      f'<main class="hracstr prenos"><div id="scena"><div id="video"></div><div id="vrstva"><div id="hriste"></div><div id="tymy"></div><div id="karta" role="status"></div><div class="ovl2">{panely}<button id="cela">Celá obrazovka</button></div></div></div>'
+      '<p id="stavd"></p><form id="ladit"><label for="hodiny">Hodiny v&nbsp;obraze</label><select id="ctv" aria-label="Čtvrtina"></select><input id="hodiny" inputmode="numeric" placeholder="7:34" autocomplete="off" size="5"><button class="hl">Sladit</button>'
+      '<button type="button" id="beh" class="jen-zaz">Spustit hodiny</button><span class="posuny"><button type="button" data-pos="-1">Statistiky o&nbsp;1&nbsp;s později</button><button type="button" data-pos="1">o&nbsp;1&nbsp;s dřív</button></span><span id="cas"></span></form>'
+      '<p id="zprava" class="napoveda">Opiš čtvrtinu a&nbsp;čas z&nbsp;grafiky v&nbsp;obraze, když hodiny běží. Statistiky se podle nich sladí s&nbsp;obrazem.</p><div id="box" class="dva"></div></main>',
+      '<script src="../data/web/rozpis.js"></script><script src="js/prenos.js"></script>')
+
+
 def stranky(stranka,Z,skupiny):
     """Z: odehrané zápasy od nejnovějšího, skupiny: stránky týmů"""
     odehrane={z['i'] for z in Z};R=[z for z in rozpis() if z['i'] not in odehrane]
     (DATA/'rozpis.js').write_text(_soubor(rozpis()),encoding='utf-8')
+    _prenos(stranka)
     for z in R:
         # na začátku sezóny ještě není co srovnávat
         if any(f"{z['s']}/{_slugify(z[t])}" not in skupiny for t in'ab'): continue
