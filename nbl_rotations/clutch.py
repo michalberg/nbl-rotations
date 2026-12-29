@@ -7,6 +7,7 @@ is 5 points or less. Shorter stretches than MIN_SECONDS in total are ignored.
 from collections import Counter
 
 from .parser import GameData, parse_time_to_seconds
+from .rotations import events_in_play_order
 from .rotations import _period_end_seconds
 
 LAST_SECONDS = 300
@@ -30,7 +31,7 @@ def compute_clutch(game: GameData) -> tuple[dict, dict, set] | None:
     windows, start, actions = [], None, set()
     seconds, plus_minus = Counter(), Counter()
 
-    for e in game.events:
+    for e in events_in_play_order(game):
         t = parse_time_to_seconds(e.game_time, e.period)
         close = abs(score[0] - score[1]) <= MAX_MARGIN
         for period, end in ends.items():

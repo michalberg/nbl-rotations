@@ -1,5 +1,6 @@
 """Calculate player rotation stints from PBP substitution events."""
 
+import re
 from dataclasses import dataclass, field
 
 from .parser import GameData, Player, parse_time_to_seconds
@@ -67,7 +68,38 @@ def calculate_rotations(game: GameData) -> dict[int, list[PlayerRotation]]:
     """Calculate rotation stints for each team.
 
     Returns dict with keys 1 and 2, each containing a list of PlayerRotation.
+    Scorers add forgotten substitutions later, so the order of entry is not always the order
+    of play. Each team gets the order that agrees better with the official minutes.
     """
+    entered = _rotations(game, game.events)
+    by_clock = _rotations(game, _sorted_by_clock(game))
+    return {tno: min(entered[tno], by_clock[tno], key=lambda r: _deviation(game, tno, r)) for tno in (1, 2)}
+
+
+def _sorted_by_clock(game: GameData) -> list:
+    return sorted(game.events, key=lambda e: parse_time_to_seconds(e.game_time, e.period))
+
+
+def events_in_play_order(game: GameData) -> list:
+    """Events of both teams in the order that agrees better with the official minutes."""
+    by_clock = _sorted_by_clock(game)
+    return min(game.events, by_clock, key=lambda events: sum(
+        _deviation(game, tno, r) for tno, r in _rotations(game, events).items()))
+
+
+def _deviation(game: GameData, tno: int, rotations: list[PlayerRotation]) -> float:
+    """Seconds by which the players of a team differ from their official minutes."""
+    played = {r.shirt_number: r.total_seconds for r in rotations}
+    total = 0.0
+    for p in game.players:
+        if p.team_number == tno and re.fullmatch(r"\d+:\d+", p.stats_minutes or ""):
+            minutes, seconds = p.stats_minutes.split(":")
+            total += abs(played.get(p.shirt_number, 0) - int(minutes) * 60 - int(seconds))
+    return total
+
+
+def _rotations(game: GameData, events: list) -> dict[int, list[PlayerRotation]]:
+    """Stints of both teams from the events in the given order."""
     result: dict[int, list[PlayerRotation]] = {1: [], 2: []}
 
     for tno in [1, 2]:
@@ -103,7 +135,7 @@ def calculate_rotations(game: GameData) -> dict[int, list[PlayerRotation]]:
         last_score1, last_score2 = 0, 0
 
         # Process events
-        for event in game.events:
+        for event in events:
             if event.score1 + event.score2 > 0:
                 last_score1, last_score2 = event.score1, event.score2
 
