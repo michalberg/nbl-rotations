@@ -84,6 +84,7 @@ def _validate(g: dict) -> None:
         and re.fullmatch(r"[0-9]{2}:[0-9]{2}", g["time"])
         and all(re.fullmatch(r"[\w .,\-]{2,60}", g[t]) for t in ("team1", "team2"))
         and all(type(g[s]) is int for s in ("score1", "score2") if s in g)
+        and re.fullmatch(r"[0-9a-f-]{36}", g.get("tvcom") or "0" * 36)
     )
     if not ok:
         raise ValueError(f"Unexpected value in schedule: {g!r}")
@@ -114,6 +115,7 @@ def find_finished_games(schedule: list[dict], known_ids: set[str]) -> list[dict]
             "team2": g["team2"],
             "score1": score[0],
             "score2": score[1],
+            **({"tvcom": g["tvcom"]} if g.get("tvcom") else {}),
         })
     return games
 
@@ -132,6 +134,14 @@ def find_repaired_games(games: list[dict]) -> list[dict]:
         if is_complete(fetch_game(g["game_id"])):
             repaired.append(g)
     return repaired
+
+
+def load_schedule_json() -> list[dict]:
+    """Load the saved schedule, return empty list if not found."""
+    if not SCHEDULE_JSON.exists():
+        return []
+    with open(SCHEDULE_JSON) as f:
+        return json.load(f)["zapasy"]
 
 
 def load_games_json() -> list[dict]:

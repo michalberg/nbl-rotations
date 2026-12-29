@@ -5,6 +5,7 @@ window.vykresli=g=>{
  const T=g.totalMinutes,S={1:g.team1,2:g.team2},jm={1:tymJm(g.team1.name),2:tymJm(g.team2.name)},sk=t=>S[t].recordedScore??S[t].score
  document.title=`${jm[1]} ${S[1].score}:${S[2].score} ${jm[2]}`
  $('t1').innerHTML=odkTym(SEZONA,jm[1]);$('t2').innerHTML=odkTym(SEZONA,jm[2])
+ tvcom($('tv'),TVCOM,'Záznam na TVCOM')
  $('skore').innerHTML=`${S[1].score}:${S[2].score}<small>${datum(g.date)}${g.numOT?`<span class="po">${g.numOT>1?`po ${g.numOT}\u00a0prodlouženích`:'po prodloužení'}</span>`:''}</small>`
  if(g.incomplete){$('pozn').hidden=false;$('pozn').textContent=`Data FIBA LiveStats k\u00a0tomuto zápasu končí předčasně: ${g.incomplete.period}.\u00a0čtvrtina, ${g.incomplete.clock}\u00a0do konce, stav ${sk(1)}:${sk(2)}. Rotace a\u00a0statistiky zahrnují jen zaznamenanou část.`}
 

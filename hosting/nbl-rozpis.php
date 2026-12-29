@@ -55,6 +55,11 @@ function rozeber(string $html): array
             $z['score1'] = (int) $s[1];
             $z['score2'] = (int) $s[2];
         }
+        // Přenos nebo záznam na TVCOM, u budoucích zápasů asi týden dopředu
+        $tv = $x->query('.//a[contains(@href, "embed.tvcom.cz")]/@href', $tr)->item(0);
+        if ($tv && preg_match('~embed\.tvcom\.cz/([0-9a-f-]{36})~i', $tv->nodeValue, $t)) {
+            $z['tvcom'] = strtolower($t[1]);
+        }
         $zapasy[] = $z;
     }
     if (!$zapasy) {

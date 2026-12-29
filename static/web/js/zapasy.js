@@ -19,6 +19,11 @@ document.querySelector('.sezona').onclick=e=>{if(e.target.dataset.s){sez=e.targe
 $('filtry').onclick=e=>{if(e.target.dataset.o){mes=e.target.dataset.o;kresli()}}
 // s vybraným týmem se ukáže celá sezóna, bez týmu poslední měsíc
 $('tym').onchange=e=>{tym=e.target.value;mes=tym?'all':'';kresli()}
+// nejbližší kolo; začaté zápasy zůstanou, dokud nepřibude výsledek, nejdéle tři hodiny
+{const ted=Date.now(),zac=z=>+new Date(`${z.d}T${z.h}`),hotove=new Set(ZAPASY.map(z=>z.i)),R=ROZPIS.filter(z=>!hotove.has(z.i)&&zac(z)>ted-108e5),DN=['ne','po','út','st','čt','pá','so']
+ // zápasy jednoho kola se hrají během několika dnů: seznam končí před pauzou delší než den a půl
+ let n=1;while(n<R.length&&zac(R[n])-zac(R[n-1])<13e7)n++
+ if(R.length){$('pristi').hidden=false;$('pristi').innerHTML=`<h2>Nejbližší zápasy</h2><div class="pris">${R.slice(0,n).map(z=>`<a href="${U.zapas(z.i)}"><span class="kd">${zac(z)<ted?'hraje se':`${DN[new Date(z.d).getDay()]} ${+z.d.slice(8)}.\u00a0${+z.d.slice(5,7)}. ${z.h}`}</span><b>${esc(z.a)}</b><b>${esc(z.b)}</b></a>`).join('')}</div>`}}
 kresli()// klepnutí kamkoli do řádku otevře zápas, s Cmd/Ctrl v nové kartě
 $('seznam').addEventListener('click',e=>{const a=e.target.closest('.zr')?.querySelector('a');if(!a||e.target.closest('a')||String(getSelection()))return;if(e.metaKey||e.ctrlKey)window.open(a.href);else location.href=a.href})
 }

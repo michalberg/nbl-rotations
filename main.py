@@ -21,7 +21,7 @@ from nbl_rotations.generator import (
     _date_to_season as date_to_season,
 )
 from nbl_rotations.stats import add_result_only, empty_season_log, update_season_log, save_season_log
-from nbl_rotations.web import build_site
+from nbl_rotations.web import build_site, previews
 from nbl_rotations.scraper import (
     fetch_schedule, find_finished_games, find_repaired_games,
     load_games_json, update_games,
@@ -128,6 +128,9 @@ def main():
                 _generate_season(season)
             build_site(seasons)
             print(f"\nDone! {len(new_games)} new games processed.")
+        elif args.generate and previews.zastarale():
+            print("  Upcoming games changed.")
+            build_site([])
         elif args.generate:
             print("  No new games to generate.")
         return

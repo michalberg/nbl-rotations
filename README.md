@@ -66,6 +66,8 @@ Web aktualizuje GitHub Actions (`.github/workflows/scrape.yml`). V sezóně bě�
 
 U zápasů, které v rozpisu ještě nemají skóre, se konec zápasu pozná z dat FIBA LiveStats. Poslední rozpis se ukládá do `schedule.json` a použije se, když hosting neodpovídá. Když je starší než 4 dny, běh skončí chybou.
 
+Zápasy z rozpisu dostanou stránku asi dva týdny předem (srovnání soupeřů, forma, vzájemné zápasy), po odehrání ji na stejné adrese nahradí stránka zápasu. Přenos a záznam na TVCOM bere web z rozpisu ligy (`tvcom` v `schedule.json`), přehrávač se načte až po klepnutí.
+
 Záznam FIBA LiveStats se někdy přeruší před koncem zápasu. Takový zápas má na své stránce upozornění a správný konečný výsledek, ale ze sezónních statistik se počítá jen do výher a proher. Prvních 14 dnů se při každém běhu kontroluje, jestli FIBA data doplnila, a pak se zápas přepočítá.
 
 ## Struktura
