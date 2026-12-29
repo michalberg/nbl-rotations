@@ -8,7 +8,7 @@ Vizualizace rotací hráčů a statistická analýza české basketbalové ligy 
 - **Rotační grafy** – po minutách zobrazují, kdo byl na hřišti, s barevným kódováním
 - **Box score** z PBP dat (body, doskoky, asistence, bloky, ztráty, …)
 - **+/−** pro každého hráče i po minutách
-- **Průběh skóre** – vizualizace vývoje skóre v čase
+- **Průběh skóre** – vizualizace vývoje skóre v čase, s vyznačeným clutch time
 - **Herní situace** – body ze ztrát, z vymezeného území (paint), z druhých šancí, z rychlých protiútoků, z lavičky, největší vedení, nejdelší scoring run
 
 ### Statistiky hráčů
@@ -23,6 +23,10 @@ Vizualizace rotací hráčů a statistická analýza české basketbalové ligy 
 - **Herní situace** – agregované situační statistiky napříč sezónou
 - **Dvojice** – heatmapa a tabulka přihrávkových dvojic v týmu
 - Pokročilé metriky: Pace, ORTG, DRTG, Net Rating
+
+### Clutch time
+- Posledních 5 minut 4. čtvrtiny a celé prodloužení, dokud je rozdíl skóre do 5 bodů (zápasy, kde to trvalo aspoň 30 sekund)
+- Skupina statistik u hráčů a týmů, vyrovnané koncovky na stránce týmu, úsek v grafu zápasu
 
 ### TOP stránky
 - **TOP zápasy** – rekordy zápasů (skóre, rozdíl, fauly, trojky, …)
@@ -73,6 +77,7 @@ nbl_rotations/
   parser.py       # parsování PBP do datových struktur (vč. qualifiers)
   rotations.py    # výpočet rotací (stinty hráčů)
   ratings.py      # ORTG/DRTG metriky
+  clutch.py       # clutch time
   lineups.py      # pětice a on/off statistiky
   stats.py        # sezónní log, agregace statistik
   compare.py      # srovnání s minulou sezónou

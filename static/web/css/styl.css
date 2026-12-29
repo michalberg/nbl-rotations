@@ -1,4 +1,4 @@
-:root{--liga:#6000bf;--liga-tint:#f3ebfb;--oranz:#ff4800;--ink:#17130f;--seda:#5d554c;--linka:#ddd5ca;--podklad:#faf8f5;--palubovka:#edc88f;--drevo:#fbf1e1;--bila:#fff;--pismo:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--okraj:max(16px,calc((100vw - 1320px)/2))}
+:root{--najeti:color-mix(in srgb,var(--liga) 17%,#fff);--liga:#6000bf;--liga-tint:#f3ebfb;--oranz:#ff4800;--ink:#17130f;--seda:#5d554c;--linka:#ddd5ca;--podklad:#faf8f5;--palubovka:#edc88f;--drevo:#fbf1e1;--bila:#fff;--pismo:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--okraj:max(16px,calc((100vw - 1320px)/2))}
 :root[data-liga=zbl]{--liga:#006e4a;--syt:92%;--syt2:86%;--liga-tint:#e5f3ed}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bila);color:var(--ink);font:15.5px/1.45 var(--pismo);overflow-x:clip}
@@ -30,7 +30,7 @@ main{padding:0 var(--okraj) 64px}
 .zal::-webkit-scrollbar{display:none}
 .zal button,.zal a{flex:none;border:0;background:none;min-height:48px;padding:0 14px;display:flex;align-items:center;font-weight:500;color:var(--seda);text-decoration:none;cursor:pointer}
 .zal button:focus-visible{outline-offset:-4px}
-.zal [aria-selected=true],.zal [aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -4px var(--oranz)}
+.zal [aria-selected=true],.zal [aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -4px var(--liga)}
 
 /* seznam zapasu */
 .filtr{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:16px 0}
@@ -39,7 +39,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #8c8276;border-radius:3px
 .den{padding:14px 0 22px}.den h2{font-size:18px;padding-bottom:8px}
 .zapasy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px}
 .zap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--linka);color:var(--seda);text-decoration:none;align-items:baseline;align-content:start}
-.zap:hover{background:var(--drevo);box-shadow:-10px 0 var(--drevo),10px 0 var(--drevo)}
+.zap:hover{background:var(--najeti);box-shadow:-10px 0 var(--najeti),10px 0 var(--najeti)}
 .zap b{font:500 18px/1.2 var(--pismo);font-variant-numeric:tabular-nums;text-align:right}
 .zap .v{color:var(--ink);font-weight:600}.zap b.v{font-weight:600}
 .zap small{grid-column:1/-1;font-size:14px;color:var(--seda)}
@@ -64,7 +64,7 @@ th{font-weight:400;font-size:13px;color:var(--seda);text-align:right;padding:6px
 td{padding:0 4px;text-align:right;height:40px;border-top:1px solid var(--linka);white-space:nowrap}
 td.n{font-size:14px;font-weight:400}td.n.pts{font-weight:600;font-size:14.5px}
 th:first-child,td:first-child{text-align:left;padding-left:0}
-.jm{font-weight:400}.hrac{cursor:pointer}.hrac:hover>td{background:var(--drevo)}
+.jm{font-weight:400}.hrac{cursor:pointer}.hrac:hover>td{background:var(--najeti)}
 .roz{border:0;background:none;padding:0;min-height:28px;line-height:20px;max-width:100%;font-weight:inherit;cursor:pointer;display:flex;align-items:center;gap:7px;text-align:left}.roz::before{content:"";flex:none;border:5px solid transparent;border-left:7px solid var(--barva);border-right:0}.roz[aria-expanded=true]::before{transform:rotate(90deg)}.profil{display:inline-flex;align-items:center;min-height:44px}.zakl .jm{font-weight:500}
 .plus{color:#0b6b2f}.minus{color:#b3261e}
 .g{padding:0 6px 0 0}
@@ -167,8 +167,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}d
 /* seznam hracu */
 input[type=search],input[type=number]{min-height:44px;padding:0 12px;border:1px solid #8c8276;border-radius:3px;background:#fff;color:var(--ink);font:16px var(--pismo);min-width:0}input[type=number]{width:72px}
 .tab td{height:36px}.tab thead td,.tab tbody tr:first-child td{border-top-color:var(--linka)}.vlevo{text-align:left}
-.radky th{padding:0}.radky th button{border:0;background:none;padding:0 4px;min-height:44px;width:100%;text-align:inherit;cursor:pointer;color:var(--seda)}.radky th[aria-sort$=ending] button{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--oranz)}
-.radky td:first-child a{display:inline-flex;align-items:center;min-height:36px;font-weight:500;color:var(--ink);text-decoration:none}.radky td:first-child a:hover{color:var(--liga);text-decoration:underline}.radky .raz{font-weight:600}.radky tbody tr:hover td{background:var(--drevo)}.uz{display:none}
+.radky th{padding:0}.radky th button{border:0;background:none;padding:0 4px;min-height:44px;width:100%;text-align:inherit;cursor:pointer;color:var(--seda)}.radky th[aria-sort$=ending] button{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--liga)}
+.radky td:first-child a{display:inline-flex;align-items:center;min-height:36px;font-weight:500;color:var(--ink);text-decoration:none}.radky td:first-child a:hover{color:var(--liga);text-decoration:underline}.radky .raz{font-weight:600}.radky tbody tr:hover td{background:var(--najeti)}.uz{display:none}
 /* stranka hrace */
 .osoba{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:4px 0}.osoba p{margin:4px 0 0;font-size:14.5px}
 .sezona a{color:#fff;text-decoration:none;min-height:44px;padding:0 16px;display:flex;align-items:center;font-weight:600}.sezona a[aria-current]{background:#fff;color:var(--liga)}
@@ -231,7 +231,7 @@ input[type=search],input[type=number]{min-height:44px;padding:0 12px;border:1px 
 @media(min-width:760px){.hracstr dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}}
 /* střídání řádků */
 :root{--pruh:color-mix(in srgb,var(--liga) 5%,#fff)}
-.hracstr .tab tbody tr:nth-child(odd),.radky tbody tr:nth-child(odd){background:var(--pruh)}.radky tbody tr:hover td{background:var(--drevo)!important}
+.hracstr .tab tbody tr:nth-child(odd),.radky tbody tr:nth-child(odd){background:var(--pruh)}.radky tbody tr:hover td{background:var(--najeti)!important}
 .radky td{border-top:0}.radky thead th{border-bottom:1px solid var(--linka)}
 .hracstr .tab tr>:first-child{padding-left:8px}.hracstr .tab tr>:last-child{padding-right:8px}.hracstr .tab .pod td:first-child{padding-left:25px!important}.hracstr section{padding-left:8px;padding-right:8px}.hracstr section h2,.hracstr h3,.hracstr section .napoveda,.soucty,.podil,.hracstr section>p{margin-left:8px!important;margin-right:8px!important}
 .hracstr section>p{font-size:13.5px;color:var(--seda)}.hracstr .tab td:first-child{border-radius:3px 0 0 3px}.hracstr .tab td:last-child{border-radius:0 3px 3px 0}
@@ -456,7 +456,7 @@ input[type=search],input[type=number]{min-height:44px;padding:0 12px;border:1px 
 .zapstr .zaps.zaps .sk small{text-align:left}
 /* hover: celý řádek jednou barvou, zřetelně tmavší než pruh */
 .zapstr .zaps.zaps tr.zr{cursor:pointer}.zapstr .zaps.zaps tr.zr td{background:none!important}.zapstr .zaps.zaps .sk a:hover{text-decoration:none}
-@media(hover:hover){.zapstr .zaps.zaps tr.zr:hover{background:color-mix(in srgb,var(--liga) 17%,#fff)}.zapstr .zaps.zaps tr.zr:hover :is(td,a,b,i,small,.dn){color:var(--ink)}}
+@media(hover:hover){.zapstr .zaps.zaps tr.zr:hover{background:var(--najeti)}.zapstr .zaps.zaps tr.zr:hover :is(td,a,b,i,small,.dn){color:var(--ink)}}
 @media(max-width:600px){.zapstr .zaps.zaps .sk small{padding-left:6px}}
 /* hlavní menu: stejný princip nahoře i dole, bílé písmo na barvě ligy, aktuální stránka jako bílé pole */
 .nav a[aria-current]{background:#fff;color:var(--liga);box-shadow:none;font-weight:700}
@@ -478,3 +478,13 @@ main{padding-bottom:36px}.pata{padding:0 var(--okraj) 18px;font-size:13px;color:
 @media(max-width:600px){.hracstr .hodn dl{margin:4px 0;max-width:none}}
 .hracstr .srovl+.napoveda{max-width:360px}
 .srovstr .podt{font-size:18px;font-weight:600;line-height:1.3;margin:28px 0 2px}
+/* clutch time */
+#clutch{margin:10px 0 0;font-size:14.5px;max-width:70ch}#clutch small{display:block;font-size:13px;color:var(--seda);margin-top:2px}.klic.cl{background:#f3dfb8}
+.clt{margin-top:0}.clt .radky{min-width:100%!important}
+.hracstr[data-zal=clutch]>[data-s=clutch]{display:block}
+/* sedm záložek na telefonu: čtyři a tři */
+@media(max-width:600px){.zal.zal:has(>:nth-child(7)){display:flex;flex-wrap:wrap;gap:6px 5px}.zal.zal:has(>:nth-child(7)) button{flex:1 1 20%;min-width:max-content}.zal.zal:has(>:nth-child(7)) button:nth-child(n+5){flex-basis:26%}}
+@media(max-width:374px){.zal.zal:has(>:nth-child(7)) button{font-size:12.5px}}
+@media(min-width:1240px){.hrseznam #skup{gap:6px}.hrseznam #skup button{padding:0 10px;font-size:15px}}
+@media(min-width:680px){.clhr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;max-width:760px}.clhr>section{grid-column:1/3}.clhr section{width:auto;max-width:none}.clhr .tab{width:100%}}
+@media(min-width:1240px){.clhr{grid-template-columns:270px 340px minmax(0,570px);max-width:none}.clhr>section{grid-column:auto}}

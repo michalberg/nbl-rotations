@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -11,6 +11,7 @@ from jinja2 import Environment, FileSystemLoader
 from .fetcher import is_complete, last_event
 from .parser import GameData, Player, parse_time_to_seconds
 from .rotations import PlayerRotation
+from .clutch import compute_clutch
 from .ratings import PlayerRating
 from .lineups import aggregate_season_lineups, compute_season_onoff
 from .compare import PreviousSeason, previous_season
@@ -551,7 +552,26 @@ def build_game_json(
         "assistPairs": _build_assist_pairs(game),
         "scoreTimeline": score_timeline,
         "teamShotStats": team_shot_stats,
+        "clutch": _add_clutch(game, minute_data),
     }
+
+
+def _add_clutch(game: GameData, minute_data: dict) -> dict | None:
+    """Add clutch time numbers to the players, return the summary of the game."""
+    result = compute_clutch(game)
+    if not result:
+        return None
+    summary, players, actions = result
+    played = replace(game, events=[e for e in game.events if e.action_number in actions])
+    events = _build_pbp_events(played)
+    for tno in (1, 2):
+        for p in minute_data[str(tno)]:
+            seconds, plus_minus = players.get((tno, p["shirtNumber"]), (0, 0))
+            stats = _collect_player_stats(events, p["shirtNumber"], tno)
+            stats = {k: v for k, v in stats.items() if v}
+            if seconds or stats:
+                p["clutch"] = {"seconds": seconds, "plusMinus": plus_minus, "stats": stats}
+    return summary
 
 
 def apply_result(game_json: dict, raw: dict, meta: dict | None) -> None:
@@ -562,6 +582,7 @@ def apply_result(game_json: dict, raw: dict, meta: dict | None) -> None:
     teams = (game_json["team1"], game_json["team2"])
     if not is_complete(raw):
         last = last_event(raw)
+        game_json["clutch"] = None
         game_json["incomplete"] = {
             "period": last["period"] if last else 1,
             "clock": last["clock"] if last else "10:00",

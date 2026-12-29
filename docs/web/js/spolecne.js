@@ -6,6 +6,7 @@ const datum=d=>{const[r,m,n]=d.split('-');return`${+n}.\u00a0${+m}.\u00a0${r}`}
 
 const $=i=>document.getElementById(i),mmss=s=>`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`,
  zn=v=>v>0?`+${v}`:v<0?`−${-v}`:'0',tr=v=>v>0?'plus':v<0?'minus':''
+const CLT='Posledních 5\u00a0minut 4.\u00a0čtvrtiny a\u00a0celé prodloužení, dokud je rozdíl skóre do 5\u00a0bodů. Počítají se zápasy, kde to trvalo aspoň 30\u00a0sekund.'
 const SL=[['min','MIN'],['pts','PTS'],['reb','REB'],['ast','AST'],['stl','STL'],['blk','BLK'],['fg','FG'],['fg3','3PT'],['ft','FT'],['tov','TO'],['pf','PF'],['pm','+/−']]
 const bunka=(k,s,sec,pm)=>k==='min'?mmss(sec):k==='fg'?`${s.fgm||0}/${s.fga||0}`:k==='fg3'?`${s.fg3m||0}/${s.fg3a||0}`:k==='ft'?`${s.ftm||0}/${s.fta||0}`:k==='pm'?zn(pm):s[k]||0
 // bublina s podrobnostmi minuty pod kurzorem

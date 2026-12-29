@@ -30,8 +30,8 @@ def hraci(MIN,prestav):
             if g['isDNP']: e['dnp']=1
             else:
                 m=MIN.get((g['gameId'],p['firstName'],p['familyName'])) or MIN.get((g['gameId'],g['totalSeconds'],g['totalPlusMinus'],g['gameStats']['pts'],g['gameStats']['fga'],g['gameStats']['reb']))  # jméno bývá v zápisech psané různě
-                if not m: chybi.append((f.stem,g['gameId']));m=([],[],[])
-                e.update(sec=g['totalSeconds'],pm=g['totalPlusMinus'],s={k:g['gameStats'][k] for k in STAT if g['gameStats'].get(k)},m=m[0],q=m[1],mi=m[2],sh=g.get('shotStats'))
+                if not m: chybi.append((f.stem,g['gameId']));m=([],[],[],None)
+                e.update(sec=g['totalSeconds'],pm=g['totalPlusMinus'],s={k:g['gameStats'][k] for k in STAT if g['gameStats'].get(k)},m=m[0],q=m[1],mi=m[2],sh=g.get('shotStats'),**({'c':m[3]} if m[3] else {}))
             hry.append(e)
         hry.sort(key=lambda e:(e['d'],e['i']))
         c=konst(h,'COMPARE')
@@ -45,12 +45,28 @@ def hraci(MIN,prestav):
         c=x['srov'];m=next((y for y in vse.values() if c and y['jm']==x['jm'] and y['s']==c['season']),None)
         if m: c['games']=[dict(date=e['d'],sec=e['sec'],pm=e['pm'],team=e['t'],**e['s'],**{f'q{i+1}':q[2].get('pts',0) for i,q in enumerate(e['q'][:4])}) for e in m['hry'] if not e.get('dnp')]
         if not c or not c['games']: x['srov']=None
+    for s in prestav: poradi_clutch(vse,s)
     for x in vse.values():
         d=DATA/'hraci'/x['s'];d.mkdir(parents=True,exist_ok=True)
         (DATA/f"hraci/{x['id']}.js").write_text('vykresli('+json.dumps({k:v for k,v in x.items() if k not in('pru','pr')},ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8')
     print(len(vse),'hráčů, přesměrování',len(presmer),', bez minut',len(chybi),chybi[:3])
     return vse,presmer
-def seznam(s):
+def clutch(hry):
+    """Součet clutch time ze zápasů hráče"""
+    C=[e['c'] for e in hry if e.get('c')];S=lambda k:sum(c['stats'].get(k,0) for c in C);pc=lambda a,b:round(a/b*100,1) if b else None
+    return dict(c_z=sum(c['seconds']>0 for c in C),c_sek=sum(c['seconds'] for c in C),**{'c_'+k:S(k) for k in('pts','fgm','fga','fg3m','fg3a','ftm','fta','reb','ast','tov')},
+        c_fgP=pc(S('fgm'),S('fga')),c_fg3P=pc(S('fg3m'),S('fg3a')),c_ftP=pc(S('ftm'),S('fta')),c_pm=sum(c['plusMinus'] for c in C))
+def poradi_clutch(vse,s):
+    """Pořadí v clutch time mezi hráči s aspoň 10 minutami; úspěšnost až od 5 pokusů"""
+    V={i:c for i,x in vse.items() if x['s']==s and (c:=clutch(x['hry']))['c_sek']>=600}
+    POK={'c_fgP':'c_fga','c_fg3P':'c_fg3a','c_ftP':'c_fta'}
+    for i,c in V.items():
+        r={'n':len(V)}
+        for k in('pts','reb','ast','pm','fgP','fg3P','ftP'):
+            k='c_'+k;H=[v[k] for v in V.values() if k not in POK or v[POK[k]]>=5]
+            if k not in POK or c[POK[k]]>=5: r[k[2:]]=1+sum(v>c[k] for v in H)
+        vse[i]['cr']=r
+def seznam(s,vse):
     """data/hraci-seznam-{s}.js: všechny skupiny statistik hráčů, hodnoty z dnešní stránky Statistiky hráčů"""
     h=(SRC/f'stats/{s}/players.html').read_text(encoding='utf-8');P=konst(h,'PLAYERS');C=konst(h,'COMPARE');G=konst(h,'GAME_META')
     R={r['slug']:r for r in konst(h,'RATINGS')};S={}
@@ -69,7 +85,7 @@ def seznam(s):
             'jm':j(p['firstName']+' '+p['familyName']),'pr':j(p['familyName']),'teams':[mesto(t) for t in p['teams']],'best':b,**{'r_'+k:R.get(p['slug'],{}).get(k) for k in('on_min','on_ortg','on_drtg','on_net','off_min','off_ortg','off_drtg','off_net','delta_net')},
             'sme':g('dunk_made'),'smeA':g('dunk_att'),'smeP':pc(g('dunk_made'),g('dunk_att')),'smeZ':round(g('dunk_made')/p['gp'],2),'stA':g('total_fga'),
             'kosR':pc(g('atrim_att'),g('total_fga')),'kosF':pc(g('atrim_made'),g('atrim_att')),'strR':pc(g('midrange_att'),g('total_fga')),'strF':pc(g('midrange_made'),g('midrange_att')),'troR':pc(g('fg3_att'),g('total_fga')),'troF':pc(g('fg3_made'),g('fg3_att')),
-            'uzeR':pc(g('paint_att'),g('total_fga')),'scR':pc(g('secondchance_fg_att'),g('total_fga')),'ftoR':pc(g('fromturnover_fg_att'),g('total_fga')),'blR':pc(g('blocked_att'),g('total_fga'))})
+            'uzeR':pc(g('paint_att'),g('total_fga')),'scR':pc(g('secondchance_fg_att'),g('total_fga')),'ftoR':pc(g('fromturnover_fg_att'),g('total_fga')),'blR':pc(g('blocked_att'),g('total_fga')),**clutch(vse[f"{s}/{p['slug']}"]['hry'])})
     K=list(L[0]);z={i:f"{int(G[i]['date'][8:])}. {int(G[i]['date'][5:7])}. {mesto(G[i]['team1'])} – {mesto(G[i]['team2'])} {G[i]['score1']}:{G[i]['score2']}" for i in sorted(hry) if i in G}
     MZ={'fgPct':'fga','fg2Pct':'fg2a','fg3Pct':'fg3a','ftPct':'fta'}  # bez pokusu není co srovnávat
     cis=lambda d:d and {k:v for k,v in d.items() if (k.endswith('PerGame') or k.endswith('Pct') or k=='per') and not(k in MZ and not d.get(MZ[k]))}
@@ -77,16 +93,16 @@ def seznam(s):
     (DATA/f'hraci-seznam-{s}.js').write_text('nactiHrace('+json.dumps(D,ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8')
     print('seznam hráčů',s,len(L))
 def stranky(stranka,vse,presmer,sez,prestav):
-    for x in prestav: seznam(x)
-    vy=[('Z, MIN','odehrané zápasy, minuty'),('PTS, REB, AST','body, doskoky, asistence'),('OREB, DREB','útočné a&nbsp;obranné doskoky'),('STL, BLK, TO','zisky, bloky, ztráty'),('PF, PFD','osobní chyby, získané fauly'),('FG, 2P, 3P, FT','střelba z&nbsp;pole, dvojky, trojky, trestné hody'),('eFG%, TS%','úspěšnost, která zohledňuje hodnotu trojek, u&nbsp;TS i&nbsp;trestné hody'),('USG%','podíl týmových útoků, které hráč zakončil, když byl na hřišti'),('PER','souhrnné hodnocení efektivity'),('+/−','rozdíl skóre v&nbsp;době, kdy byl hráč na hřišti'),('DD, TD','double-double, triple-double'),('ORTG, DRTG','vstřelené a&nbsp;inkasované body týmu na 100&nbsp;útoků'),('NET','rozdíl ORTG a&nbsp;DRTG')]
+    for x in prestav: seznam(x,vse)
+    vy=[('Z, MIN','odehrané zápasy, minuty'),('PTS, REB, AST','body, doskoky, asistence'),('OREB, DREB','útočné a&nbsp;obranné doskoky'),('STL, BLK, TO','zisky, bloky, ztráty'),('PF, PFD','osobní chyby, získané fauly'),('FG, 2P, 3P, FT','střelba z&nbsp;pole, dvojky, trojky, trestné hody'),('eFG%, TS%','úspěšnost, která zohledňuje hodnotu trojek, u&nbsp;TS i&nbsp;trestné hody'),('USG%','podíl týmových útoků, které hráč zakončil, když byl na hřišti'),('PER','souhrnné hodnocení efektivity'),('+/−','rozdíl skóre v&nbsp;době, kdy byl hráč na hřišti'),('DD, TD','double-double, triple-double'),('ORTG, DRTG','vstřelené a&nbsp;inkasované body týmu na 100&nbsp;útoků'),('NET','rozdíl ORTG a&nbsp;DRTG'),('Clutch time','posledních 5&nbsp;minut 4.&nbsp;čtvrtiny a&nbsp;prodloužení, dokud je rozdíl skóre do 5&nbsp;bodů')]
     stranka('player/index.html',f'Hráči NBL {sez[0]}','hraci','Statistiky všech hráčů ligy: základní, střelba, pokročilé, po čtvrtinách i s hráčem na hřišti.',f'<div class="titul"><h1 id="nadpis">Hráči NBL {sez[0]}</h1><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div></div>',
       '<main class="hracstr tymstr hrseznam"><div class="filtr"><label>Jméno <input id="hledej" type="search" autocomplete="off" spellcheck="false"></label><label>Tým <select id="tym"></select></label></div><div class="volba" id="skup" role="group" aria-label="Skupina statistik"></div><div class="filtry"><div id="filtry"></div><div id="srovnat"></div></div><p class="obd" id="obd"></p><div id="stat"></div><p class="napoveda" id="nic" hidden>Žádný hráč neodpovídá výběru.</p><details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in vy)+'</dl></details></main>',
       f'<script>const SEZ={json.dumps(sez)}</script><script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/hraci.js"></script>')
-    zal=[('stat','Statistiky'),('rotace','Zápasy'),('forma','Forma'),('strelba','Střelba'),('spolu','Spoluhráči'),('max','Nejlepší výkony')]
+    zal=[('stat','Statistiky'),('rotace','Zápasy'),('forma','Forma'),('strelba','Střelba'),('spolu','Spoluhráči'),('max','Nejlepší výkony'),('clutch','Clutch time')]
     for x in vse.values(): stranka(f"player/{x['id']}.html",f"{x['jm']}, {x['tymy'][-1]}",'hraci',f"Statistiky hráče v sezóně {x['s']}: průměry, forma, střelba, spoluhráči a nejlepší výkony.",'<a class="zpet" href="../index.html">Všichni hráči</a><div class="osoba"><div><h1 id="jmeno"></h1><p id="kde"></p></div><div class="sezona" id="sez" hidden></div></div><div class="cisla" id="cisla"></div>',
       '<main data-zal="stat" class="hracstr"><div class="zal" id="zal" role="tablist">'+''.join(f'<button role="tab" data-z="{k}" aria-selected="{"true" if k=="stat" else "false"}">{n}</button>' for k,n in zal)+'</div>'
       '<div data-s="stat"><div class="filtry"><div id="filtry"></div><div id="srovnat"></div></div><div id="stat"></div><div id="celos"></div></div>'
       '<div data-s="rotace"><div id="posuv" role="group" aria-label="Posun grafu"><button id="vlevo" aria-label="Dřívější čtvrtina"></button><div id="draha"><i id="okno"></i></div><button id="vpravo" aria-label="Další čtvrtina"></button></div><div id="hry"></div><p class="napoveda">Jedno políčko je minuta, číslo v&nbsp;něm body hráče. Čím světlejší políčko, tím kratší část minuty byl na hřišti. Klepnutím na zápas otevřeš statistiky po čtvrtinách. Zavináč znamená zápas venku.</p></div>'
-      '<div data-s="forma"><div class="volba" id="fvol" role="group" aria-label="Statistika"></div><p id="fstav"></p><div id="fgraf"></div></div><div data-s="strelba" id="strelba"></div><div data-s="spolu" id="spolu"></div><div data-s="max" id="max"></div><details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></main><div id="tip" hidden></div>',
+      '<div data-s="forma"><div class="volba" id="fvol" role="group" aria-label="Statistika"></div><p id="fstav"></p><div id="fgraf"></div></div><div data-s="strelba" id="strelba"></div><div data-s="spolu" id="spolu"></div><div data-s="max" id="max"></div><div data-s="clutch" id="p-clutch"></div><details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></main><div id="tip" hidden></div>',
       f'<script>const STRANKA="{x["id"]}"</script><script src="js/posuv.js"></script><script src="js/hrac.js"></script>',karta=f"player/{x['id']}",znaky=[x['jm'],f"{x['tymy'][-1]}, sezóna {x['s']}"])
     for a,b in presmer.items(): stranka.presmeruj(f'player/{a}.html',b.split('/')[1]+'.html')

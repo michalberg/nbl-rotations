@@ -48,13 +48,15 @@ window.vykresli=g=>{
  const kresli=()=>{const W=box.clientWidth,H=280,L=34,B=26,O=22;if(!W||tl.length<2)return
   const ds=tl.map(d=>d.s1-d.s2),mx=Math.max(5,...ds.map(Math.abs)),x=t=>L+t/(T*60)*(W-L-2),y=d=>O+(H-O-B)/2*(1-d/mx),kr=mx>24?10:mx>10?5:2
   const plocha=f=>{let p=`M${x(0)} ${y(0)}`,v=0;for(const d of tl){p+=`H${x(d.t)}`;v=f(d.s1-d.s2);p+=`V${y(v)}`}const k=g.incomplete?tl[tl.length-1].t:T*60;return p+`H${x(k)}V${y(0)}Z`}
-  let o='';for(let v=-Math.floor(mx/kr)*kr;v<=mx;v+=kr)o+=`<path d="M${L} ${y(v)}H${W-2}" stroke="${v?'#ece5db':'#17130f'}"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${Math.abs(v)}</text>`
+  let o=(g.clutch?.windows||[]).map(([a,b])=>`<rect x="${x(a)}" y="${O}" width="${Math.max(1,x(b)-x(a))}" height="${H-O-B}" fill="#f3dfb8"/>`).join('');for(let v=-Math.floor(mx/kr)*kr;v<=mx;v+=kr)o+=`<path d="M${L} ${y(v)}H${W-2}" stroke="${v?'#ece5db':'#17130f'}"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${Math.abs(v)}</text>`
   g.periods.forEach((p,i)=>{if(i)o+=`<path d="M${x(p.startMinute*60)} ${O}V${H-B}" stroke="#a99e91"/>`;o+=`<text x="${x((p.startMinute+p.endMinute)*30)}" y="${H-6}" text-anchor="middle">${p.label}</text>`})
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Vývoj rozdílu skóre">${o}<path d="${plocha(d=>Math.max(0,d))}" class="t1" fill="var(--c100)"/><path d="${plocha(d=>Math.min(0,d))}" class="t2" fill="var(--c100)"/><path d="M${L} ${y(0)}H${W-2}" stroke="#17130f"/><path id="ruka" stroke="#17130f" stroke-width="2"/></svg>`
   box.onpointermove=box.onpointerdown=e=>{const r=box.getBoundingClientRect(),t=Math.max(0,Math.min(T*60,(e.clientX-r.left-L)/(W-L-2)*T*60)),d=tl.filter(d=>d.t<=t).pop()||tl[0]
    $('ruka').setAttribute('d',`M${x(t)} ${O}V${H-B}`);$('stav').innerHTML=`${Math.min(T,Math.floor(t/60)+1)}.\u00a0minuta, stav <b class="n" style="font-size:20px">${d.s1}:${d.s2}</b>`}}
  $('stav').textContent='Nad osou vedou domácí, pod osou hosté. Dotykem nebo myší zjistíš stav.'
  $('lgd').innerHTML=`<span class="t1"><span class="klic"></span>${esc(jm[1])}</span><br><span class="t2"><span class="klic"></span>${esc(jm[2])}</span>`
+ if(g.clutch){const c=g.clutch,V=[1,2].flatMap(t=>g.players[t]).filter(p=>p.clutch?.stats.pts),bo=t=>g.players[t].reduce((a,p)=>a+(p.clutch?.stats.pts||0),0),mx=Math.max(0,...V.map(p=>p.clutch.stats.pts)),N=V.filter(p=>p.clutch.stats.pts===mx).map(p=>esc(tymJm(`${p.firstName} ${p.familyName}`)))
+  $('clutch').hidden=false;$('clutch').innerHTML=`<span class="klic cl"></span>Clutch time trval ${mmss(c.seconds)}\u00a0min a\u00a0začal za stavu ${c.start.score1}:${c.start.score2}. Body v\u00a0něm ${bo(1)}:${bo(2)}${N.length&&N.length<4?`, nejvíc ${N.join(' a\u00a0')} (${mx})`:''}.<small>Posledních 5\u00a0minut 4.\u00a0čtvrtiny a\u00a0prodloužení, dokud je rozdíl skóre do 5\u00a0bodů.</small>`}
  const ro=new ResizeObserver(kresli);ro.observe(box)
 
  // srovnání týmů

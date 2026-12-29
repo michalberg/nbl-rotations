@@ -4,6 +4,12 @@ from ..lineups import aggregate_season_lineups,compute_season_onoff
 from ..generator import _MIN_MINUTES,_slugify
 from .players import konst,mesto,j
 from .paths import DATA,OUT,SRC
+def clutch(g,n):
+    """Clutch time jednoho zápasu z pohledu týmu n"""
+    c=g.get('clutch')
+    if not c: return {}
+    S=lambda t,k:sum(p.get('clutch',{}).get('stats',{}).get(k,0) for p in g['players'][t]);o='21'[int(n)-1]
+    return dict(c_sek=c['seconds'],c_od=c['start']['score'+n],c_ods=c['start']['score'+o],c_opp=S(o,'pts'),**{'c_'+k:S(n,k) for k in('pts','fgm','fga','fg3m','fg3a','ftm','fta','tov')})
 def r1(v): return None if v is None else round(v,1)
 def tymy(Z,znam,prestav):
     """Z: zápasy, znam: známé profily hráčů; prestav: sezóny s novými daty, ostatní se načtou z docs/"""
@@ -12,8 +18,11 @@ def tymy(Z,znam,prestav):
         if s not in prestav:
             vse[s]=json.loads((DATA/f'tymy/{s}.js').read_text(encoding='utf-8')[len('liga('):-1]);continue
         h=(SRC/f'stats/{s}/teams.html').read_text(encoding='utf-8');T=konst(h,'TEAMS_GAMES');C=konst(h,'COMPARE');SP=konst(h,'SHOT_PROFILE')['by_team'];AP=konst(h,'ASSIST_PAIRS')['by_team']
-        K=sorted({k for t in T.values() for g in t['games'] for k in g if k!='opponent'});kc=sorted({k for t in (C or {}).get('teams',{}).values() for g in t['games'] for k in g})
         hry=[json.load(open(SRC/f"data/{z['i']}.json")) for z in sorted((z for z in Z if z['s']==s),key=lambda z:(z['d'],z['i']))]
+        ck={(g['gameId'],_slugify(g['team'+n]['name'])):clutch(g,n) for g in hry for n in'12'}
+        for sl,t in T.items():
+            for g in t['games']: g.update(ck[g['game_id'],sl])
+        K=sorted({k for t in T.values() for g in t['games'] for k in g if k!='opponent'});kc=sorted({k for t in (C or {}).get('teams',{}).values() for g in t['games'] for k in g})
         uplne=[g for g in hry if 'incomplete' not in g];oo=compute_season_onoff(uplne);L=aggregate_season_lineups(uplne,oo)
         zn=lambda t:t if t in znam else None
         sest=lambda c:[c['players'],c['minutes'],c['raw_ortg'],c['raw_drtg'],c['raw_net'],c['stabilized_net'],c['confidence']]
@@ -31,6 +40,14 @@ def tymy(Z,znam,prestav):
                 for n in'12':
                     if _slugify(g['team'+n]['name'])==sl:
                         for p in g['players'][n]: jm[p['name']]=next((x for x in(f"{s}/{sl}-{_slugify(p.get('firstName') or '')}-{_slugify(p.get('familyName') or '')}",) if x in znam),jm.get(p['name']))
+            cl={}
+            for g in uplne:
+                for n in'12':
+                    if _slugify(g['team'+n]['name'])!=sl: continue
+                    for p in g['players'][n]:
+                        if not p.get('clutch'): continue
+                        r=cl.setdefault(jm.get(p['name']) or p['name'],[jm.get(p['name']),j(f"{p.get('firstName') or ''} {p.get('familyName') or ''}") or p['name'],*[0]*9]);c=p['clutch']
+                        for i,v in enumerate([c['seconds'],c['plusMinus'],*[c['stats'].get(k,0) for k in('pts','fgm','fga','fg3m','fg3a','ftm','fta')]]): r[i+2]+=v
             on=[]
             for key,o in oo.items():
                 if not key.startswith(sl+'|'): continue
@@ -40,7 +57,7 @@ def tymy(Z,znam,prestav):
                 on.append([jn,jm.get(jn),a['minutes'],*ra,r1(ra[0]-ra[1]),b['minutes'] if ok else None,*rb,r1(rb[0]-rb[1]) if ok else None,r1(ra[0]-ra[1]-rb[0]+rb[1]) if ok else None])
             A=lambda p:p['seasonAverages'];Q=['pts','reb','ast','stl','blk','fgPct','fg3Pct','ftPct','tov','pf','plusMinus']
             on.sort(key=lambda r:(-r[2],r[0]))
-            X=dict(sl=sl,s=s,n=j(t['name']),min=L.get(sl,{}).get('total_minutes',0),on=on,sest={n:[sest(c) for c in L.get(sl,{}).get('lineups',{}).get(n,[]) if c['minutes']>=_MIN_MINUTES[n]] for n in(2,3,4,5)},
+            X=dict(sl=sl,s=s,n=j(t['name']),cl=sorted(cl.values(),key=lambda r:(-r[2],r[1])),min=L.get(sl,{}).get('total_minutes',0),on=on,sest={n:[sest(c) for c in L.get(sl,{}).get('lineups',{}).get(n,[]) if c['minutes']>=_MIN_MINUTES[n]] for n in(2,3,4,5)},
                 hr=[[zn(f"{s}/{p['playerSlug']}"),j(p['firstName']+' '+p['familyName']),j(p['familyName']),p['gp'],A(p)['minPerGame'],*[A(p)[k] for k in Q]] for p in hr if p['gp']],
                 par=[[p['passer_name'],zn(f"{s}/{p['passer_slug']}"),p['scorer_name'],zn(f"{s}/{p['scorer_slug']}"),p['ast'],p['ast2'],p['ast3'],p['pts'],p['shared_min'],p.get('ast_per36'),p.get('pts_per36')] for p in next((v for k,v in AP.items() if _slugify(k)==sl),[])],
                 strel=[{**{k:p[k] for k in('name','gp','atrim_att','atrim_made','dunk_att','dunk_made','midrange_att','midrange_made','fg3_att','fg3_made','total_fga')},'id':zn(f"{s}/{p['slug']}")} for p in SP.get(sl,{}).get('players',[])])
@@ -57,7 +74,7 @@ def tymy(Z,znam,prestav):
                     for x in g: M[x]=g
     print('týmů',{s:len(v['tymy']) for s,v in vse.items()})
     return vse,M
-VYSV=[('Z, V, P','zápasy, výhry, prohry'),('PTS, REB, AST','body, doskoky, asistence'),('OREB, DREB','útočné a&nbsp;obranné doskoky'),('STL, BLK, TO','zisky, bloky, ztráty'),('PF, PFD','osobní chyby, získané fauly'),('FG%, 2P%, 3P%, FT%','úspěšnost střelby z&nbsp;pole, dvojek, trojek a&nbsp;trestných hodů'),('eFG%, TS%','úspěšnost, která zohledňuje hodnotu trojek, u&nbsp;TS i&nbsp;trestné hody'),('DD, TD','double-double, triple-double'),('Pace','počet útoků týmu za 40&nbsp;minut'),('ORTG, DRTG','vstřelené a&nbsp;inkasované body na 100&nbsp;útoků'),('NET','rozdíl ORTG a&nbsp;DRTG')]
+VYSV=[('Z, V, P','zápasy, výhry, prohry'),('PTS, REB, AST','body, doskoky, asistence'),('OREB, DREB','útočné a&nbsp;obranné doskoky'),('STL, BLK, TO','zisky, bloky, ztráty'),('PF, PFD','osobní chyby, získané fauly'),('FG%, 2P%, 3P%, FT%','úspěšnost střelby z&nbsp;pole, dvojek, trojek a&nbsp;trestných hodů'),('eFG%, TS%','úspěšnost, která zohledňuje hodnotu trojek, u&nbsp;TS i&nbsp;trestné hody'),('DD, TD','double-double, triple-double'),('Pace','počet útoků týmu za 40&nbsp;minut'),('ORTG, DRTG','vstřelené a&nbsp;inkasované body na 100&nbsp;útoků'),('NET','rozdíl ORTG a&nbsp;DRTG'),('Clutch time','posledních 5&nbsp;minut 4.&nbsp;čtvrtiny a&nbsp;prodloužení, dokud je rozdíl skóre do 5&nbsp;bodů')]
 STAB='<details open class="stab"><summary>Co je stabilizovaný NET</summary><p>Čísla sestav s&nbsp;málo minutami hodně kolísají. Sestava s&nbsp;NET +25 za 30&nbsp;minut mohla mít prostě štěstí. Stabilizovaný NET proto spojuje naměřenou hodnotu s&nbsp;očekáváním, které vychází ze síly týmu a&nbsp;z&nbsp;toho, jak se mu daří s&nbsp;jednotlivými hráči na hřišti. Čím víc minut spolu sestava odehrála, tím větší váhu mají naměřená čísla: při 85&nbsp;minutách je to půl na půl.</p><p>Spolehlivost: nízká znamená váhu dat do 35&nbsp;%, střední 35–55&nbsp;%, vysoká 55–70&nbsp;%, velmi vysoká nad 70&nbsp;%.</p></details>'
 def stranky(stranka,vse,M,sez):
     zk='<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></main><div id="tip" hidden></div>'
@@ -71,6 +88,6 @@ def stranky(stranka,vse,M,sez):
     for i,S in M.items():
         s,sl=i.split('/');n=vse[s]['tymy'][sl]['n']
         stranka(f'team/{i}.html',f'{n} {s}','tymy',f'Zápasy, hráči, střelba, sestavy a nahrávky týmu v sezóně {s}.','<a class="zpet" href="../index.html">Všechny týmy</a><div class="osoba"><div><h1 id="jmeno"></h1><p id="kde"></p></div><div class="sezona" id="sez" hidden></div></div><div class="cisla" id="cisla"></div>',
-      '<main data-zal="zap" class="hracstr tymstr">'+zal([('zap','Zápasy'),('hr','Hráči'),('stat','Statistiky'),('strelba','Střelba'),('sest','Sestavy'),('nahr','Nahrávky')])+
-      f'<div data-s="zap" id="p-zap"></div><div data-s="hr" id="p-hr"></div><div data-s="stat" id="p-stat"></div><div data-s="strelba" id="p-strelba"></div><div data-s="sest"><div class="volba" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div id="sest"></div>{STAB}</div><div data-s="nahr" id="p-nahr"></div>'+zk,
+      '<main data-zal="zap" class="hracstr tymstr">'+zal([('zap','Zápasy'),('hr','Hráči'),('stat','Statistiky'),('strelba','Střelba'),('sest','Sestavy'),('nahr','Nahrávky'),('clutch','Clutch time')])+
+      f'<div data-s="zap" id="p-zap"></div><div data-s="hr" id="p-hr"></div><div data-s="stat" id="p-stat"></div><div data-s="strelba" id="p-strelba"></div><div data-s="sest"><div class="volba" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div id="sest"></div>{STAB}</div><div data-s="nahr" id="p-nahr"></div><div data-s="clutch" id="p-clutch"></div>'+zk,
       f'<script>const STRANKA="{i}",SEZONY={json.dumps(S)}</script>{js}<script src="js/tym.js"></script>',karta=f'team/{i}',znaky=[n,f'Statistiky týmu, sezóna {s}'])

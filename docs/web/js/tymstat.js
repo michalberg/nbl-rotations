@@ -11,6 +11,8 @@ function spocti(G){const gp=G.length;if(!gp)return null;const S=k=>G.reduce((a,g
  for(const k of['biggest_lead','biggest_run'])r[k]=G.reduce((m,g)=>(g[k]||0)>(m?.[k]||0)?g:m,null)
  const z=(n,k)=>{r[n+'M']=k.reduce((s,x)=>s+S(x+'_made'),0);r[n+'A']=k.reduce((s,x)=>s+S(x+'_att'),0);r[n+'F']=pc(r[n+'M'],r[n+'A'])}
  z('kos',['layup','dunk']);z('dvo',['layup']);z('sme',['dunk']);z('str',['midrange']);z('tro',['fg3']);z('uze',['paint']);z('sc',['secondchance_fg']);z('fto',['fromturnover_fg']);r.fb=S('fastbreak_fg_made')
+ // clutch time: G zápasy, které do něj došly
+ const cg=G.filter(g=>g.c_sek);r.c_z=cg.length;r.c_v=cg.filter(g=>g.won).length;for(const k of['sek','pts','opp','fgm','fga','fg3m','fg3a','ftm','fta','tov'])r['c_'+k]=S('c_'+k);for(const k of['fg','fg3','ft'])r['c_'+k+'P']=pc(r['c_'+k+'m'],r['c_'+k+'a']);r.c_pm=r.c_pts-r.c_opp;r.c_vP=pc(r.c_v,r.c_z)
  r.stA=r.kosA+r.strA+r.troA;for(const n of['kos','dvo','sme','str','tro','uze','sc','fto'])r[n+'R']=pc(r[n+'A'],r.stA)
  r.blA=S('blocked_att');r.bl2=S('blocked2_att');r.bl3=S('blocked3_att');r.blR=pc(r.blA,r.stA);r.smeZ=r.smeM/gp;return r}
 // tabulka ligy: výhry, vzájemné zápasy, celkové skóre
