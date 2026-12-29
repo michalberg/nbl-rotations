@@ -24,10 +24,10 @@ const MINH=[[0,0],[.1,50],[.33,100],[.66,200]]
 function volby(){const c=(k,v,n,a)=>`<button data-${k}="${v}" aria-pressed="${a}">${n}</button>`,L=D[s],mx=Math.max(...L.L.map(p=>h(p,'gp'))),na=z==='hr'&&sk.hr==='hris',lim=m=>na?MINH.find(x=>x[0]===m)[1]:Math.round(m*mx),jed=n=>na?'minut':n===1?'zápas':n<5?'zápasy':'zápasů',pop=m=>m?`${lim(m)}${N}${jed(lim(m))}`:'všichni',f=z==='hr'&&sk.hr!=='nahr'
  $('volby').hidden=z!=='hr';$('volby').innerHTML=f?`<div id="filtry"><div><span>${na?'S'+N+'hráčem na hřišti':'Odehráno'} aspoň</span>${MINH.map(([m])=>c('min',m,pop(m),m===min)).join('')}</div></div><div id="srovnat"><div><span>Počet jmen</span>${[10,20].map(n=>c('poc',n,n,n===poc)).join('')}</div></div>`:`<div id="srovnat"><div><span>Počet jmen</span>${[10,20].map(n=>c('poc',n,n,n===poc)).join('')}</div></div>`
  if(z==='hr')rozbalovaci([...(f?[['filtry',na?'Minut aspoň':'Odehráno aspoň',pop(min)]]:[]),['srovnat','Počet jmen',poc]])
- const S=z==='hr'?HR:z==='vyk'?VY:z==='mil'?MI:null;$('skup').hidden=!S;if(S)cipy($('skup'),Object.entries(S).map(([k,v])=>[k,v[0]]),sk[z],k=>{sk[z]=k;kresli()});return lim(min)}
+ const S=z==='hr'?HR:z==='vyk'?VY:z==='mil'?MI:null;$('skup').hidden=!S;if(S)cipy($('skup'),Object.entries(S).filter(([k])=>z!=='mil'||k!=='sez'||L.mil.length).map(([k,v])=>[k,v[0]]),sk[z],k=>{sk[z]=k;kresli()});return lim(min)}
 function kresli(){const L=D[s];if(!L){nacti(`${U.data}zebricky-${s}.js`);return}
  document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
- const m=document.querySelector('#zal [data-z=mil]');m.hidden=!L.mil.length;if(z==='mil'&&!L.mil.length){z='hr';document.querySelector('#zal [data-z=hr]').click();return}
+ const m=document.querySelector('#zal [data-z=mil]');m.hidden=!L.mil.length&&s!==SEZ[0];if(!L.mil.length)sk.mil='kar';if(z==='mil'&&m.hidden){z='hr';document.querySelector('#zal [data-z=hr]').click();return}
  const l=volby();let o='',po=''
  if(z==='hr'){if(sk.hr==='hris'){po='Výkon týmu v'+N+'době, kdy je hráč na hřišti. Změna je rozdíl proti době, kdy na hřišti není.';o=HR.hris[1].map(([n,k,d,f])=>box(n,['Hráč','MIN',n==='Změna NET'?'Změna':n],L.R.filter(r=>r[k]!=null&&r[3]>=l).sort((a,b)=>(b[k]-a[k])*d).slice(0,poc).map(r=>[kdo(r[0],r[1],r[2]),r[3],f(r[k])]))).join('')}
   else if(sk.hr==='nahr')o=NAH.map(([n,k,p])=>L[k].length?`<section class="tymstr"><h2>${n}</h2><p class="napoveda">${p}</p><div id="n-${k}"></div></section>`:'').join('')

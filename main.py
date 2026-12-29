@@ -98,14 +98,20 @@ def process_game(game_id: str, meta: dict | None = None) -> dict:
 
 
 
-def fill_phases(new_games: list[dict]) -> None:
-    """The schedule has no phase; the league's game page tells it, and with it relegation games."""
+def fill_phases(new_games: list[dict]) -> set[str]:
+    """The schedule has no phase; the league's game page tells it, and with it relegation games.
+
+    Returns seasons that already count a game which turned out to be a relegation one.
+    """
     games, details = load_games_json(), load_details()
     missing = [g for g in [*games, *new_games] if not g.get("phase") and details.get(g["game_id"], {}).get("phase")]
     for g in missing:
         g["phase"] = details[g["game_id"]]["phase"]
     if missing:
         save_games_json(games)
+    new_ids = {g["game_id"] for g in new_games}
+    return {date_to_season(g["date"]) for g in missing
+            if g["game_id"] not in new_ids and not is_league_game(g)}
 
 
 def main():
@@ -145,9 +151,9 @@ def main():
 
         raw = {g["game_id"]: load_raw(g, date_to_season(g["date"])) for g in new_games}
         details_changed = update_recent(schedule, raw)
-        fill_phases(new_games)
+        outdated = fill_phases(new_games)
 
-        if args.generate and new_games:
+        if args.generate and (new_games or outdated):
             # Process only new games (fetch FIBA data + generate per-game HTML)
             new_games_data = []
             for g in new_games:
@@ -156,7 +162,7 @@ def main():
 
             save_game_data(new_games_data)
             # Rebuild only the seasons the new games belong to
-            seasons = sorted({date_to_season(g["date"]) for g in new_games})
+            seasons = sorted(outdated | {date_to_season(g["date"]) for g in new_games})
             for season in seasons:
                 _generate_season(season)
             build_site(seasons)
@@ -243,9 +249,26 @@ def main():
     save_game_data([process_game(gid, games_meta[gid]) for gid in game_ids])
     seasons = sorted({date_to_season(games_meta[gid]["date"]) for gid in game_ids})
     for season in seasons:
+        _ensure_previous_log(season)
         _generate_season(season)
     build_site(seasons)
+    prune_season_logs(sorted({date_to_season(g["date"]) for g in games_meta.values()})[-2:])
     print("\nDone! Open docs/index.html in your browser.")
+
+
+def _ensure_previous_log(season: str) -> None:
+    """The comparison needs the log of the season before, only the last two are kept."""
+    previous = f"{int(season[:4]) - 1}-{season[2:4]}"
+    if season_log_path(previous).exists():
+        return
+    games_meta = [g for g in load_games_json() if is_league_game(g)]
+    league = {g["game_id"] for g in games_meta}
+    games_data = [g for g in _load_and_build_games(previous) if g["gameId"] in league]
+    if not games_data:
+        return
+    unify_player_names(games_data)
+    _update_log([g for g in games_data if "incomplete" not in g],
+                [g for g in games_data if "incomplete" in g], load_games_json(), previous)
 
 
 def _build_season(season: str, previous: str | None) -> None:

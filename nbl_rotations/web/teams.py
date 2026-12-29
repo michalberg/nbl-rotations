@@ -1,7 +1,7 @@
 """Stránka týmů a stránky jednotlivých týmů."""
 import json,re,unicodedata
 from ..lineups import aggregate_season_lineups,compute_season_onoff
-from ..generator import _MIN_MINUTES,_slugify
+from ..generator import _MIN_MINUTES,_slugify,unify_player_names
 from .players import konst,mesto,j
 from .paths import DATA,OUT,SRC
 def clutch(g,n):
@@ -22,6 +22,7 @@ def tymy(Z,znam,prestav):
             continue
         h=(SRC/f'stats/{s}/teams.html').read_text(encoding='utf-8');T=konst(h,'TEAMS_GAMES');C=konst(h,'COMPARE');SP=konst(h,'SHOT_PROFILE')['by_team'];AP=konst(h,'ASSIST_PAIRS')['by_team']
         hry=[json.load(open(SRC/f"data/{z['i']}.json")) for z in sorted((z for z in Z if z['s']==s),key=lambda z:(z['d'],z['i']))]
+        unify_player_names(hry)  # stejná jména jako na stránkách hráčů, jmenovci v týmu celým jménem
         ck={(g['gameId'],_slugify(g['team'+n]['name'])):clutch(g,n) for g in hry for n in'12'}
         for sl,t in T.items():
             for g in t['games']: g.update(ck[g['game_id'],sl])

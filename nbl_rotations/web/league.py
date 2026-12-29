@@ -20,9 +20,9 @@ def zalozky(akt):
 
 
 def faze(z):
-    """Část soutěže: z základní, a a b nadstavba ve skupinách A1 a A2, p play-off; prázdná, dokud ji neznáme"""
+    """Část soutěže: z základní, a a b nadstavba ve skupinách A1 a A2, p play-off, o play-out; prázdná, dokud ji neznáme"""
     f=(z.get('phase') or '').lower()
-    return 'z' if f.startswith('základní') else 'a' if 'skupina a1' in f else 'b' if 'skupina a2' in f else 'p' if f else ''
+    return 'z' if f.startswith('základní') else 'a' if 'skupina a1' in f else 'b' if 'skupina a2' in f else 'o' if 'play out' in f or 'play-out' in f else 'p' if f else ''
 
 
 def klub(sezona,nazev):

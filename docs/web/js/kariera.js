@@ -1,6 +1,7 @@
 // Kariéra hráče: sezóny pod sebou, vývoj zvolené statistiky a kariérní maxima
 const cipy=(el,Q,akt,fn)=>{el.innerHTML=Q.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===akt}">${n}</button>`).join('');el.onclick=e=>{const k=e.target.dataset.k;if(k!=null)fn(k)}}
 function kariera(P,el){
+ if(!P.kar.R.length){el.innerHTML='<p>V\u00a0datech od sezóny 2017/18 hráč v\u00a0lize nenastoupil.</p>';return}
  const{K,R,M}=P.kar,N='\u00a0',I=Object.fromEntries(K.map((k,i)=>[k,i+2])),MIN_Z=10
  const des=v=>v.toFixed(1).replace('.',','),roz=v=>(v>0?'+':v<0?'−':'')+des(Math.abs(v)),pc=(m,a)=>a?m/a*100:null
  const soucet=T=>T.reduce((a,t)=>a.map((v,i)=>i<2?v:v+t[i]),['','',...K.map(()=>0)])

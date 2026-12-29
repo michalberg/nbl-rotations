@@ -28,7 +28,7 @@ def prenosy(zapasy):
 def zastarale():
     """Změnil se rozpis budoucích zápasů od posledního sestavení webu?"""
     f=DATA/'rozpis.js'
-    return not f.exists() or f.read_text(encoding='utf-8')!=_soubor(rozpis())
+    return not f.exists() or not f.read_text(encoding='utf-8').startswith(_soubor(rozpis())+',')
 
 
 def _soubor(R): return 'const ROZPIS='+json.dumps(R,ensure_ascii=False,separators=(',',':'))
@@ -62,11 +62,11 @@ def _prenos(stranka):
 def stranky(stranka,Z,skupiny):
     """Z: odehrané zápasy od nejnovějšího, skupiny: stránky týmů"""
     odehrane={z['i'] for z in Z};R=[z for z in rozpis() if z['i'] not in odehrane]
-    (DATA/'rozpis.js').write_text(_soubor(rozpis()),encoding='utf-8')
+    # na začátku sezóny ještě není co srovnávat, takové zápasy stránku nemají
+    R=[z for z in R if all(f"{z['s']}/{_slugify(z[t])}" in skupiny for t in'ab')]
+    (DATA/'rozpis.js').write_text(_soubor(rozpis())+',NAHLEDY='+json.dumps([z['i'] for z in R]),encoding='utf-8')
     _prenos(stranka);D=load_details()
     for z in R:
-        # na začátku sezóny ještě není co srovnávat
-        if any(f"{z['s']}/{_slugify(z[t])}" not in skupiny for t in'ab'): continue
         r,m,d=map(int,z['d'].split('-'));kdy=f'{d}.\u00a0{m}.\u00a0{r} v\u00a0{z["h"]}'
         stranka(f"game/{z['i']}.html",f"{z['a']} – {z['b']}",'zapasy',f'Srovnání soupeřů před zápasem NBL {kdy}: forma, útok, obrana, vzájemné zápasy a nejlepší střelci.',
           '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore" id="skore"></div><div class="tym" id="t2"></div></div>',

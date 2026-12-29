@@ -131,7 +131,13 @@ def find_repaired_games(games: list[dict]) -> list[dict]:
             continue
         if '"incomplete":' not in path.read_text(encoding="utf-8"):
             continue
-        if is_complete(fetch_game(g["game_id"])):
+        try:
+            raw = fetch_game(g["game_id"])
+        except requests.HTTPError as e:
+            if e.response.status_code not in (403, 404):
+                raise
+            continue  # LiveStats still does not have the game
+        if is_complete(raw):
             repaired.append(g)
     return repaired
 

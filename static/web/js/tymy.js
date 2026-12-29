@@ -18,7 +18,7 @@ function minule(G,C){if(o[0]==='m'){const[r,m]=o.slice(1).split('-');return G.fi
 const POZN={'':'',z:'',n:' Výsledky základní části se do\u00a0nadstavby započítávají, týmy skupiny A1 jsou vždy před A2.',p:' Včetně předkola a\u00a0zápasů o\u00a0udržení, bez baráže.',vse:' Všechny zápasy sezóny včetně play-off, bez baráže.'}
 function casti(L){const F=L.faze||{},K=new Set(Object.values(F)),V=[['z','Základní část'],...(K.has('a')?[['n','Po\u00a0nadstavbě']]:[]),...(K.has('p')?[['p','Play-off']]:[]),['vse','Celá sezóna']],e=$('cast');e.hidden=!K.has('a')&&!K.has('p')
  if(e.hidden)return poradi(L);if(!V.some(v=>v[0]===cast))cast=K.has('a')?'n':'z'
- cipy(e,V,cast,k=>{cast=k;kresli()});const T={z:'z',n:'zab',p:'p'}[cast],P=poradi({...L,zap:T?L.zap.filter(z=>T.includes(F[z[0]]||'z')):L.zap})
+ cipy(e,V,cast,k=>{cast=k;kresli()});const T={z:'z',n:'zab',p:'po'}[cast],P=poradi({...L,zap:T?L.zap.filter(z=>T.includes(F[z[0]]||'z')):L.zap})
  if(cast!=='n')return P;const A=new Set(L.zap.filter(z=>F[z[0]]==='a').flatMap(z=>[z[2],z[3]]));return[...P.filter(t=>A.has(t.sl)),...P.filter(t=>!A.has(t.sl))].map((t,i)=>({...t,por:i+1}))}
 function kresli(){const L=D[s];if(!L){nacti(`${U.data}tymy/${s}.js`);return}
  document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));vyberTymu(s)

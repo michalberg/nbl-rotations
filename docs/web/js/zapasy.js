@@ -25,7 +25,7 @@ $('tym').onchange=e=>{tym=e.target.value;mes=tym?'all':'';kresli()}
 {const ted=Date.now(),zac=z=>+new Date(`${z.d}T${z.h}`),hotove=new Set(ZAPASY[SEZ[0]].map(z=>z.i)),R=ROZPIS.filter(z=>!hotove.has(z.i)&&zac(z)>ted-108e5),DN=['ne','po','út','st','čt','pá','so']
  // zápasy jednoho kola se hrají během několika dnů: seznam končí před pauzou delší než den a půl
  let n=1;while(n<R.length&&zac(R[n])-zac(R[n-1])<13e7)n++
- if(R.length){$('pristi').hidden=false;$('pristi').innerHTML=`<h2>Nejbližší zápasy</h2><div class="pris">${R.slice(0,n).map(z=>`<a href="${U.zapas(z.i)}"><span class="kd">${zac(z)<ted?'hraje se':`${DN[new Date(z.d).getDay()]} ${+z.d.slice(8)}.\u00a0${+z.d.slice(5,7)}. ${z.h}`}</span><b>${esc(z.a)}</b><b>${esc(z.b)}</b></a>`).join('')}</div>`}}
+ if(R.length){$('pristi').hidden=false;$('pristi').innerHTML=`<h2>Nejbližší zápasy</h2><div class="pris">${R.slice(0,n).map(z=>{const e=NAHLEDY.includes(z.i)?['a',` href="${U.zapas(z.i)}"`]:['div',''];return`<${e.join('')}><span class="kd">${zac(z)<ted?'hraje se':`${DN[new Date(z.d+'T12:00').getDay()]} ${+z.d.slice(8)}.\u00a0${+z.d.slice(5,7)}. ${z.h}`}</span><b>${esc(z.a)}</b><b>${esc(z.b)}</b></${e[0]}>`}).join('')}</div>`}}
 kresli()// klepnutí kamkoli do řádku otevře zápas, s Cmd/Ctrl v nové kartě
 $('seznam').addEventListener('click',e=>{const a=e.target.closest('.zr')?.querySelector('a');if(!a||e.target.closest('a')||String(getSelection()))return;if(e.metaKey||e.ctrlKey)window.open(a.href);else location.href=a.href})
 }

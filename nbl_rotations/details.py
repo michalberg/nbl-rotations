@@ -125,7 +125,7 @@ def update_recent(schedule: list[dict], new_raw: dict[str, dict]) -> bool:
     for g in schedule:
         age = (today - date.fromisoformat(g["date"])).days
         entry = details.get(g["game_id"], {})
-        done = entry.get("league") and entry.get("attendance") if "score1" in g else entry.get("hall")
+        done = entry.get("league" if "score1" in g else "hall")
         if not g.get("liga") or done or not -7 <= age <= 14:
             continue
         try:
@@ -135,8 +135,13 @@ def update_recent(schedule: list[dict], new_raw: dict[str, dict]) -> bool:
         except (requests.RequestException, ValueError, KeyError, TypeError) as e:
             print(f"  Details of game {g['game_id']} failed: {type(e).__name__}")
             continue
+        # The page shows zero until the league fills the attendance in
+        if not found.get("attendance"):
+            found.pop("attendance", None)
+        elif "score1" in g:
+            found["league"] = 1
         if found:
-            details.setdefault(g["game_id"], {}).update({**found, **({"league": 1} if "score1" in g else {})})
+            details.setdefault(g["game_id"], {}).update(found)
     if details != before:
         save_details(details)
     if new_raw:

@@ -8,6 +8,7 @@ import requests
 
 LIVESTATS_URL = "https://www.fibalivestats.com/data/{game_id}/data.json"
 CACHE_DIR = Path(__file__).parent.parent / "cache"
+PUBLISHED_DIR = Path(__file__).parent.parent / "docs" / "data" / "web" / "zapasy"
 REGULATION_SECONDS = 4 * 600
 
 
@@ -92,12 +93,18 @@ def number_events(pbp: list[dict]) -> None:
                 break
 
 
+def _published(game_id: str) -> bool:
+    """Whether the web already has full data of the game, which a refused request must not wipe out."""
+    path = PUBLISHED_DIR / f"{game_id}.js"
+    return path.exists() and '"incomplete":' not in path.read_text(encoding="utf-8")
+
+
 def load_raw(meta: dict, season: str) -> dict:
     """Game data with unified team names. Games LiveStats does not have come without events."""
     try:
         raw = fetch_game(meta["game_id"])
     except requests.HTTPError as e:
-        if e.response.status_code not in (403, 404):
+        if e.response.status_code not in (403, 404) or _published(meta["game_id"]):
             raise
         raw = {"tm": {t: {"name": meta[f"team{t}"], "score": 0, "pl": {}} for t in ("1", "2")}, "pbp": []}
     if raw["pbp"] and "actionNumber" not in raw["pbp"][0]:
