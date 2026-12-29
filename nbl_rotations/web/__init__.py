@@ -38,7 +38,7 @@ class Stranky:
 <meta property="og:site_name" content="{NAZEV}"><meta property="og:locale" content="cs_CZ"><meta property="og:type" content="website"><meta property="og:title" content="{e(titul)}"><meta property="og:description" content="{e(popis)}"><meta property="og:url" content="{adresa}">
 <meta property="og:image" content="{WEB}{obr}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{koren}web/ikona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{koren}web/ikona-180.png">
-<link rel="stylesheet" href="{koren}web/css/styl.css?v={self.verze['css/styl.css']}"><script>const KOREN="{koren}"</script><script src="{koren}web/js/spolecne.js?v={self.verze['js/spolecne.js']}"></script></head><body>
+<link rel="stylesheet" href="{koren}web/css/styl.css?v={self.verze['css/styl.css']}"><script>const KOREN="{koren}"</script><script src="{koren}web/js/spolecne.js?v={self.verze['js/spolecne.js']}"></script><script src="{koren}data/web/seznam-tymu.js"></script></head><body>
 <header class="hlava">{brand.MINUTY}<div class="lista"><a class="znacka" href="{koren}index.html">{brand.KOS}<span>{brand.NAZEV}<small>{POPISEK}</small></span></a><label class="vsez" hidden><span>Sezóna</span><select></select></label><nav class="nav" aria-label="Hlavní navigace">{menu}</nav></div>
 {hlava}</header>
 {telo}
@@ -88,7 +88,7 @@ def _stranky_zapasu(stranka,Z):
           '<div id="s-hraci"><div id="posuv" role="group" aria-label="Posun grafu"><button id="vlevo" aria-label="Dřívější čtvrtina"></button><div id="draha"><i id="okno"></i></div><button id="vpravo" aria-label="Další čtvrtina"></button></div><div id="hraci"></div><p class="napoveda jen-rot">Jedno políčko je minuta, číslo v&nbsp;něm body hráče. Čím světlejší políčko, tím kratší část minuty byl na hřišti. Klepnutím na jméno hráče otevřeš statistiky po čtvrtinách.</p></div>'
           '<div class="dve"><section class="sekce" id="s-vyvoj"><h2>Vývoj skóre</h2><p id="stav"></p><div id="vyv"><div id="graf"></div></div><p id="lgd"></p><p id="clutch" hidden></p></section><section class="sekce" id="s-srov"><h2>Statistiky týmů</h2><div id="srovtab"></div></section></div>'
           '<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in ZKRATKY)+'</dl></details></main><div id="tip" hidden></div>',
-          f'<script>const STRANKA="{z["i"]}"</script><script src="js/posuv.js"></script><script src="js/zapas.js"></script>',karta=f"game/{z['i']}",zapas=dict(z=z,datum=d))
+          f'<script>const STRANKA="{z["i"]}",SEZONA="{z["s"]}"</script><script src="js/posuv.js"></script><script src="js/zapas.js"></script>',karta=f"game/{z['i']}",zapas=dict(z=z,datum=d))
 
 
 def build_site(prestav):

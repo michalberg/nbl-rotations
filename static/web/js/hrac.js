@@ -4,7 +4,7 @@ const kr=d=>{const[,m,n]=d.split('-');return`${+n}.\u00a0${+m}.`},zapasu=n=>n===
 const tab=(hl,ra,tr='')=>`<table class="tab ${tr}"><thead><tr>${hl.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${ra.join('')}</tbody></table>`
 const rad=(b,tr='')=>`<tr class="${tr}">${b.map((x,i)=>`<td class="${i?'n':''}">${x}</td>`).join('')}</tr>`
 window.vykresli=P=>{
- $('jmeno').textContent=P.jm;$('kde').textContent=P.tymy.join(', dříve ').replace(/^(.*), dříve (.*)$/,(_,a,b)=>`${b}, dříve ${a}`)
+ $('jmeno').textContent=P.jm;$('kde').innerHTML=[P.tymy.at(-1),...P.tymy.slice(0,-1)].map(t=>odkTym(P.s,t)).join(', dříve ')
  if(P.sez.length>1){$('sez').hidden=false;$('sez').innerHTML=P.sez.map(s=>`<a href="${U.hrac(s.id)}"${s.id===P.id?' aria-current="page"':''}>${s.s}</a>`).join('')}
  const H=P.hry.filter(h=>!h.dnp).map(h=>({...h,...h.s,...Object.fromEntries([0,1,2,3].map(i=>[`q${i+1}`,h.q[i]?.[2].pts||0]))}))
  const per=g=>['pts','reb','ast','stl','blk'].reduce((a,k)=>a+(g[k]||0),0)-((g.fga||0)-(g.fgm||0))-((g.fta||0)-(g.ftm||0))-(g.tov||0)

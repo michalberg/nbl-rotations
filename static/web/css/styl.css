@@ -432,8 +432,8 @@ input[type=search],input[type=number]{min-height:44px;padding:0 12px;border:1px 
 
 /* výběr sezóny v horní liště */
 .sezona,.osoba .sezona{display:none}.vsez{display:flex;align-items:center;margin-left:16px;padding-left:20px;border-left:1px solid rgb(255 255 255/.3)}.vsez[hidden]{display:none}.lista .vsez{order:3}.lista .nav{margin-left:auto}.lista{gap:0}.znacka{margin-right:24px}
-.vsez span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vsez select{appearance:none;border:1px solid rgb(255 255 255/.45);border-radius:6px;color:#fff;font-size:14px;font-weight:500;min-height:34px;padding:0 28px 0 11px;cursor:pointer;background:no-repeat right 10px center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")}.vsez select:disabled{opacity:1;border-color:transparent;background-image:none;padding-right:11px;cursor:default}.vsez option{color:#17130f}
-.vsez select:focus-visible{outline-color:#fff!important}
+:is(.vsez,.vtym) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:is(.vsez,.vtym) select{appearance:none;border:1px solid rgb(255 255 255/.45);border-radius:6px;color:#fff;font-size:14px;font-weight:500;min-height:34px;padding:0 28px 0 11px;cursor:pointer;background:no-repeat right 10px center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")}.vsez select:disabled{opacity:1;border-color:transparent;background-image:none;padding-right:11px;cursor:default}.vsez option,.vtym option{color:#17130f}
+:is(.vsez,.vtym) select:focus-visible{outline-color:#fff!important}
 .zapstr .den{border:0;padding:0;margin-top:20px}.zapstr .den h2{font-size:18px;padding:0 0 8px;margin:0}.zapstr .den:first-child{margin-top:14px}
 @media(max-width:980px){.vsez{margin-left:auto;padding-left:0;border:0}.vsez select{min-height:38px}.znacka{margin-right:12px;padding:6px 0}}
 
@@ -492,3 +492,11 @@ main{padding-bottom:36px}.pata{padding:0 var(--okraj) 18px;font-size:13px;color:
 .pct{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}.pct i{width:52px;height:8px;border-radius:2px;background:#e9e2d8;overflow:hidden}.pct u{display:block;height:100%;background:color-mix(in srgb,var(--liga) 45%,#fff)}.pct.vys u{background:var(--liga)}.pct.niz u{background:#e2622f}.pct b{min-width:22px;text-align:right;font-weight:600;color:var(--ink)}
 [data-s=stat]>#stat>.napoveda{max-width:90ch}
 @media(max-width:600px){.pct{gap:5px}.pct i{width:36px}}
+/* odkazy na týmy a hráče, výběr týmu v záhlaví */
+main :is(td,small) a:is([href*="player/"],[href*="team/"]):not(.profil){text-decoration:underline!important;text-decoration-color:#b9aea1!important;text-decoration-thickness:1px!important;text-underline-offset:3px}
+main :is(td,small) a:is([href*="player/"],[href*="team/"]):not(.profil):hover{color:var(--liga);text-decoration-color:currentColor!important}
+main :is(small,.tymsl) a:is([href*="team/"]){color:inherit!important;font-weight:inherit!important}
+.tabule .tym a,#kde a{color:inherit;text-decoration:underline;text-decoration-color:rgb(255 255 255/.5);text-decoration-thickness:1px;text-underline-offset:4px}.tabule .tym a:hover,#kde a:hover{text-decoration-color:currentColor}
+.vtym{position:relative;max-width:100%}.vtym select{max-width:100%}
+@media(max-width:980px){.vtym select{min-height:42px}.tabule .tym a,#kde a{display:inline-block;padding:6px 0}}
+main.zebstr small a[href*="team/"]:not(:hover){text-decoration:none!important}

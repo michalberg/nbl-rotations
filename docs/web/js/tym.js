@@ -4,7 +4,7 @@ const hrac=(id,n)=>id?`<a href="${U.hrac(id)}">${esc(n)}</a>`:esc(n)
 window.liga=l=>{L=l;if(X)kresli()};window.tym=x=>{X=x;if(L)kresli()}
 function kresli(){
  const G=Object.fromEntries(Object.entries(L.tymy).map(([k,t])=>[k,rozbal(L.klice,t.g)])),V=Object.entries(G).map(([k,g])=>({sl:k,...spocti(g)})).filter(t=>t.gp),T=V.find(t=>t.sl===sl),P=poradi(L),M=P.find(t=>t.sl===sl)
- $('jmeno').textContent=X.n;$('kde').textContent=`${M.por}.\u00a0místo, sezóna ${s}`;document.querySelector('.zpet').href=`../index.html?s=${s}`
+ $('jmeno').textContent=X.n;vyberTymu(s,sl);$('kde').textContent=`${M.por}.\u00a0místo, sezóna ${s}`;document.querySelector('.zpet').href=`../index.html?s=${s}`
  const S=SEZONY;if(S.length>1){$('sez').hidden=false;$('sez').innerHTML=S.map(i=>`<a href="${U.tym(i)}"${i===ID?' aria-current="page"':''}>${i.slice(0,7)}</a>`).join('')}
  $('cisla').innerHTML=[['Z',M.z],['V',M.v],['P',M.p],['PTS',c1(T.ptsZ)],['Soupeř',c1(T.opp_ptsZ)],['REB',c1(T.rebZ)],['AST',c1(T.astZ)],['FG%',c1(T.fgP)],['3P%',c1(T.fg3P)],['ORTG',c1(T.ortg)],['DRTG',c1(T.drtg)],['NET',zn1(T.net)],['Pace',c1(T.pace)]].map(([a,b])=>`<div><span>${a}</span><b class="n">${b}</b></div>`).join('')
  // zápasy

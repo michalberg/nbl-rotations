@@ -1,5 +1,5 @@
 """Stránka týmů a stránky jednotlivých týmů."""
-import json,re
+import json,re,unicodedata
 from ..lineups import aggregate_season_lineups,compute_season_onoff
 from ..generator import _MIN_MINUTES,_slugify
 from .players import konst,mesto,j
@@ -72,22 +72,26 @@ def tymy(Z,znam,prestav):
                 if p and M[a:=f'{s}/{sl}'] is not M[b:=f"{v['srov']['s']}/{p}"]:
                     g=sorted({*M[a],*M[b]},reverse=True)
                     for x in g: M[x]=g
+    # seznam týmů pro odkazy a výběr týmu na všech stránkách
+    abc=lambda t:unicodedata.normalize('NFD',t[2]).casefold()
+    (DATA/'seznam-tymu.js').write_text('const TYMY='+json.dumps({s:sorted(([sl,t['n'],t['k']] for sl,t in v['tymy'].items()),key=abc) for s,v in vse.items()},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('týmů',{s:len(v['tymy']) for s,v in vse.items()})
     return vse,M
 VYSV=[('Z, V, P','zápasy, výhry, prohry'),('PTS, REB, AST','body, doskoky, asistence'),('OREB, DREB','útočné a&nbsp;obranné doskoky'),('STL, BLK, TO','zisky, bloky, ztráty'),('PF, PFD','osobní chyby, získané fauly'),('FG%, 2P%, 3P%, FT%','úspěšnost střelby z&nbsp;pole, dvojek, trojek a&nbsp;trestných hodů'),('eFG%, TS%','úspěšnost, která zohledňuje hodnotu trojek, u&nbsp;TS i&nbsp;trestné hody'),('DD, TD','double-double, triple-double'),('Pace','počet útoků týmu za 40&nbsp;minut'),('ORTG, DRTG','vstřelené a&nbsp;inkasované body na 100&nbsp;útoků'),('NET','rozdíl ORTG a&nbsp;DRTG'),('Clutch time','posledních 5&nbsp;minut 4.&nbsp;čtvrtiny a&nbsp;prodloužení, dokud je rozdíl skóre do 5&nbsp;bodů')]
 STAB='<details open class="stab"><summary>Co je stabilizovaný NET</summary><p>Čísla sestav s&nbsp;málo minutami hodně kolísají. Sestava s&nbsp;NET +25 za 30&nbsp;minut mohla mít prostě štěstí. Stabilizovaný NET proto spojuje naměřenou hodnotu s&nbsp;očekáváním, které vychází ze síly týmu a&nbsp;z&nbsp;toho, jak se mu daří s&nbsp;jednotlivými hráči na hřišti. Čím víc minut spolu sestava odehrála, tím větší váhu mají naměřená čísla: při 85&nbsp;minutách je to půl na půl.</p><p>Spolehlivost: nízká znamená váhu dat do 35&nbsp;%, střední 35–55&nbsp;%, vysoká 55–70&nbsp;%, velmi vysoká nad 70&nbsp;%.</p></details>'
+VYBER='<label class="vtym"><span>Přejít na tým</span><select id="vtym"></select></label>'
 def stranky(stranka,vse,M,sez):
     zk='<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></main><div id="tip" hidden></div>'
     zal=lambda Q:'<div class="zal" id="zal" role="tablist">'+''.join(f'<button role="tab" data-z="{k}" aria-selected="{"true" if i==0 else "false"}">{n}</button>' for i,(k,n) in enumerate(Q))+'</div>'
     js='<script src="js/tabulka.js"></script><script src="js/tymstat.js"></script>'
-    stranka('team/index.html',f'Týmy NBL {sez[0]}','tymy','Tabulka ligy, statistiky týmů a nejlepší sestavy.',f'<div class="titul"><h1 id="nadpis">Týmy NBL {sez[0]}</h1><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div></div>',
+    stranka('team/index.html',f'Týmy NBL {sez[0]}','tymy','Tabulka ligy, statistiky týmů a nejlepší sestavy.',f'<div class="titul"><h1 id="nadpis">Týmy NBL {sez[0]}</h1><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div>{VYBER}</div>',
       '<main data-zal="tab" class="hracstr tymstr">'+zal([('tab','Tabulka'),('stat','Statistiky'),('sest','Sestavy')])+'<div data-s="tab"><div id="liga"></div><p class="napoveda" id="lpozn"></p></div>'
       '<div data-s="stat"><div class="volba" id="skup" role="group" aria-label="Skupina statistik"></div><div class="filtry"><div id="filtry"></div><div id="srovnat"></div></div><p class="obd" id="obd"></p><div id="stat"></div></div>'
       f'<div data-s="sest"><div class="volba" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div class="dva" id="sest"></div>{STAB}</div>'+zk,
       f'<script>const SEZ={json.dumps(sez)}</script>{js}<script src="js/tymy.js"></script>')
     for i,S in M.items():
         s,sl=i.split('/');n=vse[s]['tymy'][sl]['n']
-        stranka(f'team/{i}.html',f'{n} {s}','tymy',f'Zápasy, hráči, střelba, sestavy a nahrávky týmu v sezóně {s}.','<a class="zpet" href="../index.html">Všechny týmy</a><div class="osoba"><div><h1 id="jmeno"></h1><p id="kde"></p></div><div class="sezona" id="sez" hidden></div></div><div class="cisla" id="cisla"></div>',
+        stranka(f'team/{i}.html',f'{n} {s}','tymy',f'Zápasy, hráči, střelba, sestavy a nahrávky týmu v sezóně {s}.','<a class="zpet" href="../index.html">Všechny týmy</a><div class="osoba"><div><h1 id="jmeno"></h1><p id="kde"></p></div>'+VYBER+'<div class="sezona" id="sez" hidden></div></div><div class="cisla" id="cisla"></div>',
       '<main data-zal="zap" class="hracstr tymstr">'+zal([('zap','Zápasy'),('hr','Hráči'),('stat','Statistiky'),('strelba','Střelba'),('sest','Sestavy'),('nahr','Nahrávky'),('clutch','Clutch time')])+
       f'<div data-s="zap" id="p-zap"></div><div data-s="hr" id="p-hr"></div><div data-s="stat" id="p-stat"></div><div data-s="strelba" id="p-strelba"></div><div data-s="sest"><div class="volba" id="vel" role="group" aria-label="Velikost sestavy"></div><p class="obd" id="spozn"></p><div id="sest"></div>{STAB}</div><div data-s="nahr" id="p-nahr"></div><div data-s="clutch" id="p-clutch"></div>'+zk,
       f'<script>const STRANKA="{i}",SEZONY={json.dumps(S)}</script>{js}<script src="js/tym.js"></script>',karta=f'team/{i}',znaky=[n,f'Statistiky týmu, sezóna {s}'])

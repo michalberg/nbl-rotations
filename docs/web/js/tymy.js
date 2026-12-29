@@ -15,7 +15,7 @@ const SK={zakl:['Základní',[['ptsZ','PTS','body na zápas'],['rebZ','REB','dos
 const vyber=(G,o)=>o[0]==='m'?G.filter(g=>g.date.startsWith(o.slice(1))):o.startsWith('last')?G.slice(-o.slice(4)):o.startsWith('first')?G.slice(0,o.slice(5)):G
 function minule(G,C){if(o[0]==='m'){const[r,m]=o.slice(1).split('-');return G.filter(g=>g.date.startsWith(`${r-1}-${m}`))}if(o.startsWith('first'))return G.slice(0,o.slice(5));return srv==='datum'?G.filter(g=>g.date<=C.do):G}
 function kresli(){const L=D[s];if(!L){nacti(`${U.data}tymy/${s}.js`);return}
- document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('nadpis').textContent=`Týmy NBL ${s}`
+ document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('nadpis').textContent=`Týmy NBL ${s}`;vyberTymu(s)
  L.G??=Object.fromEntries(Object.entries(L.tymy).map(([k,t])=>[k,rozbal(L.klice,t.g)]));if(L.srov)L.srov.G??=Object.fromEntries(Object.entries(L.srov.tymy).map(([k,t])=>[k,rozbal(L.srov.klice,t.g)]))
  // tabulka ligy
  const P=poradi(L).map(t=>({...t,n:L.tymy[t.sl]?.n||t.sl})),po=(a,b)=>`${a}–${b}`

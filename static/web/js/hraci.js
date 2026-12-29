@@ -14,7 +14,7 @@ const SK={zakl:['Základní',[['minPerGame','MIN','minuty na zápas','min'],['pt
  clutch:['Clutch time',[['c_z','Z','zápasy, kde v clutch time nastoupil','n'],['c_sek','MIN','odehraný čas v clutch time','cas'],['c_pts','PTS','body','n'],['c_fg','FG','proměněné/vystřelené','mz'],['c_fgP','FG%','úspěšnost střelby z pole','pc'],['c_fg3','3P','proměněné/vystřelené','mz'],['c_fg3P','3P%','úspěšnost trojek','pc'],['c_ft','FT','proměněné/vystřelené','mz'],['c_ftP','FT%','úspěšnost trestných hodů','pc'],['c_reb','REB','doskoky','n'],['c_ast','AST','asistence','n'],['c_tov','TO','ztráty','n',1],['c_pm','+/−','rozdíl skóre s hráčem na hřišti v clutch time','zn']],'c_pts',.33],
  odkud:['Odkud střílí',[['stA','Střely','vystřelené střely z pole','n'],['kosR','U'+N+'koše','podíl střel','pc'],['kosF','FG%','úspěšnost u koše','pc'],['strR','Střední','podíl střel','pc'],['strF','FG%','úspěšnost ze střední vzdálenosti','pc'],['troR','Trojky','podíl střel','pc'],['troF','FG%','úspěšnost trojek','pc'],['uzeR','Vym.'+N+'území','podíl střel','pc'],['scR','2.'+N+'šance','podíl střel','pc'],['ftoR','Ze ztrát','podíl střel, ze ztrát soupeře','pc'],['blR','Zblokované','podíl střel','pc',1]],'stA',0]}
 const MINH=[[0,0,0],[.1,50,5],[.33,100,10],[.66,200,20]],pul=()=>min??SK[sk][3]
-const od=p=>`<a href="${U.hrac(`${s}/${p.slug}`)}">${esc(p.jm)}</a><small class="uz">${esc(p.tym)}</small>`
+const od=p=>`<a href="${U.hrac(`${s}/${p.slug}`)}">${esc(p.jm)}</a><small class="uz">${odkTym(s,p.tym)}</small>`
 function bunky([k,n,t,d,l]){const mz=d==='mz',f=d==='min'?x=>sec(x[k]):mz?x=>x[k+'m']:d==='max'?x=>x.best[k]?.[0]??null:x=>x[k]??null
  const zmena=x=>{if(!x.B||mz||x.B[k]==null||f(x)==null)return null;return d==='min'?sec(x[k])-sec(x.B[k]):+(f(x)-x.B[k]).toFixed(1)}
  const h=x=>{const v=f(x);if(v==null)return'–';if(d==='min')return x[k];if(mz)return`${x[k+'m']}/${x[k+'a']}`;if(d==='S')return x.smeA?`${v}/${x.smeA}`:'0';if(d==='m')return Math.round(v/60);if(d==='n')return v;if(d==='cas')return mmss(v);if(d==='z')return barva(v);if(d==='zn')return`<span class="${tr(v)}">${zn(v)}</span>`
@@ -31,7 +31,7 @@ function kresli(){const L=D[s];if(!L){nacti(`${U.data}hraci-seznam-${s}.js`);ret
  $('filtry').onclick=$('srovnat').onclick=e=>{const d=e.target.dataset;if(d.min)min=+d.min;else if(d.c!=null){srv=d.c;if(!srv)zm=false}else if(d.zm)zm=!zm;else return;kresli()}
  // hledání podle jména najde i hráče pod hranicí odehraných zápasů
  const q=norm($('hledej').value.trim()),R=L.P.filter(p=>(!tym||p.teams.includes(tym))&&(q?norm(p.jm).includes(q):hr?(p.r_on_min||0)>=lim(m):cl?p.c_sek&&p.c_sek>=lim(m)*60:p.gp>=lim(m))).map(p=>({...p,B:S?L.C.h[p.slug]?.[S]:null}))
- const sl=[{n:'Hráč',t:'řadit podle příjmení',k:'pr',f:p=>p.pr+' '+p.jm,h:od,v:1},{n:'Tým',k:'tym',f:p=>p.tym,h:p=>esc(p.tym),l:1,cl:'tymsl'},...(cl?[]:[{n:'Z',t:'odehrané zápasy',k:'gp',f:p=>p.gp,h:p=>p.gp}]),...SK[sk][1].map(bunky)]
+ const sl=[{n:'Hráč',t:'řadit podle příjmení',k:'pr',f:p=>p.pr+' '+p.jm,h:od,v:1},{n:'Tým',k:'tym',f:p=>p.tym,h:p=>odkTym(s,p.tym),l:1,cl:'tymsl'},...(cl?[]:[{n:'Z',t:'odehrané zápasy',k:'gp',f:p=>p.gp,h:p=>p.gp}]),...SK[sk][1].map(bunky)]
  raz??=SK[sk][2];$('nic').hidden=!!R.length;$('stat').hidden=!R.length
  $('obd').textContent=`Hráčů: ${R.length}${R.length<L.P.length?` z${N}${L.P.length}`:''}.${S?` Barevně změna proti sezóně ${C.s}. Bez čísla jsou hráči, kteří tehdy v${N}lize nehráli.`:''}${cl?' '+CLT:''}`
  tabulka($('stat'),sl,R,{raz:sl.findIndex(x=>x.k===raz),dolu,cis:1,cl:'hrl'+(S?' szm':''),po:(r,d)=>{raz=sl[r].k;dolu=d}})}

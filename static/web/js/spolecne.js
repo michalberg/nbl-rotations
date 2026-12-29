@@ -2,6 +2,11 @@
 const U={zapas:i=>`${KOREN}game/${i}.html`,hrac:i=>`${KOREN}player/${i}.html`,tym:i=>`${KOREN}team/${i}.html`,data:`${KOREN}data/web/`}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`)
 const tymJm=s=>s.replace(/\s+/g,' ').trim()
+// odkaz na tým podle celého nebo zkráceného názvu; tým bez vlastní stránky zůstane textem, přestup „A → B“ má odkazy dva
+const odkTym=(s,n)=>String(n??'').split(' → ').map(x=>{const t=TYMY[s]?.find(t=>t[1]===tymJm(x)||t[2]===x);return t?`<a href="${U.tym(`${s}/${t[0]}`)}">${esc(x)}</a>`:esc(x)}).join(' → ')
+// výběr týmu: přejde na jeho stránku a nechá otevřenou stejnou záložku
+function vyberTymu(s,akt=''){const v=$('vtym');v.innerHTML=`<option value="">${akt?'Jiný tým':'Přejít na tým'}</option>`+TYMY[s].filter(t=>t[0]!==akt).map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('')
+ v.onchange=()=>{if(v.value)location.href=U.tym(`${s}/${v.value}`)+(akt?location.hash:'')};window.onpageshow=()=>v.value=''}
 const datum=d=>{const[r,m,n]=d.split('-');return`${+n}.\u00a0${+m}.\u00a0${r}`}
 
 const $=i=>document.getElementById(i),mmss=s=>`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`,
