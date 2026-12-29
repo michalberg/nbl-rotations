@@ -83,6 +83,16 @@
     "stl": 3,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "adam-goga": {
@@ -124,6 +134,9 @@
     "stl": 0,
     "blk": 1
    }
+  ],
+  "seasons": [
+   2016
   ]
  },
  "adam-ivanek": {
@@ -155,7 +168,8 @@
     "2024-10-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "adam-kolar": {
   "id": "96875",
@@ -186,7 +200,8 @@
     "2026-10-03"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "adam-lukes": {
   "id": "92148",
@@ -217,7 +232,8 @@
     "2025-03-26"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "adam-placek": {
   "id": "106430",
@@ -248,7 +264,8 @@
     "2026-10-04"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "adam-weiser": {
   "id": "104981",
@@ -262,7 +279,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "akuel-marko-kot": {
   "id": "145365",
@@ -293,7 +311,8 @@
     "2026-11-08"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ales-jancur": {
   "id": "107939",
@@ -324,7 +343,8 @@
     "2026-04-29"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "alex-lomax": {
   "id": "143171",
@@ -355,7 +375,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "andre-screen": {
   "id": "143170",
@@ -386,7 +407,8 @@
     "2026-09-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "arsen-gevorkyan": {
   "id": "101142",
@@ -400,7 +422,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "asa-williams": {
   "id": "143898",
@@ -431,7 +454,8 @@
     "2026-09-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "benjamin-adler": {
   "id": "109430",
@@ -462,7 +486,8 @@
     "2026-10-25"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "benjamin-pavlik": {
   "id": "137433",
@@ -493,7 +518,8 @@
     "2026-11-21"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "brion-jamar-mclaurin": {
   "id": "143621",
@@ -524,7 +550,8 @@
     "2026-11-21"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "chayce-polynice": {
   "id": "143625",
@@ -555,7 +582,8 @@
     "2026-10-11"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "christian-ashby": {
   "id": "143406",
@@ -586,7 +614,8 @@
     "2026-09-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "christian-hinckson": {
   "id": "143714",
@@ -617,7 +646,8 @@
     "2026-09-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "corey-maurice-thomas": {
   "id": "142997",
@@ -648,7 +678,8 @@
     "2026-09-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "cortesao-joao-eduardo": {
   "id": "125074",
@@ -698,7 +729,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "dalibor-vlk": {
   "id": "87412",
@@ -757,7 +789,8 @@
     "stl": 2,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "damon-edward-nicholas-jr": {
   "id": "144164",
@@ -788,7 +821,8 @@
     "2026-11-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "david-ayotominwa-dixon": {
   "id": "146062",
@@ -829,7 +863,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "david-bohm": {
   "id": "60554",
@@ -879,7 +914,8 @@
     "stl": 1,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "david-motycka": {
   "id": "95992",
@@ -910,7 +946,8 @@
     "2025-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "david-zikla": {
   "id": "54461",
@@ -960,7 +997,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "denis-kudela": {
   "id": "107147",
@@ -991,7 +1029,8 @@
     "2026-10-31"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "dominik-heinzl": {
   "id": "57392",
@@ -1032,7 +1071,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "dominik-thurnwald": {
   "id": "104658",
@@ -1063,7 +1103,8 @@
     "2026-10-28"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "dominik-zak": {
   "id": "82428",
@@ -1094,7 +1135,8 @@
     "2026-09-20"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "drissa-traore": {
   "id": "146080",
@@ -1125,7 +1167,8 @@
     "2026-12-12"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "elijah-kole-tucker": {
   "id": "142814",
@@ -1156,7 +1199,8 @@
     "2026-09-19"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "elijah-morgan": {
   "id": "143622",
@@ -1187,7 +1231,8 @@
     "2026-11-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "elijah-s-muhammad": {
   "id": "145201",
@@ -1218,7 +1263,8 @@
     "2026-10-31"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "erik-howlin": {
   "id": "143172",
@@ -1249,7 +1295,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "erik-timko": {
   "id": "142957",
@@ -1280,7 +1327,8 @@
     "2026-11-07"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ethan-elijah-garita": {
   "id": "143715",
@@ -1311,7 +1359,8 @@
     "2026-09-20"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ethan-maxwell-chargois": {
   "id": "134649",
@@ -1352,7 +1401,8 @@
     "stl": 2,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "eyisi-onyinyechi-brown": {
   "id": "143185",
@@ -1447,7 +1497,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "filip-kabrt": {
   "id": "81007",
@@ -1478,7 +1529,8 @@
     "2025-03-12"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "filip-zbranek": {
   "id": "45868",
@@ -1555,6 +1607,16 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "frantisek-rylich": {
@@ -1596,7 +1658,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "frantisek-suchanek": {
   "id": "102321",
@@ -1637,7 +1700,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "frantisek-vana": {
   "id": "56402",
@@ -1678,6 +1742,9 @@
     "stl": 0,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2016
   ]
  },
  "gabriel-spacek": {
@@ -1709,7 +1776,8 @@
     "2026-10-28"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "grant-lawrence-singleton": {
   "id": "145968",
@@ -1740,7 +1808,8 @@
     "2026-12-05"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "hugo-lejsek": {
   "id": "100185",
@@ -1771,7 +1840,8 @@
     "2026-09-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "immanuel-domonick-bates": {
   "id": "143712",
@@ -1802,7 +1872,8 @@
     "2026-10-24"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "isaac-davidson": {
   "id": "133593",
@@ -1833,7 +1904,8 @@
     "2026-11-21"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "isaiah-moses": {
   "id": "146126",
@@ -1864,7 +1936,8 @@
     "2026-12-19"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jaborri-mcghee": {
   "id": "143626",
@@ -1895,7 +1968,8 @@
     "2026-12-10"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jaden-dewar-edwards": {
   "id": "134157",
@@ -1936,7 +2010,8 @@
     "stl": 3,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jakob-hanzalek": {
   "id": "145171",
@@ -1967,7 +2042,8 @@
     "2026-12-17"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-chaloupka": {
   "id": "107997",
@@ -1998,7 +2074,8 @@
     "2026-04-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-kojzar": {
   "id": "116354",
@@ -2029,7 +2106,8 @@
     "2026-10-16"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-kraval": {
   "id": "108897",
@@ -2060,7 +2138,8 @@
     "2026-09-26"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-kristan": {
   "id": "104451",
@@ -2091,7 +2170,8 @@
     "2026-11-11"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-ourednik": {
   "id": "101739",
@@ -2122,7 +2202,8 @@
     "2026-12-22"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-ptacek": {
   "id": "108517",
@@ -2136,7 +2217,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-sevcik": {
   "id": "100024",
@@ -2167,7 +2249,8 @@
     "2026-10-11"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-sirina": {
   "id": "46769",
@@ -2235,6 +2318,19 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "jakub-slavik": {
@@ -2294,7 +2390,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "jakub-soldan": {
   "id": "99781",
@@ -2335,7 +2432,8 @@
     "stl": 1,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jakub-tuma": {
   "id": "43556",
@@ -2394,7 +2492,8 @@
     "stl": 5,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jakub-urda": {
   "id": "131575",
@@ -2425,7 +2524,8 @@
     "2026-11-07"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jakub-zvolanek": {
   "id": "93252",
@@ -2456,7 +2556,8 @@
     "2026-01-04"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jalen-terence-montgomery": {
   "id": "139494",
@@ -2497,7 +2598,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jamonda-roshawn-bryant": {
   "id": "138831",
@@ -2538,7 +2640,8 @@
     "stl": 2,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jan-jerabek": {
   "id": "103548",
@@ -2569,7 +2672,8 @@
     "2026-11-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jan-karlovsky": {
   "id": "53509",
@@ -2628,7 +2732,8 @@
     "stl": 1,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jan-kopecky": {
   "id": "102157",
@@ -2659,7 +2764,8 @@
     "2026-11-07"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jan-matusik": {
   "id": "107595",
@@ -2700,7 +2806,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "jan-nadherny": {
   "id": "102718",
@@ -2731,7 +2838,8 @@
     "2026-04-11"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jan-sterba": {
   "id": "46976",
@@ -2790,6 +2898,12 @@
     "stl": 0,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "jan-svandrlik": {
@@ -2849,7 +2963,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "jaromir-bohacik": {
   "id": "6205",
@@ -2944,6 +3059,14 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2015,
+   2016
   ]
  },
  "javian-mccollum": {
@@ -2975,7 +3098,8 @@
     "2026-10-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jermaine-ballisager-webb": {
   "id": "142996",
@@ -3016,7 +3140,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "jiri-paidar": {
   "id": "93813",
@@ -3047,7 +3172,8 @@
     "2026-10-16"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jonas-houser": {
   "id": "108883",
@@ -3078,7 +3204,8 @@
     "2026-11-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jonas-sukup": {
   "id": "107586",
@@ -3092,7 +3219,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "jordan-oupoh": {
   "id": "96595",
@@ -3123,7 +3251,8 @@
     "2025-04-05"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "josef-gabriel": {
   "id": "95110",
@@ -3154,7 +3283,8 @@
     "2026-11-11"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "josef-gale": {
   "id": "93836",
@@ -3185,7 +3315,8 @@
     "2026-10-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "josef-potocek": {
   "id": "8286",
@@ -3262,6 +3393,11 @@
     "stl": 0,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2014,
+   2015,
+   2016
   ]
  },
  "josef-svoboda": {
@@ -3312,7 +3448,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "josh-newkirk": {
   "id": "114314",
@@ -3343,7 +3480,8 @@
     "2020-01-18"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "juraj-palenik": {
   "id": "107211",
@@ -3374,7 +3512,8 @@
     "2019-11-02"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "justin-banks": {
   "id": "143405",
@@ -3405,7 +3544,8 @@
     "2026-09-20"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "kamil-svrdlik": {
   "id": "43799",
@@ -3500,6 +3640,14 @@
     "stl": 0,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "kenneth-jamar-doucet": {
@@ -3541,7 +3689,8 @@
     "stl": 2,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "kevin-tyml": {
   "id": "94059",
@@ -3600,7 +3749,8 @@
     "stl": 3,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "kobe-langley": {
   "id": "143624",
@@ -3631,7 +3781,8 @@
     "2026-10-17"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "krystof-kavan": {
   "id": "60151",
@@ -3681,7 +3832,8 @@
     "stl": 1,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "ladislav-pecka": {
   "id": "6140",
@@ -3749,6 +3901,14 @@
     "stl": 0,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2010,
+   2011,
+   2012,
+   2014,
+   2015,
+   2016
   ]
  },
  "lamb-autrey": {
@@ -3808,6 +3968,11 @@
     "stl": 3,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2014,
+   2015,
+   2016
   ]
  },
  "lubos-kovar": {
@@ -3894,7 +4059,8 @@
     "stl": 3,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "lukas-dejmek": {
   "id": "91021",
@@ -3944,7 +4110,8 @@
     "stl": 1,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "lukas-hanzelka": {
   "id": "97655",
@@ -3958,7 +4125,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "lukas-motlik": {
   "id": "110947",
@@ -3972,7 +4140,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "lukas-palyza": {
   "id": "46765",
@@ -4003,7 +4172,18 @@
     "2019-12-07"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": [
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2015,
+   2016
+  ]
  },
  "lukas-pastor": {
   "id": "102644",
@@ -4017,7 +4197,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "lukas-sadovsky": {
   "id": "106996",
@@ -4031,7 +4212,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marco-sinik": {
   "id": "144705",
@@ -4062,7 +4244,8 @@
     "2026-10-10"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marcus-shaver-jr": {
   "id": "129840",
@@ -4093,7 +4276,8 @@
     "2023-12-09"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marek-houska": {
   "id": "101962",
@@ -4124,7 +4308,8 @@
     "2026-10-10"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marek-hranos": {
   "id": "116510",
@@ -4155,7 +4340,8 @@
     "2026-10-24"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marek-pulpan": {
   "id": "88701",
@@ -4186,7 +4372,8 @@
     "2025-04-05"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marek-vyroubal": {
   "id": "50635",
@@ -4236,7 +4423,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "marek-zvolanek": {
   "id": "97912",
@@ -4267,7 +4455,8 @@
     "2024-09-28"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marius-grazulis": {
   "id": "142911",
@@ -4298,7 +4487,8 @@
     "2026-11-18"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "marko-mocinec": {
   "id": "130548",
@@ -4312,7 +4502,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "martez-brown": {
   "id": "143711",
@@ -4343,7 +4534,8 @@
     "2026-11-06"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "martin-cech": {
   "id": "102982",
@@ -4374,7 +4566,8 @@
     "2026-09-26"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "martin-kriz": {
   "id": "8272",
@@ -4460,6 +4653,16 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "martin-kucirek": {
@@ -4491,7 +4694,8 @@
     "2026-12-12"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "martin-roub": {
   "id": "57878",
@@ -4532,6 +4736,10 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2015,
+   2016
   ]
  },
  "martin-svoboda": {
@@ -4573,7 +4781,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "martin-sztolarik": {
   "id": "101572",
@@ -4604,7 +4813,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "matej-burda": {
   "id": "55684",
@@ -4663,7 +4873,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "matej-dana": {
   "id": "80922",
@@ -4713,7 +4924,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "matej-kavas": {
   "id": "146123",
@@ -4744,7 +4956,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "matej-rychtecky": {
   "id": "87533",
@@ -4803,7 +5016,8 @@
     "stl": 3,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "matej-safarik": {
   "id": "88816",
@@ -4853,7 +5067,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "matej-strelba": {
   "id": "100919",
@@ -4884,7 +5099,8 @@
     "2026-10-28"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "matej-svoboda": {
   "id": "40947",
@@ -4943,6 +5159,13 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2011,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "matej-zejdl": {
@@ -4974,7 +5197,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "matyas-jezek": {
   "id": "90791",
@@ -5015,7 +5239,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "matyas-vitek": {
   "id": "101729",
@@ -5046,7 +5271,8 @@
     "2026-11-08"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "matyas-zita": {
   "id": "95249",
@@ -5077,7 +5303,8 @@
     "2026-12-22"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "michael-christmas": {
   "id": "144357",
@@ -5108,7 +5335,8 @@
     "2026-09-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "michael-skoda": {
   "id": "108781",
@@ -5139,7 +5367,8 @@
     "2026-10-25"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "michal-balint": {
   "id": "98055",
@@ -5170,7 +5399,8 @@
     "2026-09-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "michal-grill": {
   "id": "96600",
@@ -5201,7 +5431,8 @@
     "2025-10-29"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "michal-ruzicka": {
   "id": "98372",
@@ -5232,7 +5463,8 @@
     "2026-12-22"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "michal-svoboda": {
   "id": "82770",
@@ -5300,7 +5532,8 @@
     "stl": 1,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "michal-svojanovsky": {
   "id": "81075",
@@ -5341,7 +5574,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "mikulas-cank": {
   "id": "102905",
@@ -5372,7 +5606,8 @@
     "2026-01-28"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "milan-tomas-stranel": {
   "id": "111960",
@@ -5422,7 +5657,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "nana-owusu-anane": {
   "id": "142979",
@@ -5453,7 +5689,8 @@
     "2026-12-03"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "nicholas-shyhime-stampley": {
   "id": "143167",
@@ -5484,7 +5721,8 @@
     "2026-09-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "niels-lane": {
   "id": "143628",
@@ -5515,7 +5753,8 @@
     "2026-09-23"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "oleksandr-belikov": {
   "id": "125306",
@@ -5556,7 +5795,8 @@
     "stl": 2,
     "blk": 2
    }
-  ]
+  ],
+  "seasons": []
  },
  "oliver-zizka": {
   "id": "96723",
@@ -5587,7 +5827,8 @@
     "2026-11-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ondrej-bilek": {
   "id": "98310",
@@ -5618,7 +5859,8 @@
     "2026-11-07"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ondrej-klement": {
   "id": "95844",
@@ -5659,7 +5901,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "ondrej-pospichal": {
   "id": "106158",
@@ -5690,7 +5933,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ondrej-provaznik": {
   "id": "107174",
@@ -5721,7 +5965,8 @@
     "2026-10-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ondrej-siska": {
   "id": "46400",
@@ -5816,6 +6061,12 @@
     "stl": 2,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "ondrej-svec": {
@@ -5875,7 +6126,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "ondrej-vanik": {
   "id": "117592",
@@ -5906,7 +6158,8 @@
     "2026-12-18"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ondrej-vycha": {
   "id": "56552",
@@ -5937,7 +6190,8 @@
     "2026-11-06"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "patrick-samoura": {
   "id": "49436",
@@ -5978,7 +6232,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "patrik-auda": {
   "id": "6564",
@@ -6009,7 +6264,10 @@
     "2026-09-26"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": [
+   2007
+  ]
  },
  "patrik-cesak": {
   "id": "111213",
@@ -6023,7 +6281,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "pauly-paulicap": {
   "id": "142994",
@@ -6054,7 +6313,8 @@
     "2026-12-03"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "pavel-czudek": {
   "id": "98278",
@@ -6085,7 +6345,8 @@
     "2026-09-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "pavel-kastil": {
   "id": "104210",
@@ -6116,7 +6377,8 @@
     "2026-11-14"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "pavel-novak": {
   "id": "89477",
@@ -6147,7 +6409,8 @@
     "2023-12-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "petr-krivanek": {
   "id": "81524",
@@ -6188,7 +6451,8 @@
     "stl": 1,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "petr-krupka": {
   "id": "83398",
@@ -6219,7 +6483,8 @@
     "2025-03-30"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "petr-machac": {
   "id": "87607",
@@ -6250,7 +6515,8 @@
     "2026-04-04"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "petr-safarcik": {
   "id": "8022",
@@ -6309,6 +6575,13 @@
     "stl": 0,
     "blk": 1
    }
+  ],
+  "seasons": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "petr-slechta": {
@@ -6359,6 +6632,12 @@
     "stl": 2,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2012,
+   2013,
+   2014,
+   2015
   ]
  },
  "petr-stovicek": {
@@ -6400,7 +6679,8 @@
     "stl": 0,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "premysl-dubovy": {
   "id": "99052",
@@ -6431,7 +6711,8 @@
     "2026-03-28"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "radek-chaloupka": {
   "id": "105488",
@@ -6445,7 +6726,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "radek-farsky": {
   "id": "56114",
@@ -6495,7 +6777,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "radovan-kouril": {
   "id": "46712",
@@ -6563,6 +6846,11 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2014,
+   2015,
+   2016
   ]
  },
  "radovan-mrazek": {
@@ -6604,7 +6892,8 @@
     "stl": 2,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "rhyjon-blackwell": {
   "id": "143627",
@@ -6635,7 +6924,8 @@
     "2026-12-05"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "robert-lee-bonham": {
   "id": "138828",
@@ -6676,7 +6966,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "roman-vejrazka": {
   "id": "110494",
@@ -6707,7 +6998,8 @@
     "2026-12-10"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ronaldo-segu": {
   "id": "142980",
@@ -6738,7 +7030,8 @@
     "2026-11-21"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "ryan-everett-moffatt": {
   "id": "138830",
@@ -6779,7 +7072,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "samuel-macht": {
   "id": "99865",
@@ -6820,7 +7114,8 @@
     "stl": 1,
     "blk": 1
    }
-  ]
+  ],
+  "seasons": []
  },
  "samuel-wangle": {
   "id": "98829",
@@ -6861,7 +7156,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "sidney-wilson": {
   "id": "143698",
@@ -6892,7 +7188,8 @@
     "2026-09-19"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "simon-pursl": {
   "id": "49615",
@@ -6987,7 +7284,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "simon-svoboda": {
   "id": "96369",
@@ -7037,7 +7335,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "tadeas-slowiak": {
   "id": "91228",
@@ -7068,7 +7367,8 @@
     "2025-05-02"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "teodor-kacirek": {
   "id": "98619",
@@ -7099,7 +7399,8 @@
     "2026-12-13"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "thomas-stanko": {
   "id": "128393",
@@ -7130,7 +7431,8 @@
     "2026-12-10"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "tomas-dvorak": {
   "id": "88708",
@@ -7161,7 +7463,8 @@
     "2026-01-10"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "tomas-houzar": {
   "id": "91562",
@@ -7192,7 +7495,8 @@
     "2025-05-26"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "tomas-kyzlink": {
   "id": "6085",
@@ -7223,7 +7527,11 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": [
+   2009,
+   2011
+  ]
  },
  "tomas-merta": {
   "id": "60091",
@@ -7264,7 +7572,8 @@
     "stl": 2,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "tomas-mlcoch": {
   "id": "107114",
@@ -7278,7 +7587,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "tomas-palas": {
   "id": "88880",
@@ -7319,7 +7629,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "tomas-pomikalek": {
   "id": "46904",
@@ -7387,6 +7698,19 @@
     "stl": 0,
     "blk": 1
    }
+  ],
+  "seasons": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "tomas-rybarik": {
@@ -7418,7 +7742,8 @@
     "2025-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "tomas-vyoral": {
   "id": "6726",
@@ -7513,6 +7838,16 @@
     "stl": 0,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "travis-harper-ii": {
@@ -7544,7 +7879,8 @@
     "2026-12-03"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "troy-thomas-d-amico": {
   "id": "143189",
@@ -7575,7 +7911,8 @@
     "2026-11-18"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "vaclav-honomichl": {
   "id": "52824",
@@ -7606,7 +7943,13 @@
     "2013-02-20"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": [
+   2010,
+   2011,
+   2012,
+   2013
+  ]
  },
  "viktor-ivanek": {
   "id": "96013",
@@ -7656,7 +7999,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "viktor-pulpan": {
   "id": "54098",
@@ -7742,6 +8086,12 @@
     "stl": 1,
     "blk": 0
    }
+  ],
+  "seasons": [
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "vojtech-adam-domiter": {
@@ -7756,7 +8106,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "vojtech-gronsky": {
   "id": "106046",
@@ -7787,7 +8138,8 @@
     "2026-11-01"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "vojtech-hornicky": {
   "id": "110825",
@@ -7801,7 +8153,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "vojtech-hruban": {
   "id": "46519",
@@ -7896,6 +8249,19 @@
     "stl": 0,
     "blk": 1
    }
+  ],
+  "seasons": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016
   ]
  },
  "vojtech-sykora": {
@@ -7927,7 +8293,8 @@
     "2023-10-24"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "vojtech-synacek": {
   "id": "106604",
@@ -7977,7 +8344,8 @@
     "stl": 0,
     "blk": 0
    }
-  ]
+  ],
+  "seasons": []
  },
  "vojtech-vaclav-melsa": {
   "id": "110240",
@@ -7991,7 +8359,8 @@
   "stl": 0,
   "blk": 0,
   "max": {},
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "xavier-johnson": {
   "id": "143632",
@@ -8022,7 +8391,8 @@
     "2026-11-15"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "xavion-brown": {
   "id": "143407",
@@ -8053,7 +8423,8 @@
     "2026-09-26"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "zaccharie-mortant": {
   "id": "142914",
@@ -8084,7 +8455,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "zachary-court-smith": {
   "id": "146127",
@@ -8115,7 +8487,8 @@
     "2026-12-27"
    ]
   },
-  "gaps": []
+  "gaps": [],
+  "seasons": []
  },
  "zed-jackson-key": {
   "id": "138829",
@@ -8156,6 +8529,7 @@
     "stl": 1,
     "blk": 3
    }
-  ]
+  ],
+  "seasons": []
  }
 }

@@ -28,7 +28,7 @@ RECORDS = {"Body": "pts", "Doskoky celkem": "reb", "Asistence": "ast", "3B body"
 
 
 def load_careers() -> dict:
-    """player_key -> {id, name, games, pts, reb, ast, fg3m, stl, blk, max: {stat: [value, date]}, official_games,
+    """player_key -> {id, name, seasons, games, pts, reb, ast, fg3m, stl, blk, max: {stat: [value, date]}, official_games,
     gaps: [{date, pts, ...}] games since 2017/18 missing in LiveStats}"""
     return json.loads(CAREERS_JSON.read_text()) if CAREERS_JSON.exists() else {}
 
@@ -74,6 +74,7 @@ def fetch_career(player_id: str) -> dict:
         if int(year) < FIRST_YEAR and "bará" not in label.lower():
             phases.setdefault(int(year), []).append(phase)
     seasons = next(t for t in _tables(page) if t and t[0][:3] == ["Sezona", "Tým", "Zápasy"])
+    career["seasons"] = sorted(phases)
     for year, ids in phases.items():
         found = False
         for phase in sorted(set(ids)):

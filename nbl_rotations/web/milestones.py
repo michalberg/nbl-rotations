@@ -23,6 +23,13 @@ def _pred(O,z,K):
         p=[round(sum(c(e,k) for e in letos)/len(letos),1) if letos else 0 for k in SOUCTY],m=[max([rek(k)]+[c(e,k) for _,e in H]) for k in MAXIMA])
 
 
+def _sezony(O,K):
+    """Počet sezón, ve kterých hráč v lize nastoupil"""
+    S={int(x['s'][:4]) for x in O if any(not e.get('dnp') for e in x['hry'])}
+    if K: S|={*K['seasons'],*(int(g['date'][:4])-(g['date'][5:7]<'08') for g in K['gaps'])}
+    return len(S)
+
+
 def zapis(Z,vse):
     """Z: odehrané zápasy, vse: profily hráčů. Pro každý letošní zápas i zápas z rozpisu vznikne data/web/milniky/{id}.js"""
     s=max(z['s'] for z in Z);osoby={};kariery=load_careers()
@@ -40,9 +47,9 @@ def zapis(Z,vse):
                 if any(e['i']==z['i'] and e['t']==n for e in x['hry']) if z['i'] in znam else drive and drive[-1]['t']==n and any(e['i'] in posl for e in drive):
                     P.append(dict(t=t+1,jm=x['jm'],id=x['id'],**_pred(O,z,K)))
         (d/f"{z['i']}.js").write_text('milniky('+json.dumps(P,ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8');zapsane.add(z['i'])
-    # stav po posledním zápase pro záložku Milníky v žebříčcích, jen hráči, kteří za tým v poslední době byli v zápise
+    # stav po posledním zápase pro záložku Milníky v žebříčcích a Zkušenosti u týmu, jen hráči, kteří za tým v poslední době byli v zápise
     posl={n:{y['i'] for y in sorted((y for y in letos if n in(y['a'],y['b'])),key=lambda y:(y['d'],y['i']))[-POSLEDNICH:]} for z in letos for n in(z['a'],z['b'])}
-    P=[dict(k=mesto(x['hry'][-1]['t']),jm=x['jm'],id=x['id'],**_pred(O,dict(d='9999',i='',s=s),K)) for x,O,K in osoby if any(e['i'] in posl[x['hry'][-1]['t']] for e in x['hry'])]
+    P=[dict(k=mesto(x['hry'][-1]['t']),jm=x['jm'],id=x['id'],sz=_sezony(O,K),sec=round(sum(e['sec'] for e in x['hry'] if not e.get('dnp') and e['t']==x['hry'][-1]['t'])),**_pred(O,dict(d='9999',i='',s=s),K)) for x,O,K in osoby if any(e['i'] in posl[x['hry'][-1]['t']] for e in x['hry'])]
     (d/'liga.js').write_text('milniky('+json.dumps(dict(s=s,h=P),ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8');zapsane.add('liga')
     for f in d.glob('*.js'):
         if f.stem not in zapsane: f.unlink()
