@@ -568,3 +568,6 @@ body:not(.data) :is(#ladit,#zprava,.ovl2 [data-panel]){display:none!important}
 .nadp .vzap select{color:var(--ink);border-color:color-mix(in srgb,var(--liga) 40%,#fff);min-height:42px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%236000bf' stroke-width='1.8'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")}
 @media(max-width:600px){.sk2.sk2:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}.nadd{font-size:18px}.nadp .vzap{flex:1 0 100%}.nadp .vzap select{width:100%}}
 @media(max-width:600px){:is(#skup,.sk2).sk2:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+.vedle{display:flex;gap:12px;align-items:flex-start}.vedle>section:first-child{flex:1}.sloup>.cel{margin:0}#stat>.dva>.sloup>section{width:auto}
+@media(max-width:600px){.vedle{flex-direction:column;gap:20px}.vedle>section{width:100%}}
+@media(min-width:601px) and (max-width:1165px){#stat>.dva>.sloup:last-child{flex-direction:row;flex-wrap:wrap;align-items:flex-start}#stat .sloup>.cel{width:100%}}
