@@ -29,7 +29,7 @@ def stranka(stranka,sez,Z,znam,prestav):
         A=konst(pl,'ASSIST_PAIRS_DATA');hr=lambda x:[zn(f"{x['season']}/{x['slug']}"),j(x['name']),mesto(x['team']),x['ast'],x['pts'],x.get('ast2') or 0,x.get('ast3') or 0]
         # nejlepší výkony v jednom zápase, stejná pravidla jako na dnešní stránce, deset jmen
         zaz={k:[] for k in VYK};td=[]
-        for slug,p in merge_transfers(load_season_log(D,s)['players']).items():
+        for slug,p in merge_transfers(load_season_log(s)['players']).items():
             for g in p['games']:
                 if g.get('isDNP'): continue
                 n=lambda k:g.get(k) or 0;kdo=[zn(f'{s}/{slug}'),j(p['firstName']+' '+p['familyName']),mesto(g.get('team') or p['team']),g['game_id']]
@@ -62,4 +62,4 @@ def stranka(stranka,sez,Z,znam,prestav):
     stranka('leaderboard/index.html',f'Žebříčky NBL {sez[0]}','zebricky','Nejlepší hráči ligy, nejlepší výkony, rekordy zápasů a milníky.',f'<div class="titul"><h1 id="nadpis">Žebříčky NBL {sez[0]}</h1><div class="sezona" role="group" aria-label="Sezóna">{"".join(f"<button data-s={s}>{s}</button>" for s in sez)}</div></div>',
       f'<main data-zal="hr" class="hracstr tymstr srovstr zebstr"><div class="zal" id="zal" role="tablist">{zal}</div><div class="volba" id="skup" role="group" aria-label="Skupina statistik"></div><div class="filtry" id="volby"></div><p class="obd" id="popis"></p><div class="dva" id="obsah"></div>'
       '<details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in vy)+'</dl></details></main>',
-      f'<script>const SEZ={json.dumps(sez)},CIS={json.dumps(CIS+["dunk"])},VYK={json.dumps(VYK,ensure_ascii=False)}</script><script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/zebricky.js"></script>')
+      f'<script>const SEZ={json.dumps(sez)},CIS={json.dumps(CIS+["dunk"])},VYK={json.dumps(VYK,ensure_ascii=False)}</script><script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/milniky.js"></script><script src="js/zebricky.js"></script>')

@@ -20,7 +20,7 @@ PRAGUE = ZoneInfo("Europe/Prague")
 SCHEDULE_JSON = Path(__file__).parent.parent / "schedule.json"
 ATTEMPTS = 3
 GAMES_JSON = Path(__file__).parent.parent / "games.json"
-GAME_DATA_DIR = Path(__file__).parent.parent / "docs" / "data"
+GAME_DATA_DIR = Path(__file__).parent.parent / "docs" / "data" / "web" / "zapasy"
 # How long to keep asking LiveStats for the rest of a game that broke off
 RETRY_WINDOW = timedelta(days=14)
 
@@ -125,12 +125,11 @@ def find_repaired_games(games: list[dict]) -> list[dict]:
     oldest = (datetime.now(PRAGUE) - RETRY_WINDOW).date().isoformat()
     repaired = []
     for g in games:
-        path = GAME_DATA_DIR / f"{g['game_id']}.json"
+        path = GAME_DATA_DIR / f"{g['game_id']}.js"
         if g["date"] < oldest or not path.exists():
             continue
-        with open(path) as f:
-            if "incomplete" not in json.load(f):
-                continue
+        if '"incomplete":' not in path.read_text(encoding="utf-8"):
+            continue
         if is_complete(fetch_game(g["game_id"])):
             repaired.append(g)
     return repaired

@@ -15,6 +15,7 @@ from .clutch import compute_clutch
 from .ratings import PlayerRating
 from .lineups import aggregate_season_lineups, compute_season_onoff
 from .compare import PreviousSeason, previous_season
+from .stats import season_log_path
 
 PROJECT_DIR = Path(__file__).parent.parent
 TEMPLATES_DIR = PROJECT_DIR / "templates"
@@ -23,17 +24,22 @@ TEMPLATES_DIR = PROJECT_DIR / "templates"
 # the games have their own pages, but count into no statistics or standings
 NON_LEAGUE_GAMES = {"2842864", "2842865"}
 
+
+def is_league_game(meta: dict) -> bool:
+    """False for relegation games against second-league teams (baráž)."""
+    return meta["game_id"] not in NON_LEAGUE_GAMES and "bar\u00e1\u017e" not in meta.get("phase", "").lower()
+
+
 # Aggregated pages rendered here are only an input for the web package, which builds docs/.
-# build/data is a link to docs/data, where the JSON data of all seasons stay.
 DOCS_DIR = PROJECT_DIR / "build"
 
 
 def prepare_build_dir() -> None:
-    """Create build/ with the link to docs/data."""
-    DOCS_DIR.mkdir(exist_ok=True)
+    """Create build/data for the intermediate JSON files."""
     data = DOCS_DIR / "data"
-    if not data.is_symlink():
-        data.symlink_to("../docs/data", target_is_directory=True)
+    if data.is_symlink():  # used to point to docs/data
+        data.unlink()
+    data.mkdir(parents=True, exist_ok=True)
 
 
 _LAYUP_SUBTYPES = frozenset({
@@ -714,7 +720,7 @@ def _build_assist_pairs(game: "GameData") -> list[dict]:
 
 def _has_comparison(season: str) -> bool:
     """Whether the season before is available, i.e. the comparison page exists."""
-    return (DOCS_DIR / "data" / f"season_log_{previous_season(season)}.json").exists()
+    return season_log_path(previous_season(season)).exists()
 
 
 def _template_env() -> Environment:
@@ -743,6 +749,20 @@ PLAYER_ALIASES = {
     "samuel-clarence-wangle": "samuel-wangle",
     "jaden-bryce-dewar": "jaden-dewar-edwards",
     "zachary-kurt-smith": "zachary-court-smith",
+    "benjamin-philipp-adler": "benjamin-adler",
+    "devante-rashad-keith-wallace": "devante-wallace",
+    "harold-ridgeway": "harold-stephen-ridgeway",
+    "jon-chrostopher-fulller": "jon-christopher-fulller",
+    "joshua-treadwell": "josh-treadwell",
+    "kj-doucet": "kenneth-jamar-doucet",
+    "luca-zaharijevic": "luka-zaharijevic",
+    "marek-tausig": "marek-taussig",
+    "martin-hrabovsky": "marian-hrabovsky",
+    "owen-patrick-mc-glashan": "owen-patrick-mcglashan",
+    "pedja-stamenkovic": "peda-stamenkovic",
+    "sean-o-brien": "sean-obrien",
+    "teodor-dlugos": "theodor-dlugos",
+    "walter-philmore-williams-iii": "walter-philmore-williams",
 }
 
 
@@ -861,7 +881,7 @@ def _compute_season_stats(games: list[dict]) -> tuple[dict, dict]:
 
 
 def save_game_data(games_data: list[dict]) -> None:
-    """Write the JSON data of the given games to docs/data."""
+    """Write the JSON data of the given games to build/data."""
     prepare_build_dir()
     for game_json in games_data:
         with open(DOCS_DIR / "data" / f"{game_json['gameId']}.json", "w") as f:
@@ -1029,7 +1049,7 @@ def generate_player_pages(all_games_data: list[dict], incomplete: list[dict] = (
             player_last_team_lookup[pk] = pi_tmp["games"][-1]["teamName"]
 
     last_date = max((g.get("date", "") for g in all_games_data), default="")
-    previous = PreviousSeason(_date_to_season(last_date), last_date, DOCS_DIR)
+    previous = PreviousSeason(_date_to_season(last_date), last_date)
 
     count = 0
     for player_key, pi in players_index.items():
@@ -1510,7 +1530,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
     from .stats import load_season_log, merge_transfers, compute_player_season_stats, compute_team_season_stats
 
     base = docs_path or DOCS_DIR
-    log = load_season_log(base, season)
+    log = load_season_log(season)
 
     if not log["players"] and not log["teams"]:
         print("  No season log data yet.")
@@ -1543,7 +1563,7 @@ def generate_stats_pages(season: str, docs_path: Path | None = None):
         out_dir = base / "stats" / season
         out_dir.mkdir(parents=True, exist_ok=True)
         last_date = max((m["date"] for m in log["game_meta"].values()), default="")
-        previous = PreviousSeason(season, last_date, base)
+        previous = PreviousSeason(season, last_date)
 
         player_stats = [
             compute_player_season_stats(slug, pdata)
@@ -1784,7 +1804,7 @@ def generate_leaderboard_pages(season: str, docs_path: Path | None = None):
     from .stats import load_season_log, merge_transfers, compute_player_season_stats, compute_team_season_stats
 
     base = docs_path or DOCS_DIR
-    log = load_season_log(base, season)
+    log = load_season_log(season)
 
     if not log["players"] and not log["teams"]:
         print("  No season log data for leaderboards.")
@@ -2157,9 +2177,9 @@ def generate_comparison_page(season: str, docs_path: Path | None = None):
     from .stats import load_season_log, merge_transfers
 
     base = docs_path or DOCS_DIR
-    log = load_season_log(base, season)
+    log = load_season_log(season)
     last_date = max((m["date"] for m in log["game_meta"].values()), default="")
-    previous = PreviousSeason(season, last_date, base)
+    previous = PreviousSeason(season, last_date)
     if not previous:
         print(f"  No season before {season}, comparison page skipped.")
         return
@@ -2182,7 +2202,7 @@ def generate_milestones_page(season: str, docs_path: Path | None = None):
     base = docs_path or DOCS_DIR
     env = _template_env()
 
-    log_path = base / "data" / f"season_log_{season}.json"
+    log_path = season_log_path(season)
     if not log_path.exists():
         print("  No season log found for milestones page.")
         return
@@ -2276,7 +2296,7 @@ def generate_top_performances_page(season: str, docs_path: Path | None = None):
     base = docs_path or DOCS_DIR
     env = _template_env()
 
-    log_path = base / "data" / f"season_log_{season}.json"
+    log_path = season_log_path(season)
     if not log_path.exists():
         print("  No season log found for top performances page.")
         return

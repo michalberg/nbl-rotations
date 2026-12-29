@@ -46,7 +46,8 @@ function zestihli(array $d): array
     foreach (['1', '2'] as $t) {
         $hraci = [];
         foreach ($d['tm'][$t]['pl'] ?? [] as $n => $p) {
-            $hraci[$n] = [$p['scoreboardName'] ?? $p['name'] ?? '', (string) ($p['shirtNumber'] ?? ''), (int) ($p['starter'] ?? 0)];
+            $hraci[$n] = [$p['scoreboardName'] ?? $p['name'] ?? '', (string) ($p['shirtNumber'] ?? ''), (int) ($p['starter'] ?? 0),
+                           trim(($p['firstName'] ?? '') . ' ' . ($p['familyName'] ?? ''))];
         }
         $tymy[] = ['n' => trim(preg_replace('/\s+/u', ' ', $d['tm'][$t]['name'])), 'k' => $d['tm'][$t]['code'] ?? '', 'h' => (object) $hraci];
     }

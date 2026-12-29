@@ -3,7 +3,9 @@
 import json
 from pathlib import Path
 
-SEASON_LOG_PATH = "data/season_log_{season}.json"
+# Kept in the repository: the season comparison needs the log of the season before
+SEASON_LOG_PATH = Path(__file__).parent.parent / "data"
+SEASON_LOG_NAME = "season_log_{season}.json"
 
 _PLAYER_STAT_KEYS = [
     "pts", "reb", "oreb", "dreb", "ast", "stl", "blk",
@@ -22,21 +24,34 @@ def empty_season_log() -> dict:
     return {"processed_games": [], "game_meta": {}, "players": {}, "teams": {}}
 
 
-def load_season_log(docs_path: Path, season: str) -> dict:
+def season_log_path(season: str) -> Path:
+    return SEASON_LOG_PATH / SEASON_LOG_NAME.format(season=season)
+
+
+def load_season_log(season: str) -> dict:
     """Load season_log_{season}.json, or return empty structure if it doesn't exist."""
-    path = docs_path / SEASON_LOG_PATH.format(season=season)
+    path = season_log_path(season)
     if path.exists():
         with open(path) as f:
             return json.load(f)
     return empty_season_log()
 
 
-def save_season_log(log: dict, docs_path: Path, season: str) -> None:
-    """Save season_log_{season}.json to docs/data/."""
-    path = docs_path / SEASON_LOG_PATH.format(season=season)
+def save_season_log(log: dict, season: str) -> None:
+    """Save season_log_{season}.json to data/."""
+    path = season_log_path(season)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(log, f)
+    # Written at once, other processes wait for the file to appear
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(log))
+    tmp.replace(path)
+
+
+def prune_season_logs(keep: list[str]) -> None:
+    """Drop logs of seasons nothing will be compared with any more."""
+    for path in SEASON_LOG_PATH.glob("season_log_*.json"):
+        if path.stem.removeprefix("season_log_") not in keep:
+            path.unlink()
 
 
 def _sum_team_stats(players: list[dict]) -> dict:

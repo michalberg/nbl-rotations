@@ -1,0 +1,8161 @@
+{
+ "adam-ciz": {
+  "id": "45871",
+  "name": "Adam Číž",
+  "official_games": 599,
+  "games": 285,
+  "pts": 2487,
+  "reb": 778,
+  "ast": 962,
+  "fg3m": 305,
+  "stl": 279,
+  "blk": 29,
+  "max": {
+   "fg3m": [
+    9,
+    "2022-04-15"
+   ],
+   "reb": [
+    12,
+    "2022-02-16"
+   ],
+   "pts": [
+    43,
+    "2021-02-06"
+   ],
+   "ast": [
+    17,
+    "2021-01-30"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 18,
+    "reb": 5,
+    "ast": 3,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 12,
+    "reb": 2,
+    "ast": 9,
+    "fg3m": 1,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2019-04-10",
+    "pts": 11,
+    "reb": 4,
+    "ast": 4,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 8,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 22,
+    "reb": 4,
+    "ast": 5,
+    "fg3m": 3,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2023-04-15",
+    "pts": 31,
+    "reb": 7,
+    "ast": 4,
+    "fg3m": 7,
+    "stl": 3,
+    "blk": 0
+   }
+  ]
+ },
+ "adam-goga": {
+  "id": "8996",
+  "name": "Adam Goga",
+  "official_games": 362,
+  "games": 25,
+  "pts": 46,
+  "reb": 29,
+  "ast": 18,
+  "fg3m": 5,
+  "stl": 8,
+  "blk": 4,
+  "max": {
+   "fg3m": [
+    7,
+    "2024-01-06"
+   ],
+   "reb": [
+    8,
+    "2026-12-03"
+   ],
+   "pts": [
+    31,
+    "2024-01-06"
+   ],
+   "ast": [
+    10,
+    "2023-12-09"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-20",
+    "pts": 3,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "adam-ivanek": {
+  "id": "96012",
+  "name": "Adam Ivánek",
+  "official_games": 42,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-12-14"
+   ],
+   "reb": [
+    5,
+    "2026-10-28"
+   ],
+   "pts": [
+    6,
+    "2026-12-19"
+   ],
+   "ast": [
+    1,
+    "2024-10-27"
+   ]
+  },
+  "gaps": []
+ },
+ "adam-kolar": {
+  "id": "96875",
+  "name": "Adam Kolář",
+  "official_games": 21,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-10-03"
+   ],
+   "reb": [
+    3,
+    "2024-10-19"
+   ],
+   "pts": [
+    8,
+    "2026-10-03"
+   ],
+   "ast": [
+    2,
+    "2026-10-03"
+   ]
+  },
+  "gaps": []
+ },
+ "adam-lukes": {
+  "id": "92148",
+  "name": "Adam Lukeš",
+  "official_games": 148,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-05-22"
+   ],
+   "reb": [
+    7,
+    "2025-03-22"
+   ],
+   "pts": [
+    22,
+    "2026-05-05"
+   ],
+   "ast": [
+    4,
+    "2025-03-26"
+   ]
+  },
+  "gaps": []
+ },
+ "adam-placek": {
+  "id": "106430",
+  "name": "Adam Plaček",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-30"
+   ],
+   "reb": [
+    1,
+    "2026-09-19"
+   ],
+   "pts": [
+    2,
+    "2026-09-19"
+   ],
+   "ast": [
+    1,
+    "2026-10-04"
+   ]
+  },
+  "gaps": []
+ },
+ "adam-weiser": {
+  "id": "104981",
+  "name": "Adam Weiser",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "akuel-marko-kot": {
+  "id": "145365",
+  "name": "Akuel Marko Kot",
+  "official_games": 5,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-11-04"
+   ],
+   "reb": [
+    5,
+    "2026-11-08"
+   ],
+   "pts": [
+    14,
+    "2026-11-21"
+   ],
+   "ast": [
+    3,
+    "2026-11-08"
+   ]
+  },
+  "gaps": []
+ },
+ "ales-jancur": {
+  "id": "107939",
+  "name": "Aleš Jancur",
+  "official_games": 14,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-09-23"
+   ],
+   "reb": [
+    2,
+    "2026-10-03"
+   ],
+   "pts": [
+    3,
+    "2026-11-21"
+   ],
+   "ast": [
+    1,
+    "2026-04-29"
+   ]
+  },
+  "gaps": []
+ },
+ "alex-lomax": {
+  "id": "143171",
+  "name": "Alex Lomax",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-11-14"
+   ],
+   "reb": [
+    8,
+    "2026-12-19"
+   ],
+   "pts": [
+    25,
+    "2026-12-14"
+   ],
+   "ast": [
+    9,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "andre-screen": {
+  "id": "143170",
+  "name": "Andre Screen",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-10-03"
+   ],
+   "reb": [
+    15,
+    "2026-12-19"
+   ],
+   "pts": [
+    26,
+    "2026-09-23"
+   ],
+   "ast": [
+    4,
+    "2026-09-30"
+   ]
+  },
+  "gaps": []
+ },
+ "arsen-gevorkyan": {
+  "id": "101142",
+  "name": "Arsen Gevorkyan",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "asa-williams": {
+  "id": "143898",
+  "name": "Asa Williams",
+  "official_games": 7,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-09-27"
+   ],
+   "reb": [
+    6,
+    "2026-09-20"
+   ],
+   "pts": [
+    23,
+    "2026-09-27"
+   ],
+   "ast": [
+    5,
+    "2026-09-23"
+   ]
+  },
+  "gaps": []
+ },
+ "benjamin-adler": {
+  "id": "109430",
+  "name": "Benjamin Philipp Adler",
+  "official_games": 4,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-11-01"
+   ],
+   "reb": [
+    1,
+    "2026-09-23"
+   ],
+   "pts": [
+    0,
+    "2026-10-25"
+   ],
+   "ast": [
+    0,
+    "2026-10-25"
+   ]
+  },
+  "gaps": []
+ },
+ "benjamin-pavlik": {
+  "id": "137433",
+  "name": "Benjamín Pavlík",
+  "official_games": 1,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-11-21"
+   ],
+   "reb": [
+    0,
+    "2026-11-21"
+   ],
+   "pts": [
+    0,
+    "2026-11-21"
+   ],
+   "ast": [
+    1,
+    "2026-11-21"
+   ]
+  },
+  "gaps": []
+ },
+ "brion-jamar-mclaurin": {
+  "id": "143621",
+  "name": "Brion Jamar McLaurin",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-11-14"
+   ],
+   "reb": [
+    13,
+    "2026-12-05"
+   ],
+   "pts": [
+    19,
+    "2026-12-19"
+   ],
+   "ast": [
+    5,
+    "2026-11-21"
+   ]
+  },
+  "gaps": []
+ },
+ "chayce-polynice": {
+  "id": "143625",
+  "name": "Chayce Polynice",
+  "official_games": 17,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-10-11"
+   ],
+   "reb": [
+    11,
+    "2026-09-20"
+   ],
+   "pts": [
+    18,
+    "2026-09-23"
+   ],
+   "ast": [
+    3,
+    "2026-10-11"
+   ]
+  },
+  "gaps": []
+ },
+ "christian-ashby": {
+  "id": "143406",
+  "name": "Christian Ashby",
+  "official_games": 18,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-09-20"
+   ],
+   "reb": [
+    5,
+    "2026-11-21"
+   ],
+   "pts": [
+    21,
+    "2026-12-05"
+   ],
+   "ast": [
+    3,
+    "2026-09-23"
+   ]
+  },
+  "gaps": []
+ },
+ "christian-hinckson": {
+  "id": "143714",
+  "name": "Christian Hinckson",
+  "official_games": 5,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-09-20"
+   ],
+   "reb": [
+    4,
+    "2026-09-20"
+   ],
+   "pts": [
+    10,
+    "2026-09-20"
+   ],
+   "ast": [
+    2,
+    "2026-09-30"
+   ]
+  },
+  "gaps": []
+ },
+ "corey-maurice-thomas": {
+  "id": "142997",
+  "name": "Corey Maurice Thomas",
+  "official_games": 7,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-09-23"
+   ],
+   "reb": [
+    9,
+    "2026-09-23"
+   ],
+   "pts": [
+    11,
+    "2026-09-26"
+   ],
+   "ast": [
+    5,
+    "2026-09-23"
+   ]
+  },
+  "gaps": []
+ },
+ "cortesao-joao-eduardo": {
+  "id": "125074",
+  "name": "Cortesao Joao Eduardo",
+  "official_games": 82,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-12-20"
+   ],
+   "reb": [
+    10,
+    "2025-11-15"
+   ],
+   "pts": [
+    17,
+    "2026-09-30"
+   ],
+   "ast": [
+    4,
+    "2024-11-30"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 0,
+    "reb": 8,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 1
+   },
+   {
+    "date": "2026-02-14",
+    "pts": 2,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "dalibor-vlk": {
+  "id": "87412",
+  "name": "Dalibor Vlk",
+  "official_games": 213,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2023-11-04"
+   ],
+   "reb": [
+    11,
+    "2025-11-06"
+   ],
+   "pts": [
+    26,
+    "2024-12-18"
+   ],
+   "ast": [
+    4,
+    "2023-12-09"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2023-04-15",
+    "pts": 7,
+    "reb": 3,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 4,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2026-02-14",
+    "pts": 10,
+    "reb": 7,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "damon-edward-nicholas-jr": {
+  "id": "144164",
+  "name": "Damon Edward Nicholas JR",
+  "official_games": 17,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-12-05"
+   ],
+   "reb": [
+    16,
+    "2026-11-18"
+   ],
+   "pts": [
+    23,
+    "2026-12-27"
+   ],
+   "ast": [
+    6,
+    "2026-11-14"
+   ]
+  },
+  "gaps": []
+ },
+ "david-ayotominwa-dixon": {
+  "id": "146062",
+  "name": "David Ayotominwa Dixon",
+  "official_games": 5,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-12-05"
+   ],
+   "reb": [
+    8,
+    "2026-12-18"
+   ],
+   "pts": [
+    11,
+    "2026-12-12"
+   ],
+   "ast": [
+    1,
+    "2026-12-12"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-12-27",
+    "pts": 4,
+    "reb": 7,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "david-bohm": {
+  "id": "60554",
+  "name": "David Böhm",
+  "official_games": 114,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2022-12-17"
+   ],
+   "reb": [
+    16,
+    "2022-10-15"
+   ],
+   "pts": [
+    30,
+    "2026-01-10"
+   ],
+   "ast": [
+    6,
+    "2026-01-14"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2023-04-15",
+    "pts": 13,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 1
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 17,
+    "reb": 6,
+    "ast": 4,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "david-motycka": {
+  "id": "95992",
+  "name": "David Motyčka",
+  "official_games": 44,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-10-01"
+   ],
+   "reb": [
+    5,
+    "2026-10-31"
+   ],
+   "pts": [
+    14,
+    "2025-10-01"
+   ],
+   "ast": [
+    1,
+    "2025-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "david-zikla": {
+  "id": "54461",
+  "name": "David Žikla",
+  "official_games": 297,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2020-09-16"
+   ],
+   "reb": [
+    12,
+    "2021-03-27"
+   ],
+   "pts": [
+    21,
+    "2020-12-05"
+   ],
+   "ast": [
+    3,
+    "2020-10-10"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-11-03",
+    "pts": 4,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2019-02-06",
+    "pts": 0,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "denis-kudela": {
+  "id": "107147",
+  "name": "Denis Kudela",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-10-31"
+   ],
+   "reb": [
+    0,
+    "2026-10-28"
+   ],
+   "pts": [
+    0,
+    "2026-10-31"
+   ],
+   "ast": [
+    0,
+    "2026-10-31"
+   ]
+  },
+  "gaps": []
+ },
+ "dominik-heinzl": {
+  "id": "57392",
+  "name": "Dominik Heinzl",
+  "official_games": 262,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-04-24"
+   ],
+   "reb": [
+    11,
+    "2020-12-12"
+   ],
+   "pts": [
+    27,
+    "2022-12-28"
+   ],
+   "ast": [
+    6,
+    "2023-12-16"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2022-10-15",
+    "pts": 2,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "dominik-thurnwald": {
+  "id": "104658",
+  "name": "Dominik Thurnwald",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-11-14"
+   ],
+   "reb": [
+    3,
+    "2026-10-28"
+   ],
+   "pts": [
+    11,
+    "2026-12-18"
+   ],
+   "ast": [
+    1,
+    "2026-10-28"
+   ]
+  },
+  "gaps": []
+ },
+ "dominik-zak": {
+  "id": "82428",
+  "name": "Dominik Žák",
+  "official_games": 181,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-01-11"
+   ],
+   "reb": [
+    12,
+    "2024-01-13"
+   ],
+   "pts": [
+    17,
+    "2022-04-02"
+   ],
+   "ast": [
+    4,
+    "2026-09-20"
+   ]
+  },
+  "gaps": []
+ },
+ "drissa-traore": {
+  "id": "146080",
+  "name": "Drissa Traore",
+  "official_games": 4,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-12-12"
+   ],
+   "reb": [
+    11,
+    "2026-12-17"
+   ],
+   "pts": [
+    15,
+    "2026-12-27"
+   ],
+   "ast": [
+    4,
+    "2026-12-12"
+   ]
+  },
+  "gaps": []
+ },
+ "elijah-kole-tucker": {
+  "id": "142814",
+  "name": "Elijah Kole Tucker",
+  "official_games": 17,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-12-05"
+   ],
+   "reb": [
+    7,
+    "2026-12-07"
+   ],
+   "pts": [
+    21,
+    "2026-10-03"
+   ],
+   "ast": [
+    3,
+    "2026-09-19"
+   ]
+  },
+  "gaps": []
+ },
+ "elijah-morgan": {
+  "id": "143622",
+  "name": "Elijah Morgan",
+  "official_games": 18,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-09-20"
+   ],
+   "reb": [
+    9,
+    "2026-11-18"
+   ],
+   "pts": [
+    25,
+    "2026-09-23"
+   ],
+   "ast": [
+    7,
+    "2026-11-14"
+   ]
+  },
+  "gaps": []
+ },
+ "elijah-s-muhammad": {
+  "id": "145201",
+  "name": "Elijah S Muhammad",
+  "official_games": 12,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-10-25"
+   ],
+   "reb": [
+    10,
+    "2026-12-18"
+   ],
+   "pts": [
+    17,
+    "2026-11-06"
+   ],
+   "ast": [
+    1,
+    "2026-10-31"
+   ]
+  },
+  "gaps": []
+ },
+ "erik-howlin": {
+  "id": "143172",
+  "name": "Erik Howlin",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-12-05"
+   ],
+   "reb": [
+    7,
+    "2026-11-18"
+   ],
+   "pts": [
+    24,
+    "2026-12-22"
+   ],
+   "ast": [
+    5,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "erik-timko": {
+  "id": "142957",
+  "name": "Erik Timko",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-09-17"
+   ],
+   "reb": [
+    8,
+    "2026-11-04"
+   ],
+   "pts": [
+    28,
+    "2026-11-21"
+   ],
+   "ast": [
+    7,
+    "2026-11-07"
+   ]
+  },
+  "gaps": []
+ },
+ "ethan-elijah-garita": {
+  "id": "143715",
+  "name": "Ethan Elijah Garita",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-20"
+   ],
+   "reb": [
+    13,
+    "2026-10-24"
+   ],
+   "pts": [
+    21,
+    "2026-09-20"
+   ],
+   "ast": [
+    4,
+    "2026-09-20"
+   ]
+  },
+  "gaps": []
+ },
+ "ethan-maxwell-chargois": {
+  "id": "134649",
+  "name": "Ethan Maxwell Chargois",
+  "official_games": 70,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2025-01-25"
+   ],
+   "reb": [
+    15,
+    "2024-09-28"
+   ],
+   "pts": [
+    25,
+    "2025-01-25"
+   ],
+   "ast": [
+    8,
+    "2024-10-09"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-12-27",
+    "pts": 21,
+    "reb": 7,
+    "ast": 2,
+    "fg3m": 3,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "eyisi-onyinyechi-brown": {
+  "id": "143185",
+  "name": "Onyinyechi Brown Eyisi",
+  "official_games": 7,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-17"
+   ],
+   "reb": [
+    7,
+    "2026-09-23"
+   ],
+   "pts": [
+    12,
+    "2026-09-17"
+   ],
+   "ast": [
+    1,
+    "2026-09-30"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-09-17",
+    "pts": 12,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-09-23",
+    "pts": 5,
+    "reb": 7,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-09-27",
+    "pts": 1,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-09-30",
+    "pts": 0,
+    "reb": 5,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-10-03",
+    "pts": 6,
+    "reb": 7,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 4,
+    "blk": 0
+   },
+   {
+    "date": "2026-10-11",
+    "pts": 9,
+    "reb": 7,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-10-16",
+    "pts": 5,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "filip-kabrt": {
+  "id": "81007",
+  "name": "Filip Kábrt",
+  "official_games": 138,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2025-12-07"
+   ],
+   "reb": [
+    10,
+    "2025-01-18"
+   ],
+   "pts": [
+    18,
+    "2026-10-11"
+   ],
+   "ast": [
+    4,
+    "2025-03-12"
+   ]
+  },
+  "gaps": []
+ },
+ "filip-zbranek": {
+  "id": "45868",
+  "name": "Filip Zbránek",
+  "official_games": 593,
+  "games": 271,
+  "pts": 1589,
+  "reb": 486,
+  "ast": 227,
+  "fg3m": 222,
+  "stl": 169,
+  "blk": 18,
+  "max": {
+   "fg3m": [
+    6,
+    "2015-01-17"
+   ],
+   "reb": [
+    10,
+    "2023-05-03"
+   ],
+   "pts": [
+    26,
+    "2014-03-08"
+   ],
+   "ast": [
+    7,
+    "2025-03-26"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-20",
+    "pts": 7,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 3,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-11-03",
+    "pts": 24,
+    "reb": 5,
+    "ast": 0,
+    "fg3m": 4,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 12,
+    "reb": 8,
+    "ast": 0,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 3,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "frantisek-rylich": {
+  "id": "60453",
+  "name": "František Rylich",
+  "official_games": 268,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2025-12-03"
+   ],
+   "reb": [
+    7,
+    "2023-04-23"
+   ],
+   "pts": [
+    22,
+    "2025-12-03"
+   ],
+   "ast": [
+    6,
+    "2023-12-16"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-01-25",
+    "pts": 8,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "frantisek-suchanek": {
+  "id": "102321",
+  "name": "František Suchánek",
+  "official_games": 57,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-11-08"
+   ],
+   "reb": [
+    7,
+    "2026-01-10"
+   ],
+   "pts": [
+    12,
+    "2026-11-08"
+   ],
+   "ast": [
+    2,
+    "2025-10-19"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-03-16",
+    "pts": 3,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "frantisek-vana": {
+  "id": "56402",
+  "name": "František Váňa",
+  "official_games": 281,
+  "games": 7,
+  "pts": 28,
+  "reb": 11,
+  "ast": 8,
+  "fg3m": 6,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    9,
+    "2019-01-09"
+   ],
+   "reb": [
+    12,
+    "2019-01-19"
+   ],
+   "pts": [
+    31,
+    "2019-01-09"
+   ],
+   "ast": [
+    7,
+    "2026-11-06"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "gabriel-spacek": {
+  "id": "107468",
+  "name": "Gabriel Špaček",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-27"
+   ],
+   "reb": [
+    0,
+    "2026-09-23"
+   ],
+   "pts": [
+    0,
+    "2026-12-19"
+   ],
+   "ast": [
+    1,
+    "2026-10-28"
+   ]
+  },
+  "gaps": []
+ },
+ "grant-lawrence-singleton": {
+  "id": "145968",
+  "name": "Grant Lawrence Singleton",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-12-05"
+   ],
+   "reb": [
+    5,
+    "2026-12-05"
+   ],
+   "pts": [
+    12,
+    "2026-12-05"
+   ],
+   "ast": [
+    7,
+    "2026-12-05"
+   ]
+  },
+  "gaps": []
+ },
+ "hugo-lejsek": {
+  "id": "100185",
+  "name": "Hugo Lejsek",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-19"
+   ],
+   "reb": [
+    1,
+    "2026-09-23"
+   ],
+   "pts": [
+    2,
+    "2026-09-23"
+   ],
+   "ast": [
+    1,
+    "2026-09-23"
+   ]
+  },
+  "gaps": []
+ },
+ "immanuel-domonick-bates": {
+  "id": "143712",
+  "name": "Immanuel Domonick Bates",
+  "official_games": 15,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-20"
+   ],
+   "reb": [
+    8,
+    "2026-10-04"
+   ],
+   "pts": [
+    11,
+    "2026-10-11"
+   ],
+   "ast": [
+    1,
+    "2026-10-24"
+   ]
+  },
+  "gaps": []
+ },
+ "isaac-davidson": {
+  "id": "133593",
+  "name": "Isaac Davidson",
+  "official_games": 83,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2025-05-19"
+   ],
+   "reb": [
+    8,
+    "2024-11-30"
+   ],
+   "pts": [
+    26,
+    "2025-01-05"
+   ],
+   "ast": [
+    5,
+    "2026-11-21"
+   ]
+  },
+  "gaps": []
+ },
+ "isaiah-moses": {
+  "id": "146126",
+  "name": "Isaiah Moses",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-12-19"
+   ],
+   "reb": [
+    2,
+    "2026-12-19"
+   ],
+   "pts": [
+    14,
+    "2026-12-27"
+   ],
+   "ast": [
+    3,
+    "2026-12-19"
+   ]
+  },
+  "gaps": []
+ },
+ "jaborri-mcghee": {
+  "id": "143626",
+  "name": "Jaborri McGhee",
+  "official_games": 18,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-10-11"
+   ],
+   "reb": [
+    10,
+    "2026-09-20"
+   ],
+   "pts": [
+    29,
+    "2026-09-23"
+   ],
+   "ast": [
+    8,
+    "2026-12-10"
+   ]
+  },
+  "gaps": []
+ },
+ "jaden-dewar-edwards": {
+  "id": "134157",
+  "name": "Jaden Bryce Dewar",
+  "official_games": 96,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2026-11-21"
+   ],
+   "reb": [
+    17,
+    "2026-04-11"
+   ],
+   "pts": [
+    32,
+    "2025-02-08"
+   ],
+   "ast": [
+    3,
+    "2025-03-26"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-12-27",
+    "pts": 7,
+    "reb": 7,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 3,
+    "blk": 0
+   }
+  ]
+ },
+ "jakob-hanzalek": {
+  "id": "145171",
+  "name": "Jakob Hanzálek",
+  "official_games": 11,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-10-24"
+   ],
+   "reb": [
+    7,
+    "2026-12-07"
+   ],
+   "pts": [
+    12,
+    "2026-11-04"
+   ],
+   "ast": [
+    2,
+    "2026-12-17"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-chaloupka": {
+  "id": "107997",
+  "name": "Jakub Chaloupka",
+  "official_games": 4,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-02-17"
+   ],
+   "reb": [
+    1,
+    "2026-01-31"
+   ],
+   "pts": [
+    2,
+    "2026-11-15"
+   ],
+   "ast": [
+    0,
+    "2026-04-23"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-kojzar": {
+  "id": "116354",
+  "name": "Jakub Kojzar",
+  "official_games": 43,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-10-31"
+   ],
+   "reb": [
+    15,
+    "2026-09-27"
+   ],
+   "pts": [
+    9,
+    "2026-10-31"
+   ],
+   "ast": [
+    3,
+    "2026-10-16"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-kraval": {
+  "id": "108897",
+  "name": "Jakub Kraval",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-26"
+   ],
+   "reb": [
+    0,
+    "2026-09-26"
+   ],
+   "pts": [
+    0,
+    "2026-09-26"
+   ],
+   "ast": [
+    0,
+    "2026-09-26"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-kristan": {
+  "id": "104451",
+  "name": "Jakub Křišťan",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-11-11"
+   ],
+   "reb": [
+    8,
+    "2026-10-24"
+   ],
+   "pts": [
+    10,
+    "2026-11-14"
+   ],
+   "ast": [
+    4,
+    "2026-11-11"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-ourednik": {
+  "id": "101739",
+  "name": "Jakub Ouředník",
+  "official_games": 7,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-11-22"
+   ],
+   "reb": [
+    2,
+    "2026-09-23"
+   ],
+   "pts": [
+    5,
+    "2026-09-23"
+   ],
+   "ast": [
+    0,
+    "2026-12-22"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-ptacek": {
+  "id": "108517",
+  "name": "Jakub Ptáček",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "jakub-sevcik": {
+  "id": "100024",
+  "name": "Jakub Ševčík",
+  "official_games": 6,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-05"
+   ],
+   "reb": [
+    3,
+    "2026-10-11"
+   ],
+   "pts": [
+    2,
+    "2026-09-23"
+   ],
+   "ast": [
+    2,
+    "2026-10-11"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-sirina": {
+  "id": "46769",
+  "name": "Jakub Šiřina",
+  "official_games": 774,
+  "games": 391,
+  "pts": 4391,
+  "reb": 1020,
+  "ast": 1642,
+  "fg3m": 493,
+  "stl": 669,
+  "blk": 28,
+  "max": {
+   "fg3m": [
+    8,
+    "2021-02-03"
+   ],
+   "reb": [
+    9,
+    "2022-05-06"
+   ],
+   "pts": [
+    37,
+    "2020-12-09"
+   ],
+   "ast": [
+    16,
+    "2023-10-11"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-20",
+    "pts": 21,
+    "reb": 7,
+    "ast": 4,
+    "fg3m": 3,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 9,
+    "reb": 4,
+    "ast": 7,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 9,
+    "reb": 4,
+    "ast": 5,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 10,
+    "reb": 2,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "jakub-slavik": {
+  "id": "58835",
+  "name": "Jakub Slavík",
+  "official_games": 352,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2024-02-28"
+   ],
+   "reb": [
+    14,
+    "2021-01-22"
+   ],
+   "pts": [
+    25,
+    "2026-03-14"
+   ],
+   "ast": [
+    6,
+    "2024-04-22"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-11-03",
+    "pts": 8,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 2,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 4,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "jakub-soldan": {
+  "id": "99781",
+  "name": "Jakub Soldán",
+  "official_games": 38,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2025-10-25"
+   ],
+   "reb": [
+    5,
+    "2025-11-22"
+   ],
+   "pts": [
+    12,
+    "2025-11-22"
+   ],
+   "ast": [
+    3,
+    "2025-11-06"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 5,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "jakub-tuma": {
+  "id": "43556",
+  "name": "Jakub Tůma",
+  "official_games": 383,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2022-04-21"
+   ],
+   "reb": [
+    6,
+    "2018-04-25"
+   ],
+   "pts": [
+    23,
+    "2019-04-21"
+   ],
+   "ast": [
+    9,
+    "2022-05-24"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-12-11",
+    "pts": 11,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 3,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 8,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 17,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 5,
+    "stl": 5,
+    "blk": 0
+   }
+  ]
+ },
+ "jakub-urda": {
+  "id": "131575",
+  "name": "Jakub Urda",
+  "official_games": 7,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-09-19"
+   ],
+   "reb": [
+    2,
+    "2026-09-19"
+   ],
+   "pts": [
+    3,
+    "2026-09-19"
+   ],
+   "ast": [
+    0,
+    "2026-11-07"
+   ]
+  },
+  "gaps": []
+ },
+ "jakub-zvolanek": {
+  "id": "93252",
+  "name": "Jakub Zvolánek",
+  "official_games": 49,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-02-01"
+   ],
+   "reb": [
+    6,
+    "2026-11-08"
+   ],
+   "pts": [
+    15,
+    "2025-11-23"
+   ],
+   "ast": [
+    4,
+    "2026-01-04"
+   ]
+  },
+  "gaps": []
+ },
+ "jalen-terence-montgomery": {
+  "id": "139494",
+  "name": "Jalen Terence Montgomery",
+  "official_games": 43,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2025-12-20"
+   ],
+   "reb": [
+    8,
+    "2026-12-07"
+   ],
+   "pts": [
+    25,
+    "2026-03-21"
+   ],
+   "ast": [
+    11,
+    "2025-12-20"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-02-14",
+    "pts": 8,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "jamonda-roshawn-bryant": {
+  "id": "138831",
+  "name": "Jamonda Roshawn Bryant",
+  "official_games": 72,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    7,
+    "2026-01-31"
+   ],
+   "reb": [
+    12,
+    "2026-02-18"
+   ],
+   "pts": [
+    43,
+    "2026-01-31"
+   ],
+   "ast": [
+    8,
+    "2025-12-30"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 20,
+    "reb": 2,
+    "ast": 3,
+    "fg3m": 3,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "jan-jerabek": {
+  "id": "103548",
+  "name": "Jan Jeřábek",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-11-14"
+   ],
+   "reb": [
+    4,
+    "2026-11-14"
+   ],
+   "pts": [
+    4,
+    "2026-11-14"
+   ],
+   "ast": [
+    2,
+    "2026-11-14"
+   ]
+  },
+  "gaps": []
+ },
+ "jan-karlovsky": {
+  "id": "53509",
+  "name": "Jan Karlovský",
+  "official_games": 268,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2024-10-20"
+   ],
+   "reb": [
+    12,
+    "2025-01-05"
+   ],
+   "pts": [
+    33,
+    "2024-12-27"
+   ],
+   "ast": [
+    10,
+    "2026-10-17"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-03",
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 9,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 16,
+    "reb": 7,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "jan-kopecky": {
+  "id": "102157",
+  "name": "Jan Kopecký",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-11-04"
+   ],
+   "reb": [
+    2,
+    "2026-11-07"
+   ],
+   "pts": [
+    6,
+    "2026-11-04"
+   ],
+   "ast": [
+    5,
+    "2026-11-07"
+   ]
+  },
+  "gaps": []
+ },
+ "jan-matusik": {
+  "id": "107595",
+  "name": "Jan Matušík",
+  "official_games": 62,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-03-26"
+   ],
+   "reb": [
+    6,
+    "2026-04-11"
+   ],
+   "pts": [
+    19,
+    "2026-04-11"
+   ],
+   "ast": [
+    3,
+    "2026-03-05"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 12,
+    "reb": 3,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "jan-nadherny": {
+  "id": "102718",
+  "name": "Jan Nádherný",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-04-11"
+   ],
+   "reb": [
+    1,
+    "2026-04-11"
+   ],
+   "pts": [
+    0,
+    "2026-11-11"
+   ],
+   "ast": [
+    0,
+    "2026-04-11"
+   ]
+  },
+  "gaps": []
+ },
+ "jan-sterba": {
+  "id": "46976",
+  "name": "Jan Štěrba",
+  "official_games": 489,
+  "games": 112,
+  "pts": 314,
+  "reb": 229,
+  "ast": 39,
+  "fg3m": 55,
+  "stl": 28,
+  "blk": 21,
+  "max": {
+   "fg3m": [
+    6,
+    "2018-03-17"
+   ],
+   "reb": [
+    16,
+    "2020-12-16"
+   ],
+   "pts": [
+    24,
+    "2020-12-05"
+   ],
+   "ast": [
+    7,
+    "2022-02-12"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-12-11",
+    "pts": 7,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 8,
+    "reb": 3,
+    "ast": 3,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 2,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "jan-svandrlik": {
+  "id": "6028",
+  "name": "Jan Švandrlík",
+  "official_games": 362,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2021-02-06"
+   ],
+   "reb": [
+    13,
+    "2020-12-12"
+   ],
+   "pts": [
+    23,
+    "2021-02-06"
+   ],
+   "ast": [
+    5,
+    "2026-03-14"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-11-03",
+    "pts": 22,
+    "reb": 5,
+    "ast": 2,
+    "fg3m": 6,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 2,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 0,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "jaromir-bohacik": {
+  "id": "6205",
+  "name": "Jaromír Bohačík",
+  "official_games": 484,
+  "games": 244,
+  "pts": 2379,
+  "reb": 911,
+  "ast": 427,
+  "fg3m": 253,
+  "stl": 215,
+  "blk": 44,
+  "max": {
+   "fg3m": [
+    6,
+    "2018-04-13"
+   ],
+   "reb": [
+    13,
+    "2017-03-01"
+   ],
+   "pts": [
+    33,
+    "2017-02-20"
+   ],
+   "ast": [
+    9,
+    "2026-11-04"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 8,
+    "reb": 1,
+    "ast": 4,
+    "fg3m": 0,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2017-12-11",
+    "pts": 14,
+    "reb": 2,
+    "ast": 4,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-03",
+    "pts": 13,
+    "reb": 5,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 4,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 8,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-05-05",
+    "pts": 14,
+    "reb": 5,
+    "ast": 3,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 1,
+    "reb": 2,
+    "ast": 4,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "javian-mccollum": {
+  "id": "142978",
+  "name": "Javian McCollum",
+  "official_games": 15,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-10-30"
+   ],
+   "reb": [
+    4,
+    "2026-09-23"
+   ],
+   "pts": [
+    28,
+    "2026-11-15"
+   ],
+   "ast": [
+    9,
+    "2026-10-30"
+   ]
+  },
+  "gaps": []
+ },
+ "jermaine-ballisager-webb": {
+  "id": "142996",
+  "name": "Jermaine Ballisager Webb",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-11-04"
+   ],
+   "reb": [
+    18,
+    "2026-09-19"
+   ],
+   "pts": [
+    32,
+    "2026-11-14"
+   ],
+   "ast": [
+    4,
+    "2026-11-21"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-12-27",
+    "pts": 20,
+    "reb": 9,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "jiri-paidar": {
+  "id": "93813",
+  "name": "Jiří Paidar",
+  "official_games": 17,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-09-30"
+   ],
+   "reb": [
+    5,
+    "2026-12-22"
+   ],
+   "pts": [
+    15,
+    "2026-09-30"
+   ],
+   "ast": [
+    5,
+    "2026-10-16"
+   ]
+  },
+  "gaps": []
+ },
+ "jonas-houser": {
+  "id": "108883",
+  "name": "Jonáš Houser",
+  "official_games": 1,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-11-14"
+   ],
+   "reb": [
+    0,
+    "2026-11-14"
+   ],
+   "pts": [
+    0,
+    "2026-11-14"
+   ],
+   "ast": [
+    0,
+    "2026-11-14"
+   ]
+  },
+  "gaps": []
+ },
+ "jonas-sukup": {
+  "id": "107586",
+  "name": "Jonáš Sukup",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "jordan-oupoh": {
+  "id": "96595",
+  "name": "Jordan Oupoh",
+  "official_games": 66,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2025-10-30"
+   ],
+   "reb": [
+    4,
+    "2026-10-11"
+   ],
+   "pts": [
+    9,
+    "2026-04-11"
+   ],
+   "ast": [
+    2,
+    "2025-04-05"
+   ]
+  },
+  "gaps": []
+ },
+ "josef-gabriel": {
+  "id": "95110",
+  "name": "Josef Gabriel",
+  "official_games": 55,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-11-11"
+   ],
+   "reb": [
+    5,
+    "2026-11-04"
+   ],
+   "pts": [
+    14,
+    "2026-11-07"
+   ],
+   "ast": [
+    3,
+    "2026-11-11"
+   ]
+  },
+  "gaps": []
+ },
+ "josef-gale": {
+  "id": "93836",
+  "name": "Josef Gale",
+  "official_games": 6,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-30"
+   ],
+   "reb": [
+    1,
+    "2026-10-11"
+   ],
+   "pts": [
+    0,
+    "2026-09-23"
+   ],
+   "ast": [
+    0,
+    "2026-10-14"
+   ]
+  },
+  "gaps": []
+ },
+ "josef-potocek": {
+  "id": "8286",
+  "name": "Josef Potoček",
+  "official_games": 421,
+  "games": 60,
+  "pts": 161,
+  "reb": 38,
+  "ast": 12,
+  "fg3m": 33,
+  "stl": 12,
+  "blk": 2,
+  "max": {
+   "fg3m": [
+    8,
+    "2025-02-06"
+   ],
+   "reb": [
+    8,
+    "2023-03-03"
+   ],
+   "pts": [
+    25,
+    "2025-02-06"
+   ],
+   "ast": [
+    4,
+    "2019-03-27"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-05",
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-10-16",
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 12,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2019-03-15",
+    "pts": 0,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "josef-svoboda": {
+  "id": "94297",
+  "name": "Josef Svoboda",
+  "official_games": 113,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2026-03-29"
+   ],
+   "reb": [
+    6,
+    "2026-12-27"
+   ],
+   "pts": [
+    30,
+    "2026-11-15"
+   ],
+   "ast": [
+    8,
+    "2026-05-01"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-01-25",
+    "pts": 14,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 3,
+    "reb": 3,
+    "ast": 4,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "josh-newkirk": {
+  "id": "114314",
+  "name": "Josh Newkirk",
+  "official_games": 27,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2020-01-18"
+   ],
+   "reb": [
+    9,
+    "2019-11-20"
+   ],
+   "pts": [
+    34,
+    "2019-12-14"
+   ],
+   "ast": [
+    8,
+    "2020-01-18"
+   ]
+  },
+  "gaps": []
+ },
+ "juraj-palenik": {
+  "id": "107211",
+  "name": "Juraj Páleník",
+  "official_games": 125,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2022-12-03"
+   ],
+   "reb": [
+    7,
+    "2026-11-06"
+   ],
+   "pts": [
+    24,
+    "2026-11-06"
+   ],
+   "ast": [
+    5,
+    "2019-11-02"
+   ]
+  },
+  "gaps": []
+ },
+ "justin-banks": {
+  "id": "143405",
+  "name": "Justin Banks",
+  "official_games": 18,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-09-23"
+   ],
+   "reb": [
+    14,
+    "2026-10-10"
+   ],
+   "pts": [
+    27,
+    "2026-09-30"
+   ],
+   "ast": [
+    5,
+    "2026-09-20"
+   ]
+  },
+  "gaps": []
+ },
+ "kamil-svrdlik": {
+  "id": "43799",
+  "name": "Kamil Švrdlík",
+  "official_games": 657,
+  "games": 262,
+  "pts": 2757,
+  "reb": 1300,
+  "ast": 232,
+  "fg3m": 7,
+  "stl": 140,
+  "blk": 178,
+  "max": {
+   "fg3m": [
+    3,
+    "2020-12-05"
+   ],
+   "reb": [
+    16,
+    "2013-05-26"
+   ],
+   "pts": [
+    34,
+    "2025-03-19"
+   ],
+   "ast": [
+    5,
+    "2013-10-30"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-05",
+    "pts": 12,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-10-16",
+    "pts": 10,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 15,
+    "reb": 5,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2019-03-15",
+    "pts": 18,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 2
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 6,
+    "reb": 5,
+    "ast": 3,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 5,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 6,
+    "reb": 6,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "kenneth-jamar-doucet": {
+  "id": "143633",
+  "name": "Kenneth Jamar Doucet",
+  "official_games": 17,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-10-03"
+   ],
+   "reb": [
+    11,
+    "2026-12-22"
+   ],
+   "pts": [
+    36,
+    "2026-10-03"
+   ],
+   "ast": [
+    5,
+    "2026-10-10"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-10-18",
+    "pts": 7,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 2,
+    "blk": 1
+   }
+  ]
+ },
+ "kevin-tyml": {
+  "id": "94059",
+  "name": "Kevin Týml",
+  "official_games": 186,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    7,
+    "2026-01-28"
+   ],
+   "reb": [
+    9,
+    "2025-12-20"
+   ],
+   "pts": [
+    30,
+    "2026-03-19"
+   ],
+   "ast": [
+    8,
+    "2025-11-23"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2022-10-15",
+    "pts": 0,
+    "reb": 0,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 4,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 3,
+    "blk": 1
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 14,
+    "reb": 3,
+    "ast": 6,
+    "fg3m": 3,
+    "stl": 3,
+    "blk": 0
+   }
+  ]
+ },
+ "kobe-langley": {
+  "id": "143624",
+  "name": "Kobe Langley",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-12-27"
+   ],
+   "reb": [
+    7,
+    "2026-12-17"
+   ],
+   "pts": [
+    17,
+    "2026-11-15"
+   ],
+   "ast": [
+    8,
+    "2026-10-17"
+   ]
+  },
+  "gaps": []
+ },
+ "krystof-kavan": {
+  "id": "60151",
+  "name": "Kryštof Kavan",
+  "official_games": 107,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-04-05"
+   ],
+   "reb": [
+    9,
+    "2026-12-27"
+   ],
+   "pts": [
+    21,
+    "2025-04-05"
+   ],
+   "ast": [
+    7,
+    "2026-02-14"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-03-16",
+    "pts": 5,
+    "reb": 5,
+    "ast": 5,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 1
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 5,
+    "reb": 9,
+    "ast": 6,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "ladislav-pecka": {
+  "id": "6140",
+  "name": "Ladislav Pecka",
+  "official_games": 633,
+  "games": 237,
+  "pts": 2606,
+  "reb": 1569,
+  "ast": 217,
+  "fg3m": 34,
+  "stl": 188,
+  "blk": 103,
+  "max": {
+   "fg3m": [
+    5,
+    "2021-01-16"
+   ],
+   "reb": [
+    20,
+    "2019-11-20"
+   ],
+   "pts": [
+    42,
+    "2016-09-28"
+   ],
+   "ast": [
+    9,
+    "2025-04-05"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-05",
+    "pts": 13,
+    "reb": 10,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 5,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 26,
+    "reb": 8,
+    "ast": 1,
+    "fg3m": 3,
+    "stl": 2,
+    "blk": 1
+   },
+   {
+    "date": "2019-02-06",
+    "pts": 12,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2019-04-10",
+    "pts": 11,
+    "reb": 10,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "lamb-autrey": {
+  "id": "102025",
+  "name": "Lamb Autrey",
+  "official_games": 420,
+  "games": 114,
+  "pts": 1718,
+  "reb": 765,
+  "ast": 481,
+  "fg3m": 106,
+  "stl": 194,
+  "blk": 29,
+  "max": {
+   "fg3m": [
+    7,
+    "2020-12-29"
+   ],
+   "reb": [
+    15,
+    "2018-11-24"
+   ],
+   "pts": [
+    35,
+    "2014-10-15"
+   ],
+   "ast": [
+    13,
+    "2016-04-02"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-11-03",
+    "pts": 17,
+    "reb": 8,
+    "ast": 7,
+    "fg3m": 3,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2019-02-06",
+    "pts": 19,
+    "reb": 5,
+    "ast": 5,
+    "fg3m": 1,
+    "stl": 3,
+    "blk": 0
+   },
+   {
+    "date": "2019-03-15",
+    "pts": 19,
+    "reb": 3,
+    "ast": 5,
+    "fg3m": 1,
+    "stl": 3,
+    "blk": 0
+   }
+  ]
+ },
+ "lubos-kovar": {
+  "id": "58546",
+  "name": "Luboš Kovář",
+  "official_games": 392,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2024-11-16"
+   ],
+   "reb": [
+    14,
+    "2022-03-23"
+   ],
+   "pts": [
+    24,
+    "2024-10-30"
+   ],
+   "ast": [
+    5,
+    "2018-10-13"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 0,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-11-11",
+    "pts": 8,
+    "reb": 5,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 2
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2019-04-10",
+    "pts": 15,
+    "reb": 12,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 2
+   },
+   {
+    "date": "2022-05-04",
+    "pts": 8,
+    "reb": 8,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 6,
+    "reb": 2,
+    "ast": 3,
+    "fg3m": 2,
+    "stl": 3,
+    "blk": 1
+   }
+  ]
+ },
+ "lukas-dejmek": {
+  "id": "91021",
+  "name": "Lukáš Dejmek",
+  "official_games": 25,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-09-23"
+   ],
+   "reb": [
+    3,
+    "2025-11-22"
+   ],
+   "pts": [
+    6,
+    "2026-09-23"
+   ],
+   "ast": [
+    3,
+    "2025-11-22"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-02-14",
+    "pts": 6,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 1
+   }
+  ]
+ },
+ "lukas-hanzelka": {
+  "id": "97655",
+  "name": "Lukáš Hanzelka",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "lukas-motlik": {
+  "id": "110947",
+  "name": "Lukáš Motlík",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "lukas-palyza": {
+  "id": "46765",
+  "name": "Lukáš Palyza",
+  "official_games": 563,
+  "games": 305,
+  "pts": 3079,
+  "reb": 878,
+  "ast": 336,
+  "fg3m": 496,
+  "stl": 194,
+  "blk": 38,
+  "max": {
+   "fg3m": [
+    7,
+    "2009-10-03"
+   ],
+   "reb": [
+    12,
+    "2019-11-02"
+   ],
+   "pts": [
+    36,
+    "2019-01-19"
+   ],
+   "ast": [
+    8,
+    "2019-12-07"
+   ]
+  },
+  "gaps": []
+ },
+ "lukas-pastor": {
+  "id": "102644",
+  "name": "Lukáš Pastor",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "lukas-sadovsky": {
+  "id": "106996",
+  "name": "Lukáš Sádovský",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "marco-sinik": {
+  "id": "144705",
+  "name": "Marco Šinik",
+  "official_games": 5,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-10-10"
+   ],
+   "reb": [
+    5,
+    "2026-10-25"
+   ],
+   "pts": [
+    29,
+    "2026-10-10"
+   ],
+   "ast": [
+    7,
+    "2026-10-10"
+   ]
+  },
+  "gaps": []
+ },
+ "marcus-shaver-jr": {
+  "id": "129840",
+  "name": "Marcus Shaver Jr.",
+  "official_games": 18,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2023-12-02"
+   ],
+   "reb": [
+    10,
+    "2023-10-14"
+   ],
+   "pts": [
+    27,
+    "2023-10-21"
+   ],
+   "ast": [
+    7,
+    "2023-12-09"
+   ]
+  },
+  "gaps": []
+ },
+ "marek-houska": {
+  "id": "101962",
+  "name": "Marek Houška",
+  "official_games": 39,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-03-05"
+   ],
+   "reb": [
+    14,
+    "2026-11-07"
+   ],
+   "pts": [
+    25,
+    "2026-10-10"
+   ],
+   "ast": [
+    8,
+    "2026-10-10"
+   ]
+  },
+  "gaps": []
+ },
+ "marek-hranos": {
+  "id": "116510",
+  "name": "Marek Hranoš",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-10-24"
+   ],
+   "reb": [
+    0,
+    "2026-10-24"
+   ],
+   "pts": [
+    0,
+    "2026-10-24"
+   ],
+   "ast": [
+    0,
+    "2026-10-24"
+   ]
+  },
+  "gaps": []
+ },
+ "marek-pulpan": {
+  "id": "88701",
+  "name": "Marek Půlpán",
+  "official_games": 45,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2023-10-07"
+   ],
+   "reb": [
+    6,
+    "2026-10-14"
+   ],
+   "pts": [
+    4,
+    "2026-10-24"
+   ],
+   "ast": [
+    3,
+    "2025-04-05"
+   ]
+  },
+  "gaps": []
+ },
+ "marek-vyroubal": {
+  "id": "50635",
+  "name": "Marek Vyroubal",
+  "official_games": 233,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2024-01-06"
+   ],
+   "reb": [
+    11,
+    "2021-12-29"
+   ],
+   "pts": [
+    25,
+    "2024-01-06"
+   ],
+   "ast": [
+    11,
+    "2020-12-09"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2023-04-15",
+    "pts": 3,
+    "reb": 0,
+    "ast": 3,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "marek-zvolanek": {
+  "id": "97912",
+  "name": "Marek Zvolánek",
+  "official_games": 27,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2025-04-28"
+   ],
+   "reb": [
+    5,
+    "2025-04-28"
+   ],
+   "pts": [
+    11,
+    "2025-04-28"
+   ],
+   "ast": [
+    4,
+    "2024-09-28"
+   ]
+  },
+  "gaps": []
+ },
+ "marius-grazulis": {
+  "id": "142911",
+  "name": "Marius Grazulis",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-11-14"
+   ],
+   "reb": [
+    15,
+    "2026-11-18"
+   ],
+   "pts": [
+    18,
+    "2026-09-30"
+   ],
+   "ast": [
+    5,
+    "2026-11-18"
+   ]
+  },
+  "gaps": []
+ },
+ "marko-mocinec": {
+  "id": "130548",
+  "name": "Marko Mocinec",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "martez-brown": {
+  "id": "143711",
+  "name": "Martez Brown",
+  "official_games": 11,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-19"
+   ],
+   "reb": [
+    10,
+    "2026-09-23"
+   ],
+   "pts": [
+    12,
+    "2026-09-26"
+   ],
+   "ast": [
+    2,
+    "2026-11-06"
+   ]
+  },
+  "gaps": []
+ },
+ "martin-cech": {
+  "id": "102982",
+  "name": "Martin Čech",
+  "official_games": 4,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-26"
+   ],
+   "reb": [
+    0,
+    "2026-09-26"
+   ],
+   "pts": [
+    2,
+    "2026-11-07"
+   ],
+   "ast": [
+    0,
+    "2026-09-26"
+   ]
+  },
+  "gaps": []
+ },
+ "martin-kriz": {
+  "id": "8272",
+  "name": "Martin Kříž",
+  "official_games": 600,
+  "games": 223,
+  "pts": 1079,
+  "reb": 721,
+  "ast": 165,
+  "fg3m": 68,
+  "stl": 117,
+  "blk": 28,
+  "max": {
+   "fg3m": [
+    6,
+    "2023-02-08"
+   ],
+   "reb": [
+    17,
+    "2019-01-31"
+   ],
+   "pts": [
+    22,
+    "2026-06-07"
+   ],
+   "ast": [
+    6,
+    "2022-03-23"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-12-11",
+    "pts": 10,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-03",
+    "pts": 1,
+    "reb": 6,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 11,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 13,
+    "reb": 2,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-05-05",
+    "pts": 8,
+    "reb": 5,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 8,
+    "reb": 8,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "martin-kucirek": {
+  "id": "98651",
+  "name": "Martin Kučírek",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-11-11"
+   ],
+   "reb": [
+    3,
+    "2026-11-04"
+   ],
+   "pts": [
+    7,
+    "2026-09-17"
+   ],
+   "ast": [
+    1,
+    "2026-12-12"
+   ]
+  },
+  "gaps": []
+ },
+ "martin-roub": {
+  "id": "57878",
+  "name": "Martin Roub",
+  "official_games": 71,
+  "games": 21,
+  "pts": 27,
+  "reb": 8,
+  "ast": 0,
+  "fg3m": 1,
+  "stl": 2,
+  "blk": 1,
+  "max": {
+   "fg3m": [
+    5,
+    "2026-09-26"
+   ],
+   "reb": [
+    13,
+    "2025-11-05"
+   ],
+   "pts": [
+    27,
+    "2025-11-08"
+   ],
+   "ast": [
+    7,
+    "2026-10-10"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-02-14",
+    "pts": 12,
+    "reb": 8,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "martin-svoboda": {
+  "id": "89648",
+  "name": "Martin Svoboda",
+  "official_games": 127,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2024-03-04"
+   ],
+   "reb": [
+    17,
+    "2024-11-17"
+   ],
+   "pts": [
+    39,
+    "2024-03-04"
+   ],
+   "ast": [
+    5,
+    "2024-01-06"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-03-16",
+    "pts": 15,
+    "reb": 12,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "martin-sztolarik": {
+  "id": "101572",
+  "name": "Martin Sztolarik",
+  "official_games": 1,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-27"
+   ],
+   "reb": [
+    0,
+    "2026-11-18"
+   ],
+   "pts": [
+    0,
+    "2026-12-27"
+   ],
+   "ast": [
+    0,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "matej-burda": {
+  "id": "55684",
+  "name": "Matěj Burda",
+  "official_games": 202,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-04-29"
+   ],
+   "reb": [
+    7,
+    "2026-04-18"
+   ],
+   "pts": [
+    24,
+    "2024-10-12"
+   ],
+   "ast": [
+    9,
+    "2025-03-16"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2022-10-22",
+    "pts": 6,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 2,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 7,
+    "reb": 5,
+    "ast": 9,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "matej-dana": {
+  "id": "80922",
+  "name": "Matěj Dáňa",
+  "official_games": 175,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2025-10-19"
+   ],
+   "reb": [
+    8,
+    "2021-01-18"
+   ],
+   "pts": [
+    19,
+    "2025-10-01"
+   ],
+   "ast": [
+    5,
+    "2025-11-15"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 7,
+    "reb": 3,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 7,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "matej-kavas": {
+  "id": "146123",
+  "name": "Matej Kavaš",
+  "official_games": 4,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-12-27"
+   ],
+   "reb": [
+    5,
+    "2026-12-17"
+   ],
+   "pts": [
+    15,
+    "2026-12-12"
+   ],
+   "ast": [
+    3,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "matej-rychtecky": {
+  "id": "87533",
+  "name": "Matěj Rychtecký",
+  "official_games": 116,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-05-07"
+   ],
+   "reb": [
+    13,
+    "2025-05-13"
+   ],
+   "pts": [
+    17,
+    "2025-04-19"
+   ],
+   "ast": [
+    5,
+    "2026-01-04"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-05-20",
+    "pts": 7,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 7,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 13,
+    "reb": 9,
+    "ast": 3,
+    "fg3m": 2,
+    "stl": 3,
+    "blk": 0
+   }
+  ]
+ },
+ "matej-safarik": {
+  "id": "88816",
+  "name": "Matěj Šafařík",
+  "official_games": 157,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2024-12-21"
+   ],
+   "reb": [
+    7,
+    "2026-03-14"
+   ],
+   "pts": [
+    29,
+    "2025-01-18"
+   ],
+   "ast": [
+    9,
+    "2025-01-18"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 12,
+    "reb": 2,
+    "ast": 4,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-02-14",
+    "pts": 7,
+    "reb": 5,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "matej-strelba": {
+  "id": "100919",
+  "name": "Matěj Střelba",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-09-17"
+   ],
+   "reb": [
+    2,
+    "2026-12-18"
+   ],
+   "pts": [
+    5,
+    "2026-09-17"
+   ],
+   "ast": [
+    6,
+    "2026-10-28"
+   ]
+  },
+  "gaps": []
+ },
+ "matej-svoboda": {
+  "id": "40947",
+  "name": "Matěj Svoboda",
+  "official_games": 384,
+  "games": 58,
+  "pts": 250,
+  "reb": 63,
+  "ast": 29,
+  "fg3m": 45,
+  "stl": 18,
+  "blk": 5,
+  "max": {
+   "fg3m": [
+    6,
+    "2023-01-28"
+   ],
+   "reb": [
+    13,
+    "2021-03-31"
+   ],
+   "pts": [
+    40,
+    "2023-01-28"
+   ],
+   "ast": [
+    11,
+    "2026-03-07"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2019-04-10",
+    "pts": 8,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 7,
+    "reb": 4,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 9,
+    "reb": 9,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "matej-zejdl": {
+  "id": "98511",
+  "name": "Matěj Žejdl",
+  "official_games": 14,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-27"
+   ],
+   "reb": [
+    2,
+    "2026-01-10"
+   ],
+   "pts": [
+    3,
+    "2026-01-10"
+   ],
+   "ast": [
+    1,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "matyas-jezek": {
+  "id": "90791",
+  "name": "Matyáš Ježek",
+  "official_games": 100,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-02-15"
+   ],
+   "reb": [
+    8,
+    "2025-02-06"
+   ],
+   "pts": [
+    20,
+    "2025-03-25"
+   ],
+   "ast": [
+    6,
+    "2026-11-01"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 8,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "matyas-vitek": {
+  "id": "101729",
+  "name": "Matyáš Vítek",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-07"
+   ],
+   "reb": [
+    0,
+    "2026-12-17"
+   ],
+   "pts": [
+    0,
+    "2026-10-04"
+   ],
+   "ast": [
+    1,
+    "2026-11-08"
+   ]
+  },
+  "gaps": []
+ },
+ "matyas-zita": {
+  "id": "95249",
+  "name": "Matyáš Zita",
+  "official_games": 9,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-12-22"
+   ],
+   "reb": [
+    3,
+    "2025-04-02"
+   ],
+   "pts": [
+    6,
+    "2026-12-22"
+   ],
+   "ast": [
+    0,
+    "2026-12-22"
+   ]
+  },
+  "gaps": []
+ },
+ "michael-christmas": {
+  "id": "144357",
+  "name": "Michael Christmas",
+  "official_games": 14,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    7,
+    "2026-12-27"
+   ],
+   "reb": [
+    9,
+    "2026-11-07"
+   ],
+   "pts": [
+    32,
+    "2026-12-27"
+   ],
+   "ast": [
+    2,
+    "2026-09-30"
+   ]
+  },
+  "gaps": []
+ },
+ "michael-skoda": {
+  "id": "108781",
+  "name": "Michael Škoda",
+  "official_games": 1,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-10-25"
+   ],
+   "reb": [
+    0,
+    "2026-10-25"
+   ],
+   "pts": [
+    0,
+    "2026-10-25"
+   ],
+   "ast": [
+    0,
+    "2026-10-25"
+   ]
+  },
+  "gaps": []
+ },
+ "michal-balint": {
+  "id": "98055",
+  "name": "Michal Bálint",
+  "official_games": 12,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-11-08"
+   ],
+   "reb": [
+    3,
+    "2026-09-30"
+   ],
+   "pts": [
+    16,
+    "2026-11-08"
+   ],
+   "ast": [
+    3,
+    "2026-09-30"
+   ]
+  },
+  "gaps": []
+ },
+ "michal-grill": {
+  "id": "96600",
+  "name": "Michal Grill",
+  "official_games": 37,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2025-10-29"
+   ],
+   "reb": [
+    4,
+    "2025-10-29"
+   ],
+   "pts": [
+    7,
+    "2025-10-29"
+   ],
+   "ast": [
+    2,
+    "2025-10-29"
+   ]
+  },
+  "gaps": []
+ },
+ "michal-ruzicka": {
+  "id": "98372",
+  "name": "Michal Růžička",
+  "official_games": 1,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-09-30"
+   ],
+   "reb": [
+    0,
+    "2026-12-22"
+   ],
+   "pts": [
+    0,
+    "2026-10-18"
+   ],
+   "ast": [
+    0,
+    "2026-12-22"
+   ]
+  },
+  "gaps": []
+ },
+ "michal-svoboda": {
+  "id": "82770",
+  "name": "Michal Svoboda",
+  "official_games": 282,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    8,
+    "2024-10-02"
+   ],
+   "reb": [
+    10,
+    "2021-01-31"
+   ],
+   "pts": [
+    37,
+    "2025-12-27"
+   ],
+   "ast": [
+    9,
+    "2020-12-29"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2019-03-15",
+    "pts": 10,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 0,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2023-03-04",
+    "pts": 9,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "michal-svojanovsky": {
+  "id": "81075",
+  "name": "Michal Svojanovský",
+  "official_games": 107,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-09-27"
+   ],
+   "reb": [
+    8,
+    "2023-12-20"
+   ],
+   "pts": [
+    19,
+    "2026-11-18"
+   ],
+   "ast": [
+    11,
+    "2026-09-17"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 2,
+    "reb": 2,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "mikulas-cank": {
+  "id": "102905",
+  "name": "Mikuláš Čank",
+  "official_games": 110,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-09-20"
+   ],
+   "reb": [
+    9,
+    "2026-09-20"
+   ],
+   "pts": [
+    21,
+    "2025-01-11"
+   ],
+   "ast": [
+    5,
+    "2026-01-28"
+   ]
+  },
+  "gaps": []
+ },
+ "milan-tomas-stranel": {
+  "id": "111960",
+  "name": "Milan Tomáš Stráněl",
+  "official_games": 125,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-10-24"
+   ],
+   "reb": [
+    14,
+    "2026-11-14"
+   ],
+   "pts": [
+    23,
+    "2026-01-07"
+   ],
+   "ast": [
+    4,
+    "2026-04-12"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 2,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "nana-owusu-anane": {
+  "id": "142979",
+  "name": "Nana Owusu-Anane",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-11-06"
+   ],
+   "reb": [
+    9,
+    "2026-09-26"
+   ],
+   "pts": [
+    17,
+    "2026-11-06"
+   ],
+   "ast": [
+    4,
+    "2026-12-03"
+   ]
+  },
+  "gaps": []
+ },
+ "nicholas-shyhime-stampley": {
+  "id": "143167",
+  "name": "Nicholas Shyhime Stampley",
+  "official_games": 8,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-10-14"
+   ],
+   "reb": [
+    5,
+    "2026-09-19"
+   ],
+   "pts": [
+    16,
+    "2026-10-14"
+   ],
+   "ast": [
+    2,
+    "2026-09-23"
+   ]
+  },
+  "gaps": []
+ },
+ "niels-lane": {
+  "id": "143628",
+  "name": "Niels Lane",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-11-15"
+   ],
+   "reb": [
+    10,
+    "2026-12-22"
+   ],
+   "pts": [
+    25,
+    "2026-12-17"
+   ],
+   "ast": [
+    3,
+    "2026-09-23"
+   ]
+  },
+  "gaps": []
+ },
+ "oleksandr-belikov": {
+  "id": "125306",
+  "name": "Oleksandr Belikov",
+  "official_games": 51,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2023-02-18"
+   ],
+   "reb": [
+    13,
+    "2026-10-28"
+   ],
+   "pts": [
+    21,
+    "2022-10-15"
+   ],
+   "ast": [
+    4,
+    "2023-03-04"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2022-10-15",
+    "pts": 21,
+    "reb": 8,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 2,
+    "blk": 2
+   }
+  ]
+ },
+ "oliver-zizka": {
+  "id": "96723",
+  "name": "Oliver Žižka",
+  "official_games": 49,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2025-02-08"
+   ],
+   "reb": [
+    5,
+    "2026-11-07"
+   ],
+   "pts": [
+    10,
+    "2026-03-28"
+   ],
+   "ast": [
+    4,
+    "2026-11-14"
+   ]
+  },
+  "gaps": []
+ },
+ "ondrej-bilek": {
+  "id": "98310",
+  "name": "Ondřej Bílek",
+  "official_games": 2,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-27"
+   ],
+   "reb": [
+    1,
+    "2026-10-14"
+   ],
+   "pts": [
+    2,
+    "2026-10-14"
+   ],
+   "ast": [
+    1,
+    "2026-11-07"
+   ]
+  },
+  "gaps": []
+ },
+ "ondrej-klement": {
+  "id": "95844",
+  "name": "Ondřej Klement",
+  "official_games": 33,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2025-04-02"
+   ],
+   "reb": [
+    6,
+    "2026-05-05"
+   ],
+   "pts": [
+    8,
+    "2026-05-01"
+   ],
+   "ast": [
+    2,
+    "2025-04-02"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-03-16",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "ondrej-pospichal": {
+  "id": "106158",
+  "name": "Ondřej Pospíchal",
+  "official_games": 5,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-04-11"
+   ],
+   "reb": [
+    3,
+    "2026-12-19"
+   ],
+   "pts": [
+    4,
+    "2026-12-19"
+   ],
+   "ast": [
+    1,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "ondrej-provaznik": {
+  "id": "107174",
+  "name": "Ondřej Provazník",
+  "official_games": 7,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-12"
+   ],
+   "reb": [
+    2,
+    "2026-10-14"
+   ],
+   "pts": [
+    2,
+    "2026-10-14"
+   ],
+   "ast": [
+    1,
+    "2026-10-14"
+   ]
+  },
+  "gaps": []
+ },
+ "ondrej-siska": {
+  "id": "46400",
+  "name": "Ondřej Šiška",
+  "official_games": 543,
+  "games": 179,
+  "pts": 1329,
+  "reb": 504,
+  "ast": 506,
+  "fg3m": 130,
+  "stl": 146,
+  "blk": 17,
+  "max": {
+   "fg3m": [
+    6,
+    "2022-04-18"
+   ],
+   "reb": [
+    12,
+    "2021-04-05"
+   ],
+   "pts": [
+    32,
+    "2020-11-16"
+   ],
+   "ast": [
+    14,
+    "2022-02-16"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-03",
+    "pts": 24,
+    "reb": 3,
+    "ast": 6,
+    "fg3m": 3,
+    "stl": 3,
+    "blk": 0
+   },
+   {
+    "date": "2018-11-03",
+    "pts": 10,
+    "reb": 6,
+    "ast": 7,
+    "fg3m": 2,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2019-02-06",
+    "pts": 13,
+    "reb": 2,
+    "ast": 3,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2019-03-15",
+    "pts": 16,
+    "reb": 5,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 19,
+    "reb": 6,
+    "ast": 5,
+    "fg3m": 4,
+    "stl": 2,
+    "blk": 1
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 5,
+    "reb": 4,
+    "ast": 4,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2023-04-15",
+    "pts": 7,
+    "reb": 4,
+    "ast": 8,
+    "fg3m": 0,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "ondrej-svec": {
+  "id": "59680",
+  "name": "Ondřej Švec",
+  "official_games": 200,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2022-03-12"
+   ],
+   "reb": [
+    13,
+    "2024-10-05"
+   ],
+   "pts": [
+    26,
+    "2025-11-01"
+   ],
+   "ast": [
+    9,
+    "2025-12-27"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2023-04-15",
+    "pts": 8,
+    "reb": 4,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 13,
+    "reb": 3,
+    "ast": 4,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-02-14",
+    "pts": 0,
+    "reb": 3,
+    "ast": 7,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "ondrej-vanik": {
+  "id": "117592",
+  "name": "Ondřej Vaník",
+  "official_games": 6,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-12-18"
+   ],
+   "reb": [
+    3,
+    "2026-10-28"
+   ],
+   "pts": [
+    4,
+    "2026-10-31"
+   ],
+   "ast": [
+    1,
+    "2026-12-18"
+   ]
+  },
+  "gaps": []
+ },
+ "ondrej-vycha": {
+  "id": "56552",
+  "name": "Ondřej Výcha",
+  "official_games": 28,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2021-02-27"
+   ],
+   "reb": [
+    3,
+    "2021-02-27"
+   ],
+   "pts": [
+    5,
+    "2021-02-27"
+   ],
+   "ast": [
+    0,
+    "2026-11-06"
+   ]
+  },
+  "gaps": []
+ },
+ "patrick-samoura": {
+  "id": "49436",
+  "name": "Patrick Samoura",
+  "official_games": 138,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2023-04-28"
+   ],
+   "reb": [
+    13,
+    "2024-01-20"
+   ],
+   "pts": [
+    29,
+    "2020-09-26"
+   ],
+   "ast": [
+    11,
+    "2020-12-12"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2023-04-15",
+    "pts": 12,
+    "reb": 5,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "patrik-auda": {
+  "id": "6564",
+  "name": "Patrik Auda",
+  "official_games": 33,
+  "games": 15,
+  "pts": 38,
+  "reb": 7,
+  "ast": 4,
+  "fg3m": 2,
+  "stl": 3,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2008-03-15"
+   ],
+   "reb": [
+    10,
+    "2026-12-13"
+   ],
+   "pts": [
+    19,
+    "2026-09-26"
+   ],
+   "ast": [
+    3,
+    "2026-09-26"
+   ]
+  },
+  "gaps": []
+ },
+ "patrik-cesak": {
+  "id": "111213",
+  "name": "Patrik Česák",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "pauly-paulicap": {
+  "id": "142994",
+  "name": "Pauly Paulicap",
+  "official_games": 9,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-10-23"
+   ],
+   "reb": [
+    7,
+    "2026-12-03"
+   ],
+   "pts": [
+    13,
+    "2026-11-04"
+   ],
+   "ast": [
+    2,
+    "2026-12-03"
+   ]
+  },
+  "gaps": []
+ },
+ "pavel-czudek": {
+  "id": "98278",
+  "name": "Pavel Czudek",
+  "official_games": 20,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-12-22"
+   ],
+   "reb": [
+    3,
+    "2026-10-31"
+   ],
+   "pts": [
+    8,
+    "2026-12-22"
+   ],
+   "ast": [
+    2,
+    "2026-09-30"
+   ]
+  },
+  "gaps": []
+ },
+ "pavel-kastil": {
+  "id": "104210",
+  "name": "Pavel Kaštil",
+  "official_games": 10,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2025-10-04"
+   ],
+   "reb": [
+    1,
+    "2026-10-14"
+   ],
+   "pts": [
+    3,
+    "2025-10-04"
+   ],
+   "ast": [
+    0,
+    "2026-11-14"
+   ]
+  },
+  "gaps": []
+ },
+ "pavel-novak": {
+  "id": "89477",
+  "name": "Pavel Novák",
+  "official_games": 109,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2025-11-01"
+   ],
+   "reb": [
+    5,
+    "2024-03-06"
+   ],
+   "pts": [
+    15,
+    "2025-11-01"
+   ],
+   "ast": [
+    5,
+    "2023-12-30"
+   ]
+  },
+  "gaps": []
+ },
+ "petr-krivanek": {
+  "id": "81524",
+  "name": "Petr Křivánek",
+  "official_games": 197,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2024-02-10"
+   ],
+   "reb": [
+    10,
+    "2026-01-15"
+   ],
+   "pts": [
+    21,
+    "2026-11-18"
+   ],
+   "ast": [
+    12,
+    "2025-12-20"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 7,
+    "reb": 4,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "petr-krupka": {
+  "id": "83398",
+  "name": "Petr Krupka",
+  "official_games": 48,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2025-04-20"
+   ],
+   "reb": [
+    5,
+    "2026-01-04"
+   ],
+   "pts": [
+    5,
+    "2026-02-07"
+   ],
+   "ast": [
+    1,
+    "2025-03-30"
+   ]
+  },
+  "gaps": []
+ },
+ "petr-machac": {
+  "id": "87607",
+  "name": "Petr Macháč",
+  "official_games": 293,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2024-10-02"
+   ],
+   "reb": [
+    11,
+    "2025-12-20"
+   ],
+   "pts": [
+    18,
+    "2026-04-04"
+   ],
+   "ast": [
+    3,
+    "2026-04-04"
+   ]
+  },
+  "gaps": []
+ },
+ "petr-safarcik": {
+  "id": "8022",
+  "name": "Petr Šafarčík",
+  "official_games": 351,
+  "games": 117,
+  "pts": 668,
+  "reb": 284,
+  "ast": 227,
+  "fg3m": 46,
+  "stl": 48,
+  "blk": 15,
+  "max": {
+   "fg3m": [
+    5,
+    "2018-02-28"
+   ],
+   "reb": [
+    12,
+    "2018-02-28"
+   ],
+   "pts": [
+    33,
+    "2018-11-10"
+   ],
+   "ast": [
+    9,
+    "2024-03-24"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 11,
+    "reb": 5,
+    "ast": 4,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 1
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 13,
+    "reb": 9,
+    "ast": 3,
+    "fg3m": 3,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 18,
+    "reb": 2,
+    "ast": 8,
+    "fg3m": 3,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "petr-slechta": {
+  "id": "46390",
+  "name": "Petr Šlechta",
+  "official_games": 189,
+  "games": 64,
+  "pts": 101,
+  "reb": 33,
+  "ast": 20,
+  "fg3m": 22,
+  "stl": 14,
+  "blk": 2,
+  "max": {
+   "fg3m": [
+    5,
+    "2024-04-03"
+   ],
+   "reb": [
+    6,
+    "2025-03-29"
+   ],
+   "pts": [
+    28,
+    "2023-10-21"
+   ],
+   "ast": [
+    5,
+    "2026-09-30"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-01-25",
+    "pts": 5,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 14,
+    "reb": 2,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "petr-stovicek": {
+  "id": "93303",
+  "name": "Petr Šťovíček",
+  "official_games": 63,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2025-04-11"
+   ],
+   "reb": [
+    10,
+    "2024-05-09"
+   ],
+   "pts": [
+    7,
+    "2023-09-27"
+   ],
+   "ast": [
+    1,
+    "2025-04-09"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 2,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "premysl-dubovy": {
+  "id": "99052",
+  "name": "Přemysl Dubový",
+  "official_games": 6,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2025-11-19"
+   ],
+   "reb": [
+    2,
+    "2025-11-19"
+   ],
+   "pts": [
+    8,
+    "2025-11-19"
+   ],
+   "ast": [
+    0,
+    "2026-03-28"
+   ]
+  },
+  "gaps": []
+ },
+ "radek-chaloupka": {
+  "id": "105488",
+  "name": "Radek Chaloupka",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "radek-farsky": {
+  "id": "56114",
+  "name": "Radek Farský",
+  "official_games": 320,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2021-03-27"
+   ],
+   "reb": [
+    9,
+    "2019-12-11"
+   ],
+   "pts": [
+    27,
+    "2021-02-03"
+   ],
+   "ast": [
+    7,
+    "2023-11-08"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-12-11",
+    "pts": 3,
+    "reb": 3,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 13,
+    "reb": 5,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "radovan-kouril": {
+  "id": "46712",
+  "name": "Radovan Kouřil",
+  "official_games": 484,
+  "games": 130,
+  "pts": 713,
+  "reb": 315,
+  "ast": 443,
+  "fg3m": 75,
+  "stl": 151,
+  "blk": 10,
+  "max": {
+   "fg3m": [
+    7,
+    "2023-11-19"
+   ],
+   "reb": [
+    12,
+    "2021-03-20"
+   ],
+   "pts": [
+    31,
+    "2023-11-19"
+   ],
+   "ast": [
+    17,
+    "2024-02-07"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-20",
+    "pts": 10,
+    "reb": 3,
+    "ast": 3,
+    "fg3m": 2,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 0,
+    "reb": 2,
+    "ast": 6,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-11-03",
+    "pts": 14,
+    "reb": 6,
+    "ast": 4,
+    "fg3m": 3,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 8,
+    "reb": 1,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "radovan-mrazek": {
+  "id": "88699",
+  "name": "Radovan Mrázek",
+  "official_games": 93,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2025-12-08"
+   ],
+   "reb": [
+    6,
+    "2024-05-07"
+   ],
+   "pts": [
+    19,
+    "2025-10-11"
+   ],
+   "ast": [
+    5,
+    "2024-02-10"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 10,
+    "reb": 3,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "rhyjon-blackwell": {
+  "id": "143627",
+  "name": "Rhyjon Blackwell",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-10-17"
+   ],
+   "reb": [
+    7,
+    "2026-09-20"
+   ],
+   "pts": [
+    37,
+    "2026-10-17"
+   ],
+   "ast": [
+    5,
+    "2026-12-05"
+   ]
+  },
+  "gaps": []
+ },
+ "robert-lee-bonham": {
+  "id": "138828",
+  "name": "Robert Lee Bonham",
+  "official_games": 63,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    7,
+    "2026-09-30"
+   ],
+   "reb": [
+    9,
+    "2026-03-14"
+   ],
+   "pts": [
+    33,
+    "2026-05-27"
+   ],
+   "ast": [
+    12,
+    "2025-10-18"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 14,
+    "reb": 6,
+    "ast": 9,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "roman-vejrazka": {
+  "id": "110494",
+  "name": "Roman Vejražka",
+  "official_games": 6,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-11-14"
+   ],
+   "reb": [
+    0,
+    "2026-12-27"
+   ],
+   "pts": [
+    0,
+    "2026-11-14"
+   ],
+   "ast": [
+    1,
+    "2026-12-10"
+   ]
+  },
+  "gaps": []
+ },
+ "ronaldo-segu": {
+  "id": "142980",
+  "name": "Ronaldo Segu",
+  "official_games": 14,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-11-01"
+   ],
+   "reb": [
+    10,
+    "2026-09-19"
+   ],
+   "pts": [
+    26,
+    "2026-10-17"
+   ],
+   "ast": [
+    8,
+    "2026-11-21"
+   ]
+  },
+  "gaps": []
+ },
+ "ryan-everett-moffatt": {
+  "id": "138830",
+  "name": "Ryan Everett Moffatt",
+  "official_games": 69,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    5,
+    "2025-11-19"
+   ],
+   "reb": [
+    10,
+    "2026-05-01"
+   ],
+   "pts": [
+    22,
+    "2026-04-30"
+   ],
+   "ast": [
+    6,
+    "2026-05-01"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 20,
+    "reb": 6,
+    "ast": 3,
+    "fg3m": 4,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "samuel-macht": {
+  "id": "99865",
+  "name": "Samuel Macht",
+  "official_games": 31,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-12-19"
+   ],
+   "reb": [
+    6,
+    "2026-12-05"
+   ],
+   "pts": [
+    14,
+    "2025-09-27"
+   ],
+   "ast": [
+    2,
+    "2025-12-06"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 7,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 1
+   }
+  ]
+ },
+ "samuel-wangle": {
+  "id": "98829",
+  "name": "Samuel Wangle",
+  "official_games": 9,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-27"
+   ],
+   "reb": [
+    4,
+    "2026-04-04"
+   ],
+   "pts": [
+    5,
+    "2026-04-04"
+   ],
+   "ast": [
+    0,
+    "2026-12-13"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-02-14",
+    "pts": 2,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "sidney-wilson": {
+  "id": "143698",
+  "name": "Sidney Wilson",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-09-19"
+   ],
+   "reb": [
+    7,
+    "2026-09-19"
+   ],
+   "pts": [
+    9,
+    "2026-09-19"
+   ],
+   "ast": [
+    1,
+    "2026-09-19"
+   ]
+  },
+  "gaps": []
+ },
+ "simon-pursl": {
+  "id": "49615",
+  "name": "Šimon Puršl",
+  "official_games": 378,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2022-04-20"
+   ],
+   "reb": [
+    20,
+    "2021-02-27"
+   ],
+   "pts": [
+    31,
+    "2023-10-14"
+   ],
+   "ast": [
+    6,
+    "2021-02-06"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 1,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-10-16",
+    "pts": 2,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-11-11",
+    "pts": 14,
+    "reb": 8,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 17,
+    "reb": 4,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-05-05",
+    "pts": 11,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-03-16",
+    "pts": 12,
+    "reb": 1,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 12,
+    "reb": 6,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "simon-svoboda": {
+  "id": "96369",
+  "name": "Šimon Svoboda",
+  "official_games": 181,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2024-09-28"
+   ],
+   "reb": [
+    8,
+    "2024-02-10"
+   ],
+   "pts": [
+    24,
+    "2024-10-12"
+   ],
+   "ast": [
+    4,
+    "2024-10-09"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 12,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 8,
+    "reb": 3,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "tadeas-slowiak": {
+  "id": "91228",
+  "name": "Tadeáš Slowiak",
+  "official_games": 129,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2024-11-09"
+   ],
+   "reb": [
+    8,
+    "2025-05-03"
+   ],
+   "pts": [
+    17,
+    "2024-11-09"
+   ],
+   "ast": [
+    9,
+    "2025-05-02"
+   ]
+  },
+  "gaps": []
+ },
+ "teodor-kacirek": {
+  "id": "98619",
+  "name": "Teodor Kačírek",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-13"
+   ],
+   "reb": [
+    0,
+    "2026-12-13"
+   ],
+   "pts": [
+    0,
+    "2026-12-13"
+   ],
+   "ast": [
+    0,
+    "2026-12-13"
+   ]
+  },
+  "gaps": []
+ },
+ "thomas-stanko": {
+  "id": "128393",
+  "name": "Thomas Stanko",
+  "official_games": 20,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-11-06"
+   ],
+   "reb": [
+    5,
+    "2026-11-21"
+   ],
+   "pts": [
+    9,
+    "2026-11-06"
+   ],
+   "ast": [
+    2,
+    "2026-12-10"
+   ]
+  },
+  "gaps": []
+ },
+ "tomas-dvorak": {
+  "id": "88708",
+  "name": "Tomáš Dvořák",
+  "official_games": 80,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-11-14"
+   ],
+   "reb": [
+    6,
+    "2025-12-27"
+   ],
+   "pts": [
+    20,
+    "2026-11-14"
+   ],
+   "ast": [
+    9,
+    "2026-01-10"
+   ]
+  },
+  "gaps": []
+ },
+ "tomas-houzar": {
+  "id": "91562",
+  "name": "Tomáš Houzar",
+  "official_games": 41,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2025-05-25"
+   ],
+   "reb": [
+    2,
+    "2022-04-26"
+   ],
+   "pts": [
+    10,
+    "2025-05-25"
+   ],
+   "ast": [
+    3,
+    "2025-05-26"
+   ]
+  },
+  "gaps": []
+ },
+ "tomas-kyzlink": {
+  "id": "6085",
+  "name": "Tomáš Kyzlink",
+  "official_games": 49,
+  "games": 12,
+  "pts": 52,
+  "reb": 10,
+  "ast": 6,
+  "fg3m": 4,
+  "stl": 2,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    7,
+    "2026-11-18"
+   ],
+   "reb": [
+    10,
+    "2026-10-03"
+   ],
+   "pts": [
+    29,
+    "2021-09-22"
+   ],
+   "ast": [
+    6,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "tomas-merta": {
+  "id": "60091",
+  "name": "Tomáš Merta",
+  "official_games": 100,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-11-14"
+   ],
+   "reb": [
+    7,
+    "2026-11-14"
+   ],
+   "pts": [
+    13,
+    "2025-04-28"
+   ],
+   "ast": [
+    5,
+    "2026-01-31"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-02-14",
+    "pts": 4,
+    "reb": 1,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 2,
+    "blk": 0
+   }
+  ]
+ },
+ "tomas-mlcoch": {
+  "id": "107114",
+  "name": "Tomáš Mlčoch",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "tomas-palas": {
+  "id": "88880",
+  "name": "Tomáš Palas",
+  "official_games": 48,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2024-03-09"
+   ],
+   "reb": [
+    4,
+    "2024-03-06"
+   ],
+   "pts": [
+    6,
+    "2025-12-27"
+   ],
+   "ast": [
+    3,
+    "2025-10-21"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 3,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "tomas-pomikalek": {
+  "id": "46904",
+  "name": "Tomáš Pomikálek",
+  "official_games": 722,
+  "games": 346,
+  "pts": 2395,
+  "reb": 1354,
+  "ast": 343,
+  "fg3m": 196,
+  "stl": 241,
+  "blk": 108,
+  "max": {
+   "fg3m": [
+    7,
+    "2023-05-28"
+   ],
+   "reb": [
+    15,
+    "2022-10-02"
+   ],
+   "pts": [
+    28,
+    "2022-02-12"
+   ],
+   "ast": [
+    7,
+    "2015-01-23"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2018-01-03",
+    "pts": 18,
+    "reb": 10,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-11-03",
+    "pts": 13,
+    "reb": 4,
+    "ast": 4,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2019-02-06",
+    "pts": 7,
+    "reb": 6,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2019-03-15",
+    "pts": 14,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 4,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "tomas-rybarik": {
+  "id": "108236",
+  "name": "Tomáš Rybařík",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-22"
+   ],
+   "reb": [
+    0,
+    "2025-12-27"
+   ],
+   "pts": [
+    0,
+    "2026-12-22"
+   ],
+   "ast": [
+    1,
+    "2025-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "tomas-vyoral": {
+  "id": "6726",
+  "name": "Tomáš Vyoral",
+  "official_games": 655,
+  "games": 304,
+  "pts": 2693,
+  "reb": 861,
+  "ast": 806,
+  "fg3m": 325,
+  "stl": 246,
+  "blk": 19,
+  "max": {
+   "fg3m": [
+    7,
+    "2019-11-16"
+   ],
+   "reb": [
+    13,
+    "2020-02-08"
+   ],
+   "pts": [
+    43,
+    "2019-11-16"
+   ],
+   "ast": [
+    13,
+    "2019-01-31"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-12-11",
+    "pts": 9,
+    "reb": 1,
+    "ast": 4,
+    "fg3m": 3,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-03",
+    "pts": 8,
+    "reb": 2,
+    "ast": 3,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 1
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 0,
+    "reb": 1,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 6,
+    "reb": 7,
+    "ast": 5,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2022-10-22",
+    "pts": 19,
+    "reb": 3,
+    "ast": 7,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2023-01-07",
+    "pts": 9,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "travis-harper-ii": {
+  "id": "142960",
+  "name": "Travis Harper II",
+  "official_games": 19,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2026-12-10"
+   ],
+   "reb": [
+    7,
+    "2026-10-10"
+   ],
+   "pts": [
+    30,
+    "2026-12-10"
+   ],
+   "ast": [
+    3,
+    "2026-12-03"
+   ]
+  },
+  "gaps": []
+ },
+ "troy-thomas-d-amico": {
+  "id": "143189",
+  "name": "Troy Thomas D’Amico",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    8,
+    "2026-12-05"
+   ],
+   "reb": [
+    9,
+    "2026-10-16"
+   ],
+   "pts": [
+    26,
+    "2026-12-05"
+   ],
+   "ast": [
+    5,
+    "2026-11-18"
+   ]
+  },
+  "gaps": []
+ },
+ "vaclav-honomichl": {
+  "id": "52824",
+  "name": "Václav Honomichl",
+  "official_games": 145,
+  "games": 132,
+  "pts": 539,
+  "reb": 214,
+  "ast": 153,
+  "fg3m": 26,
+  "stl": 48,
+  "blk": 1,
+  "max": {
+   "fg3m": [
+    2,
+    "2012-12-20"
+   ],
+   "reb": [
+    6,
+    "2012-11-21"
+   ],
+   "pts": [
+    16,
+    "2010-11-03"
+   ],
+   "ast": [
+    9,
+    "2013-02-20"
+   ]
+  },
+  "gaps": []
+ },
+ "viktor-ivanek": {
+  "id": "96013",
+  "name": "Viktor Ivánek",
+  "official_games": 42,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    2,
+    "2026-11-18"
+   ],
+   "reb": [
+    8,
+    "2026-11-04"
+   ],
+   "pts": [
+    11,
+    "2026-04-27"
+   ],
+   "ast": [
+    2,
+    "2026-03-18"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 5,
+    "reb": 2,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "viktor-pulpan": {
+  "id": "54098",
+  "name": "Viktor Půlpán",
+  "official_games": 539,
+  "games": 162,
+  "pts": 935,
+  "reb": 435,
+  "ast": 422,
+  "fg3m": 73,
+  "stl": 218,
+  "blk": 19,
+  "max": {
+   "fg3m": [
+    3,
+    "2017-05-03"
+   ],
+   "reb": [
+    20,
+    "2023-02-11"
+   ],
+   "pts": [
+    24,
+    "2020-12-16"
+   ],
+   "ast": [
+    15,
+    "2025-05-10"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-05",
+    "pts": 7,
+    "reb": 3,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2017-10-16",
+    "pts": 5,
+    "reb": 7,
+    "ast": 6,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 9,
+    "reb": 3,
+    "ast": 3,
+    "fg3m": 0,
+    "stl": 2,
+    "blk": 0
+   },
+   {
+    "date": "2019-03-15",
+    "pts": 5,
+    "reb": 4,
+    "ast": 5,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2025-10-04",
+    "pts": 9,
+    "reb": 7,
+    "ast": 5,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 10,
+    "reb": 5,
+    "ast": 8,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   }
+  ]
+ },
+ "vojtech-adam-domiter": {
+  "id": "122715",
+  "name": "Vojtěch Adam Domiter",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "vojtech-gronsky": {
+  "id": "106046",
+  "name": "Vojtěch Gronský",
+  "official_games": 1,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-11-01"
+   ],
+   "reb": [
+    2,
+    "2026-09-23"
+   ],
+   "pts": [
+    5,
+    "2026-09-23"
+   ],
+   "ast": [
+    0,
+    "2026-11-01"
+   ]
+  },
+  "gaps": []
+ },
+ "vojtech-hornicky": {
+  "id": "110825",
+  "name": "Vojtěch Hornický",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "vojtech-hruban": {
+  "id": "46519",
+  "name": "Vojtěch Hruban",
+  "official_games": 595,
+  "games": 327,
+  "pts": 3026,
+  "reb": 804,
+  "ast": 529,
+  "fg3m": 328,
+  "stl": 282,
+  "blk": 85,
+  "max": {
+   "fg3m": [
+    6,
+    "2021-10-02"
+   ],
+   "reb": [
+    11,
+    "2022-03-03"
+   ],
+   "pts": [
+    38,
+    "2012-02-25"
+   ],
+   "ast": [
+    8,
+    "2014-04-08"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2017-10-07",
+    "pts": 5,
+    "reb": 2,
+    "ast": 2,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2017-12-11",
+    "pts": 8,
+    "reb": 1,
+    "ast": 3,
+    "fg3m": 2,
+    "stl": 2,
+    "blk": 1
+   },
+   {
+    "date": "2018-01-03",
+    "pts": 14,
+    "reb": 2,
+    "ast": 2,
+    "fg3m": 2,
+    "stl": 0,
+    "blk": 0
+   },
+   {
+    "date": "2018-01-20",
+    "pts": 12,
+    "reb": 2,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 3,
+    "blk": 0
+   },
+   {
+    "date": "2018-02-03",
+    "pts": 21,
+    "reb": 3,
+    "ast": 5,
+    "fg3m": 5,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2018-05-05",
+    "pts": 12,
+    "reb": 6,
+    "ast": 1,
+    "fg3m": 1,
+    "stl": 1,
+    "blk": 0
+   },
+   {
+    "date": "2025-01-25",
+    "pts": 9,
+    "reb": 3,
+    "ast": 0,
+    "fg3m": 1,
+    "stl": 0,
+    "blk": 1
+   }
+  ]
+ },
+ "vojtech-sykora": {
+  "id": "58072",
+  "name": "Vojtěch Sýkora",
+  "official_games": 127,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    6,
+    "2024-03-31"
+   ],
+   "reb": [
+    19,
+    "2023-12-20"
+   ],
+   "pts": [
+    24,
+    "2024-03-10"
+   ],
+   "ast": [
+    16,
+    "2023-10-24"
+   ]
+  },
+  "gaps": []
+ },
+ "vojtech-synacek": {
+  "id": "106604",
+  "name": "Vojtěch Synáček",
+  "official_games": 52,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-04-29"
+   ],
+   "reb": [
+    5,
+    "2026-12-12"
+   ],
+   "pts": [
+    25,
+    "2026-02-14"
+   ],
+   "ast": [
+    10,
+    "2026-12-18"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2026-02-14",
+    "pts": 25,
+    "reb": 1,
+    "ast": 0,
+    "fg3m": 2,
+    "stl": 3,
+    "blk": 0
+   },
+   {
+    "date": "2026-12-27",
+    "pts": 5,
+    "reb": 0,
+    "ast": 2,
+    "fg3m": 0,
+    "stl": 0,
+    "blk": 0
+   }
+  ]
+ },
+ "vojtech-vaclav-melsa": {
+  "id": "110240",
+  "name": "Vojtěch Václav Melša",
+  "official_games": 0,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {},
+  "gaps": []
+ },
+ "xavier-johnson": {
+  "id": "143632",
+  "name": "Xavier Johnson",
+  "official_games": 17,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    4,
+    "2026-12-22"
+   ],
+   "reb": [
+    6,
+    "2026-11-15"
+   ],
+   "pts": [
+    23,
+    "2026-10-28"
+   ],
+   "ast": [
+    10,
+    "2026-11-15"
+   ]
+  },
+  "gaps": []
+ },
+ "xavion-brown": {
+  "id": "143407",
+  "name": "Xavion Brown",
+  "official_games": 16,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    1,
+    "2026-12-05"
+   ],
+   "reb": [
+    10,
+    "2026-11-14"
+   ],
+   "pts": [
+    21,
+    "2026-10-28"
+   ],
+   "ast": [
+    10,
+    "2026-09-26"
+   ]
+  },
+  "gaps": []
+ },
+ "zaccharie-mortant": {
+  "id": "142914",
+  "name": "Zaccharie Mortant",
+  "official_games": 13,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    3,
+    "2026-10-17"
+   ],
+   "reb": [
+    5,
+    "2026-12-27"
+   ],
+   "pts": [
+    20,
+    "2026-09-17"
+   ],
+   "ast": [
+    5,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "zachary-court-smith": {
+  "id": "146127",
+  "name": "Zachary Kurt Smith",
+  "official_games": 3,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-19"
+   ],
+   "reb": [
+    4,
+    "2026-12-27"
+   ],
+   "pts": [
+    5,
+    "2026-12-19"
+   ],
+   "ast": [
+    2,
+    "2026-12-27"
+   ]
+  },
+  "gaps": []
+ },
+ "zed-jackson-key": {
+  "id": "138829",
+  "name": "Zed Jackson Key",
+  "official_games": 65,
+  "games": 0,
+  "pts": 0,
+  "reb": 0,
+  "ast": 0,
+  "fg3m": 0,
+  "stl": 0,
+  "blk": 0,
+  "max": {
+   "fg3m": [
+    0,
+    "2026-12-27"
+   ],
+   "reb": [
+    17,
+    "2026-03-29"
+   ],
+   "pts": [
+    27,
+    "2025-10-04"
+   ],
+   "ast": [
+    3,
+    "2026-02-07"
+   ]
+  },
+  "gaps": [
+   {
+    "date": "2025-10-04",
+    "pts": 27,
+    "reb": 7,
+    "ast": 1,
+    "fg3m": 0,
+    "stl": 1,
+    "blk": 3
+   }
+  ]
+ }
+}

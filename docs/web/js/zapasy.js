@@ -1,7 +1,9 @@
 {const $=i=>document.getElementById(i),M=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec']
-let sez=ZAPASY[0].s,mes='',tym=''
-const sezona=()=>ZAPASY.filter(z=>z.s===sez)
+let sez=SEZ[0],mes='',tym=''
+const sezona=()=>ZAPASY[sez]
+window.nactiZapasy=(s,Z)=>{ZAPASY[s]=Z;if(s===sez)kresli()}
 function kresli(){
+ if(!ZAPASY[sez]){const e=document.createElement('script');e.src=`${U.data}zapasy-${sez}.js`;document.body.append(e);return}
  const vs=sezona(),mesice=[...new Set(vs.map(z=>z.d.slice(0,7)))],tymy=[...new Set(vs.flatMap(z=>[z.a,z.b]))].sort((a,b)=>a.localeCompare(b,'cs'))
  if(!tymy.includes(tym))tym='';if(mes!=='all'&&!mesice.includes(mes))mes=tym?'all':mesice[0]
  document.querySelectorAll('.sezona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sez))
@@ -20,7 +22,7 @@ $('filtry').onclick=e=>{if(e.target.dataset.o){mes=e.target.dataset.o;kresli()}}
 // s vybraným týmem se ukáže celá sezóna, bez týmu poslední měsíc
 $('tym').onchange=e=>{tym=e.target.value;mes=tym?'all':'';kresli()}
 // nejbližší kolo; začaté zápasy zůstanou, dokud nepřibude výsledek, nejdéle tři hodiny
-{const ted=Date.now(),zac=z=>+new Date(`${z.d}T${z.h}`),hotove=new Set(ZAPASY.map(z=>z.i)),R=ROZPIS.filter(z=>!hotove.has(z.i)&&zac(z)>ted-108e5),DN=['ne','po','út','st','čt','pá','so']
+{const ted=Date.now(),zac=z=>+new Date(`${z.d}T${z.h}`),hotove=new Set(ZAPASY[SEZ[0]].map(z=>z.i)),R=ROZPIS.filter(z=>!hotove.has(z.i)&&zac(z)>ted-108e5),DN=['ne','po','út','st','čt','pá','so']
  // zápasy jednoho kola se hrají během několika dnů: seznam končí před pauzou delší než den a půl
  let n=1;while(n<R.length&&zac(R[n])-zac(R[n-1])<13e7)n++
  if(R.length){$('pristi').hidden=false;$('pristi').innerHTML=`<h2>Nejbližší zápasy</h2><div class="pris">${R.slice(0,n).map(z=>`<a href="${U.zapas(z.i)}"><span class="kd">${zac(z)<ted?'hraje se':`${DN[new Date(z.d).getDay()]} ${+z.d.slice(8)}.\u00a0${+z.d.slice(5,7)}. ${z.h}`}</span><b>${esc(z.a)}</b><b>${esc(z.b)}</b></a>`).join('')}</div>`}}

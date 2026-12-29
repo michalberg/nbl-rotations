@@ -7,8 +7,9 @@ window.vykresli=g=>{
  $('t1').innerHTML=odkTym(SEZONA,jm[1]);$('t2').innerHTML=odkTym(SEZONA,jm[2])
  tvcom($('tv'),TVCOM,'Záznam na TVCOM',LETOS?STRANKA:'')
  $('skore').innerHTML=`${S[1].score}:${S[2].score}<small>${datum(g.date)}${g.numOT?`<span class="po">${g.numOT>1?`po ${g.numOT}\u00a0prodlouženích`:'po prodloužení'}</span>`:''}</small>`
- if(g.incomplete){$('pozn').hidden=false;$('pozn').textContent=`Data FIBA LiveStats k\u00a0tomuto zápasu končí předčasně: ${g.incomplete.period}.\u00a0čtvrtina, ${g.incomplete.clock}\u00a0do konce, stav ${sk(1)}:${sk(2)}. Rotace a\u00a0statistiky zahrnují jen zaznamenanou část.`}
+ if(g.incomplete){$('pozn').hidden=false;$('pozn').textContent=!g.players[1].length?'FIBA LiveStats k\u00a0tomuto zápasu data nemá, známe jen výsledek.':`Data FIBA LiveStats k\u00a0tomuto zápasu končí předčasně: ${g.incomplete.period}.\u00a0čtvrtina, ${g.incomplete.clock}\u00a0do konce, stav ${sk(1)}:${sk(2)}. Rotace a\u00a0statistiky zahrnují jen zaznamenanou část.`}
 
+ if(!g.players[1].length){document.querySelectorAll('#zal,#s-hraci,.dve,main>details').forEach(e=>e.remove());return}
  // hráči: jedna tabulka pro rotace i box score
  // odstín políčka podle času na hřišti: celá minuta, přes 45 s, do 45 s, do 30 s, do 15 s
  const od=m=>m.fullMinute?100:m.onCourtSeconds>45?85:m.onCourtSeconds>30?50:m.onCourtSeconds>15?35:20
@@ -65,7 +66,7 @@ window.vykresli=g=>{
  const R=[],pr=(n,m,a)=>{const v=t=>su(t,a)?Math.round(su(t,m)/su(t,a)*100):0;R.push([n,v(1),v(2),1,t=>`${v(t)}\u00a0% <small>${su(t,m)}/${su(t,a)}</small>`])},c=(n,k,l=1,f)=>R.push([n,su(1,k),su(2,k),l,f||(t=>su(t,k))])
  R.push(['Body',sk(1),sk(2),1,t=>sk(t)]);pr('Střelba z\u00a0pole','fgm','fga');pr('Dvojky','fg2m','fg2a');pr('Trojky','fg3m','fg3a');pr('Trestné hody','ftm','fta')
  c('Doskoky','reb',1,t=>`${su(t,'reb')} <small>${su(t,'oreb')}+${su(t,'dreb')}</small>`);c('Asistence','ast');c('Zisky','stl');c('Bloky','blk');c('Ztráty','tov',0);c('Osobní chyby','pf',0)
- for(const[n,k]of[['Body ze ztrát soupeře','fromturnover'],['Body z\u00a0vymezeného území','paint'],['Body z\u00a0druhých šancí','secondchance'],['Body z\u00a0protiútoků','fastbreak']])R.push([n,q(1,k),q(2,k),1,t=>q(t,k)])
+ if(!BEZ_SITUACI(SEZONA))for(const[n,k]of[['Body ze ztrát soupeře','fromturnover'],['Body z\u00a0vymezeného území','paint'],['Body z\u00a0druhých šancí','secondchance'],['Body z\u00a0protiútoků','fastbreak']])R.push([n,q(1,k),q(2,k),1,t=>q(t,k)])
  R.push(['Body z\u00a0lavičky',x(1,'benchPts'),x(2,'benchPts'),1,t=>`${x(t,'benchPts')} <small>${sk(t)?Math.round(x(t,'benchPts')/sk(t)*100):0}\u00a0%</small>`],['Největší vedení',x(1,'biggestLead'),x(2,'biggestLead'),1,t=>x(t,'biggestLead')],['Nejdelší šňůra bodů',x(1,'biggestRun'),x(2,'biggestRun'),1,t=>x(t,'biggestRun')])
  $('srovtab').innerHTML=`<div class="par"><b>${esc(jm[1])}</b><span></span><b>${esc(jm[2])}</b></div>`+R.map(([n,a,b,l,f])=>`<div class="par"><span class="n ${(l?a>b:a<b)?'v':''}">${f(1)}</span><span>${n}</span><span class="n ${(l?b>a:b<a)?'v':''}">${f(2)}</span></div>${a+b?`<div class="delic"><i class="t1" style="flex:${a}"></i><i class="t2" style="flex:${b}"></i></div>`:''}`).join('')
 }
