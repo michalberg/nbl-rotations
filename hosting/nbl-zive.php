@@ -7,6 +7,7 @@ declare(strict_types=1);
 const SLOZKA = __DIR__ . '/nbl-zive-cache';
 const PLATNOST = 4;             // sekund mezi dotazy na zdroj, ať se dívá kdokoli
 const PLATNOST_KONEC = 86400;
+const SITUACE = ['fromturnover' => 'z', '2ndchance' => 'd', 'fastbreak' => 'r', 'pointsinthepaint' => 'v'];
 const HISTORIE = 20 * 60;       // tolik sekund hodin zpět dostane prohlížeč
 
 function zdroj(string $id): string
@@ -49,11 +50,13 @@ function zestihli(array $d): array
         }
         $tymy[] = ['n' => trim(preg_replace('/\s+/u', ' ', $d['tm'][$t]['name'])), 'k' => $d['tm'][$t]['code'] ?? '', 'h' => (object) $hraci];
     }
-    // [čtvrtina, zbývá sekund, tým, hráč, akce, druh, úspěch, skóre domácích, hostů], od začátku zápasu
+    // [čtvrtina, zbývá sekund, tým, hráč, akce, druh, úspěch, skóre domácích, hostů, situace], od začátku zápasu
+    // situace: z ze ztráty soupeře, d druhá šance, r protiútok, v vymezené území
     $akce = [];
     foreach (array_reverse($d['pbp'] ?? []) as $e) {
         $akce[] = [ctvrtina($e), sekundy($e['gt']), (int) $e['tno'], (int) $e['pno'], $e['actionType'], $e['subType'] ?? '',
-                   (int) $e['success'], (int) $e['s1'], (int) $e['s2']];
+                   (int) $e['success'], (int) $e['s1'], (int) $e['s2'],
+                   implode('', array_intersect_key(SITUACE, array_flip($e['qualifier'] ?? [])))];
     }
     $posledni = $d["pbp"][0] ?? null;
     return ['tymy' => $tymy, 'akce' => $akce,
