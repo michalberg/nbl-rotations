@@ -2279,7 +2279,7 @@
 "2963865": {"hall": "Víceúčelová hala Opava", "phase": "Základní část", "referees": ["Petr Hruša", "Veronika Vávrová", "Jan Jeřáb"], "commissioner": "Pavel Večeřa", "coaches": ["David Zach", "Karolis Abramavičius"], "assistants": [["Luděk Jurečka", "Kryštof Vlček"], ["Filip Koukol"]], "attendance": 1218},
 "2963866": {"hall": "SH Folimanka", "phase": "Základní část", "referees": ["Ivor Matějek", "Jakub Kremser", "František Syrovátka"], "commissioner": "Miroslav Macela", "coaches": ["Teo Hojč", "Peda Stamenkovic"], "assistants": [["Lukáš Feštr"], ["Chadwick Farrell Barnes"]]},
 "2963867": {"hall": "Sportcentrum SLUNETA", "phase": "Základní část", "referees": ["Michal Scholze", "Jan Baloun", "Pavel Podhůrský"], "commissioner": "Roman Šikner", "coaches": ["Tomáš Reimer", "Adam Choleva"], "assistants": [["Jakub Gabriel"], ["Norbert Kalabiška"]], "attendance": 1049},
-"2963868": {"hall": "ARMEX ENERGY Sportcentrum", "phase": "Základní část", "referees": ["Rudolf Salvetr", "Petr Blahout", "Tomáš Linhart"], "commissioner": "Pavel Hlaváček"},
+"2963868": {"hall": "ARMEX ENERGY Sportcentrum", "phase": "Základní část", "referees": ["Rudolf Salvetr", "Petr Blahout", "Tomáš Linhart"], "commissioner": "Pavel Hlaváček", "coaches": ["Tomáš Grepl", "Oren Amiel"], "assistants": [[], ["Eduard Kotásek", "Grzegorz Kożan"]], "attendance": 1200},
 "2964622": {"hall": "SH Královka", "phase": "Základní část", "commissioner": "Pavel Volejník"},
 "2964623": {"hall": "hala Gymnázium", "phase": "Základní část", "commissioner": "Antonín Kapl"},
 "2964870": {"hall": "GAPA Arena", "phase": "Základní část", "commissioner": "Robert Paulík"},
