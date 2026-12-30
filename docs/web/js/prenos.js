@@ -213,18 +213,23 @@ function precti(){const s=sledovani,w=s.w,W=w.videoWidth,H=w.videoHeight,n=Date.
  stavCteni('Statistiky běží podle obrazu.');document.body.classList.add('sedi')
  if(zaznam()){const jede=n-s.zmena<1600;if(!poz||poz[0]!==q||!jede||Math.abs(poz[1]-r.z)>1.2||m[1]!==r.z){poz=[q,r.z];cas0=n}if(bezi!==jede)pust(jede);return}
  // živě drží vrstvu zpoždění, aby jela i bez grafiky; mění se až podle víc čtení
- if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);if(s.odhady.length>7)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o)}
+ if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);s.odhadnuto=Date.now();if(s.odhady.length>7)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o);if(s.odhady.length>2)vlastni=true}
+// vlastní měření má přednost před společným
+let vlastni=false
 function zpoz(v){zpozdeni=Math.max(0,v);uloz('zpozdeni',zpozdeni.toFixed(1));minule=null}
 
 let zacal=false,volil=false,chyb=0
+// kdo čte čas z obrazu, pošle jednou za půl minuty naměřené zpoždění, ostatní podle něj dostanou lepší odhad
+const ZNACKA=Math.random().toString(36).slice(2,12).padEnd(6,'0');let poslano=0
+function mereni(){const s=sledovani,n=Date.now();if(!s||zaznam()||s.odhady.length<3||n-s.odhadnuto>18e4||n-poslano<3e4)return'';poslano=n;return`&k=${ZNACKA}&zp=${Math.min(9999,zpozdeni).toFixed(1)}`}
 // při potížích hostingu se rozestupy prodlužují až na minutu, u každého diváka trochu jinak, ať se všichni nevrátí naráz
 const znovu=s=>setTimeout(nacti,Math.min(60,s*2**chyb++)*1e3*(.8+Math.random()*.4))
 async function nacti(){let d
  // dokud je do zápasu daleko, nemá smysl se ptát
  if(PRED&&!D){const za=new Date(`${PRED.d}T${PRED.h}`)-Date.now()-20*6e4;if(za>0){$('stavd').textContent=video?'Statistiky se objeví, až zápas začne.':'';return setTimeout(nacti,Math.min(za,6e5))}}
- try{const r=await fetch(ZDROJ,{signal:AbortSignal.timeout(12e3)});d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return e.message==='Zápas zatím nemá data'?setTimeout(nacti,20000):znovu(D?5:20)}
+ try{const r=await fetch(ZDROJ+mereni(),{signal:AbortSignal.timeout(12e3)});d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return e.message==='Zápas zatím nemá data'?setTimeout(nacti,20000):znovu(D?5:20)}
  chyb=0
- const prvni=!D;D=d;rozdil=d.cas-Date.now()/1000;const zn=hod.at(-1)?.[0]||0;hod.push(...d.hodiny.filter(h=>h[0]>zn));podpis='';kresliOzap()
+ const prvni=!D;D=d;rozdil=d.cas-Date.now()/1000;if(d.zpozdeni!=null&&!vlastni&&Math.abs(d.zpozdeni-zpozdeni)>2)zpoz(d.zpozdeni);const zn=hod.at(-1)?.[0]||0;hod.push(...d.hodiny.filter(h=>h[0]>zn));podpis='';kresliOzap()
  if(prvni){document.body.classList.add('mam');if(!PRED){$('t1').textContent=d.tymy[0].n;$('t2').textContent=d.tymy[1].n}if(!PRED)document.title=`${d.tymy[0].n} – ${d.tymy[1].n}, přenos se statistikami`;
   zazn=d.konec;if(zazn){const p=Math.max(...d.akce.map(a=>a[0]));if(!video)poz=[p,0]}ukazOvladani()}
  if(d.akce.length&&!zacal){zacal=true;if(!volil&&scrollY<innerHeight/2)cast('tymy')}

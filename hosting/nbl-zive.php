@@ -8,6 +8,11 @@ const SLOZKA = __DIR__ . '/nbl-zive-cache';
 const PLATNOST = 4;             // sekund mezi dotazy na zdroj, ať se dívá kdokoli
 const PLATNOST_KONEC = 86400;
 const SITUACE = ['fromturnover' => 'z', '2ndchance' => 'd', 'fastbreak' => 'r', 'pointsinthepaint' => 'v'];
+// Zpoždění obrazu: počítače, které čtou čas z přenosu, posílají naměřené sekundy, ostatním se vrací prostřední hodnota
+const ZP_PLATI = 300;           // sekund, po kterých se měření zapomene
+const ZP_MEZE = [0, 180];       // co je mimo, je pozastavené video nebo chyba
+const ZP_OBVYKLE = [20, 80];    // jedno nebo dvě měření se berou, jen když leží tady
+const ZP_NEJVIC = 300;          // tolik měření se u zápasu nejvýš drží
 const HISTORIE = 20 * 60;       // tolik sekund hodin zpět dostane prohlížeč
 
 function zdroj(string $id): string
@@ -76,6 +81,19 @@ function zestihli(array $d): array
             'ted' => [ctvrtina(['period' => $d['period'] ?? 0, 'periodType' => $d['periodType'] ?? '']), sekundy((string) ($d['clock'] ?? '0:0'))]];
 }
 
+/** Společné zpoždění z čerstvých měření [čas, sekundy], null, když se na ně nedá spolehnout */
+function zpozdeni(array $mereni): ?float
+{
+    $s = array_column(array_filter($mereni, static fn($m) => $m[0] > time() - ZP_PLATI), 1);
+    sort($s);
+    $n = count($s);
+    if (!$n) {
+        return null;
+    }
+    $m = ($s[intdiv($n - 1, 2)] + $s[intdiv($n, 2)]) / 2;
+    return $n > 2 || ($m >= ZP_OBVYKLE[0] && $m <= ZP_OBVYKLE[1]) ? round($m, 1) : null;
+}
+
 date_default_timezone_set('Europe/Prague');
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
@@ -137,7 +155,29 @@ if (!$z['data']['konec'] && ($p = fopen(SLOZKA . "/$id-divaci.json", 'c+')) && f
     fwrite($p, json_encode($pocty));
     fclose($p);
 }
+// Měření zpoždění: k je náhodná značka otevřené stránky, ať má každý počítač jen jeden, poslední údaj
+$zpozdeni = null;
+if (!$z['data']['konec']) {
+    $soubor = SLOZKA . "/$id-zpozdeni.json";
+    $nacti = static fn(): array => (is_file($soubor) ? json_decode((string) file_get_contents($soubor), true) : null) ?: [];
+    $mereni = $nacti();
+    $k = (string) ($_GET['k'] ?? '');
+    $zp = (string) ($_GET['zp'] ?? '');
+    if (preg_match('/^[a-z0-9]{6,12}$/D', $k) && preg_match('/^\d{1,4}(\.\d)?$/D', $zp) && $zp >= ZP_MEZE[0] && $zp <= ZP_MEZE[1]
+        && ($zamek = fopen(SLOZKA . "/$id-zpozdeni.zamek", 'c')) && flock($zamek, LOCK_EX)) {
+        $mereni = array_filter($nacti(), static fn($m) => $m[0] > time() - ZP_PLATI);
+        if (isset($mereni["_$k"]) || count($mereni) < ZP_NEJVIC) {
+            $mereni["_$k"] = [time(), (float) $zp];
+            if (file_put_contents("$soubor.novy", json_encode($mereni)) !== false) {
+                rename("$soubor.novy", $soubor);
+            }
+        }
+        flock($zamek, LOCK_UN);
+    }
+    $zpozdeni = zpozdeni($mereni);
+}
 $od = microtime(true) - HISTORIE;
 ob_start('ob_gzhandler');
-echo json_encode(['cas' => round(microtime(true), 1), 'hodiny' => array_values(array_filter($z['hodiny'], static fn($h) => $h[0] >= $od))]
+echo json_encode(['cas' => round(microtime(true), 1), 'zpozdeni' => $zpozdeni,
+    'hodiny' => array_values(array_filter($z['hodiny'], static fn($h) => $h[0] >= $od))]
     + $z['data'], JSON_UNESCAPED_UNICODE);
