@@ -40,6 +40,12 @@ function ctvrtina(array $e): int
     return (int) $e['period'] + (($e['periodType'] ?? '') === 'OVERTIME' ? 4 : 0);
 }
 
+/** Celé jméno osoby z týmu nebo ze stolku, prázdné, když ho zdroj nemá */
+function jmeno($o): string
+{
+    return is_array($o) ? trim(preg_replace('/\s+/u', ' ', ($o['firstName'] ?? '') . ' ' . ($o['familyName'] ?? ''))) : '';
+}
+
 function zestihli(array $d): array
 {
     $tymy = [];
@@ -49,7 +55,9 @@ function zestihli(array $d): array
             $hraci[$n] = [$p['scoreboardName'] ?? $p['name'] ?? '', (string) ($p['shirtNumber'] ?? ''), (int) ($p['starter'] ?? 0),
                            trim(($p['firstName'] ?? '') . ' ' . ($p['familyName'] ?? ''))];
         }
-        $tymy[] = ['n' => trim(preg_replace('/\s+/u', ' ', $d['tm'][$t]['name'])), 'k' => $d['tm'][$t]['code'] ?? '', 'h' => (object) $hraci];
+        $tymy[] = ['n' => trim(preg_replace('/\s+/u', ' ', $d['tm'][$t]['name'])), 'k' => $d['tm'][$t]['code'] ?? '', 'h' => (object) $hraci,
+                   'tr' => jmeno($d['tm'][$t]['coachDetails'] ?? null),
+                   'as' => array_values(array_filter(array_map(static fn($n) => jmeno($d['tm'][$t]["assistcoach{$n}Details"] ?? null), [1, 2, 3])))];
     }
     // [čtvrtina, zbývá sekund, tým, hráč, akce, druh, úspěch, skóre domácích, hostů, situace], od začátku zápasu
     // situace: z ze ztráty soupeře, d druhá šance, r protiútok, v vymezené území
@@ -60,7 +68,10 @@ function zestihli(array $d): array
                    implode('', array_intersect_key(SITUACE, array_flip($e['qualifier'] ?? [])))];
     }
     $posledni = $d["pbp"][0] ?? null;
+    $stolek = $d['officials'] ?? [];
     return ['tymy' => $tymy, 'akce' => $akce,
+            'rozhodci' => array_values(array_filter(array_map(static fn($n) => jmeno($stolek["referee$n"] ?? null), [1, 2, 3]))),
+            'komisar' => jmeno($stolek['commissioner'] ?? null), 'divaci' => (int) ($d['attendance'] ?? 0),
             'konec' => $posledni && $posledni['actionType'] === 'game' && $posledni['subType'] === 'end',
             'ted' => [ctvrtina(['period' => $d['period'] ?? 0, 'periodType' => $d['periodType'] ?? '']), sekundy((string) ($d['clock'] ?? '0:0'))]];
 }
