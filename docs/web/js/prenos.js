@@ -5,8 +5,8 @@
 if(!PRED&&NAHLEDY.includes(ID))location.replace(U.zapas(ID)+'#prenos')
 let video=false // bez puštěného přenosu není co slaďovat, statistiky jedou bez zpoždění
 const ZDROJ=(['127.0.0.1','localhost'].includes(location.hostname)?'/':'https://michalberg.savana-hosting.cz/')+'nbl-zive.php?z='+ID
-const ODHAD=40,KARTA=7000,SNIMEK=12000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
-let D=null,hod=[],rozdil=0,zpozdeni=+(cti('zpozdeni')||ODHAD),poz=null,bezi=false,cas0=0,index=0,minule=null,fronta=[],karta=null,panel={hriste:false,tymy:false},podpis='',autom=cti('vrstva')!=='rucne',S=null,ku=null,uz=new Set(),pauzaOd=0,kartaKonec=0
+const ODHAD=40,KARTA=7000,STOJI=4000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
+let D=null,hod=[],rozdil=0,zpozdeni=+(cti('zpozdeni')||ODHAD),poz=null,bezi=false,cas0=0,index=0,minule=null,fronta=[],karta=null,panel={hriste:false,tymy:false},podpis='',autom=cti('vrstva')!=='rucne',S=null,ku=null,uz=new Set(),kartaKonec=0
 const{delka,uplynulo,hh,body,bodu}=DEJE,ctv=p=>p>4?`${p-4}.${N}prodl.`:`${p}.${N}čtvrtina`
 const kolik=(p,s)=>{let n=0;for(const a of D.akce){if(a[0]>p||a[0]===p&&a[1]<s)break;n++}return n}
 
@@ -149,13 +149,13 @@ function kresliCasy(){document.querySelectorAll('[data-m]').forEach(e=>{const[t,
 let misto={}
 function kresliOzap(){const R=[['Hala',misto.hala],['Diváci',D.divaci?D.divaci.toLocaleString('cs-CZ'):''],['Rozhodčí',(D.rozhodci||[]).join(', ')],['Komisař',D.komisar]].filter(r=>r[1]);$('ozap').hidden=!R.length;$('ozap').lastElementChild.innerHTML=R.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}
 
-// co je právě v obraze: ručně zapnuté panely zůstávají, automatika je přidává, jen když hra stojí
-function kresliPanely(n,c,u){const V={...panel},p=autom&&DEJE.pauza(D.akce,n,c),uzky=innerWidth<=700
- if(!p)fronta=fronta.filter(k=>k.k!=='prehled')
- // na mobilu se karta a srovnání týmů do obrazu vedle sebe nevejdou, proto se střídají
- if(!p||uzky&&(karta||fronta.length))pauzaOd=0;else{pauzaOd||=Date.now();const trva=Date.now()-pauzaOd
-  if((p==='timeout'||p==='ctvrtina')&&(!uzky||trva>SNIMEK))prehled(n,u,`${c[0]}-${Math.ceil(c[1]-.01)}`)
-  const R=(p==='zacatek'?['hriste']:p==='konec'||uzky?['tymy']:['tymy','hriste']).filter(k=>!panel[k]);if(R.length&&!panel.tymy)V[R[Math.floor(trva/SNIMEK)%R.length]]=true}
+// samy se ukazují jen karty, panely zapíná divák. V přestávce se jednou připomenou trvající šňůry a fauly
+let prest={k:''}
+function kresliPanely(n,c,u){const V={...panel},p=autom&&DEJE.pauza(D.akce,n,c)
+ if(p!=='timeout'&&p!=='ctvrtina'){fronta=fronta.filter(k=>k.k!=='prehled');prest={k:''}}
+ else{const klic=`${c[0]}-${Math.ceil(c[1]-.01)}`;if(prest.k!==klic)prest={k:klic,zac:Date.now()};if(!karta&&!fronta.length&&Date.now()-prest.zac>STOJI)prehled(n,u,klic)}
+ // v úzkém okně se srovnání a karta nad sebe nevejdou
+ if(innerWidth<=700&&karta)V.tymy=false
  for(const k in V)if($(k).hidden===V[k])$(k).hidden=!V[k]}
 
 // zápas, který skončí během sledování, se dohraje v živém režimu
@@ -243,9 +243,9 @@ if(!PRED||TV&&location.hash==='#prenos')pustVideo();else if(TV){$('tv').innerHTM
 $('cist').onclick=sleduj;$('info').onclick=()=>{const b=$('napov').hidden;$('napov').hidden=!b;$('info').setAttribute('aria-expanded',b)}
 // kde prohlížeč obraz číst neumí, tlačítko není a zůstane jen vysvětlení
 function ukazOvladani(){const jde=UMI&&!!TV;$('cist').hidden=!jde;if(jde&&zaznam())stavCteni('Po zapnutí se statistiky ukážou i\u00a0pod videem.');if(!jde)$('zprava').innerHTML=zaznam()?`Statistiky k${N}záznamu fungují jen v${N}Chromu a${N}Edgi na počítači. <a href="${U.zapas(ID)}">Výsledek a${N}statistiky zápasu</a>`:`Statistiky přímo v${N}obraze fungují jen v${N}Chromu a${N}Edgi na počítači, tady je najdeš pod videem.`}
-// Události (karty a přestávky) a trvale zapnuté panely
+// Události (karty) a panely, každé tlačítko zapíná a vypíná jen svou věc
 const ukaz=()=>{document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.panel==='autom'?autom:panel[b.dataset.panel]));if(D)tik()}
-document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const k=b.dataset.panel;if(k==='autom'){autom=!autom;uloz('vrstva',autom?'auto':'rucne');if(autom)for(const x in panel)panel[x]=false;else{fronta=[];karta=null}}
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const k=b.dataset.panel;if(k==='autom'){autom=!autom;uloz('vrstva',autom?'auto':'rucne');if(!autom){fronta=[];karta=null}}
  else{panel[k]=!panel[k];}
  ukaz()});ukaz();for(const k in panel)$(k).hidden=true
 // vlastní celá obrazovka: tlačítko v přehrávači by zvětšilo jen video bez vrstvy; iPhone ji pro stránku neumí, tam se scéna roztáhne přes okno
