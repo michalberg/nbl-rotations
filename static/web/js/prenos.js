@@ -202,10 +202,8 @@ function konecCteni(){if(!sledovani)return;clearInterval(sledovani.casovac);sled
 function zapnuto(b){$('cist').textContent=b?'Vypnout statistiky v\u00a0obraze':'Zapnout statistiky v\u00a0obraze';document.body.classList.toggle('vobraze',b);document.body.classList.remove('sedi')}
 // čtvrtinu grafika v prodloužení neukazuje číslem, pak ji určí skóre; přečtené skóre musí sedět s daty kolem toho času
 function sediSkore(p,s,a,b){let x=0,y=0;const c=uplynulo(p,s);let ok=!a&&!b&&c<60;for(const e of D.akce){const u=uplynulo(e[0],e[1]);if(u>c+20)break;if(e[2]===1)x+=body(e);else if(e[2]===2)y+=body(e);if(x===a&&y===b)ok=true;else if(u<c-20)ok=false}return ok}
-function precti(){const s=sledovani,w=s.w,W=w.videoWidth,H=w.videoHeight,n=Date.now();if(!D||!W)return
- // přehrávač nemusí mít poměr 16:9, obraz je pak uprostřed
- const sw=Math.min(W,H*16/9),sh=sw*9/16,c=s.c??=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d',{willReadFrequently:true}).drawImage(w,(W-sw)/2,(H-sh)/2,sw,sh,0,0,sw,sh)
- const r=OBRAZ.precti(c,sw,sh,s.druh);if(!r){if(n-s.videt>3000){s.druh=null;s.min=null;if(zaznam()&&bezi)pust(false);stavCteni(s.videt?'Skóre a\u00a0čas teď v\u00a0obraze nejsou, čekám na ně.':sw<840?'Skóre a\u00a0čas nejde přečíst, obraz je malý. Zvětši okno.':'Hledám v\u00a0obraze skóre a\u00a0čas.')}return}
+function precti(){const s=sledovani,w=s.w,n=Date.now();if(!D||!w.videoWidth)return
+ const c=s.c??=document.createElement('canvas'),{sw,sh,od,do:po}=OBRAZ.platno(w,$('video').firstElementChild,c),r=OBRAZ.precti(c,sw,sh,s.druh);if(!r){if(n-s.videt>3000){s.druh=null;s.min=null;if(zaznam()&&bezi)pust(false);stavCteni(po<.93||od>.87?'Skóre a\u00a0čas jsou mimo okno, posuň stránku, ať je vidět spodek videa.':s.videt?'Skóre a\u00a0čas teď v\u00a0obraze nejsou, čekám na ně.':sw<840?'Skóre a\u00a0čas nejde přečíst, obraz je malý. Zvětši okno.':'Hledám v\u00a0obraze skóre a\u00a0čas.')}return}
  const maS=r.s1!=null&&r.s2!=null,P=r.ctv?[r.ctv]:[...new Set(D.akce.map(e=>e[0]))].reverse(),p=maS?P.find(p=>r.z<=delka(p)&&sediSkore(p,r.z,r.s1,r.s2)):s.p===r.ctv||!r.ctv?s.p:null
  // skóre v datech ještě není nebo se právě přepisuje: stačí čtvrtina z předchozího čtení, nová až po šesti shodných
  s.bez=p!=null||s.pct!==r.ctv?0:(s.bez||0)+1;s.pct=r.ctv;const q=p??(r.ctv&&(r.ctv===s.p||s.bez>=5)&&r.z<=600?r.ctv:null);if(q==null)return

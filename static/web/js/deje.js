@@ -85,16 +85,16 @@ function prubeh(D,n,esc){const R=[],A=D.akce,P={},sk=[0,0],jm=(t,h)=>esc(D.tymy[
  for(let i=0;i<n;i++){const e=A[i],[p,s,t,h,a,d,u]=e,kdo=t?jm(t,h):'',b=body(e);if(b)sk[t-1]+=b
   const novy=(co,x={})=>{r={p,s,t,h,a,kdo,co,...x};R.push(r)},k=t+'-'+h,moje=P[k]??={b:0,f:0};moje.b+=b
   // kolikátý doskok, asistence, zisk, ztráta nebo blok hráče to v zápase je
-  const pocet=(co='')=>{if(!h)return'';moje[a]=(moje[a]||0)+1;return`${moje[a]}.${N}${co}v${N}zápase`},za=x=>x&&', '+x,vz=x=>x&&` (${x})`
+  const pocet=(co='')=>{if(!h)return'';moje[a]=(moje[a]||0)+1;return`${moje[a]}.${N}${co}v${N}zápase`},vz=x=>x&&` (${x})`
   const blizko=(...druhy)=>{for(let j=R.length-1;j>=Math.max(0,R.length-4);j--){const q=R[j];if(q.p===p&&Math.abs(q.s-s)<=2&&druhy.includes(q.a))return q}return null}
   if(strela(e))novy(a==='3pt'?'trojka':DRUH(d),b?{kos:1,sk:sk.join(':'),b:moje.b}:{co:(a==='3pt'?'trojka':DRUH(d))+' vedle'})
   else if(a==='freethrow'){const q=blizko('freethrow');if(q&&q.t===t&&q.h===h){q.m+=u?1:0;q.z++;q.sk=sk.join(':');q.b=moje.b;q.kos=q.m>0}else novy('',{m:u?1:0,z:1,kos:!!u,sk:sk.join(':'),b:moje.b})}
   else if(a==='assist'){const c=pocet(),q=blizko('2pt','3pt','freethrow');if(q)q.dal=`asistence ${kdo}${vz(c)}`}
-  else if(a==='block'){const c=pocet(),q=blizko('2pt','3pt');if(q)q.dal=`blok ${kdo}${vz(c)}`;else novy('blok'+za(c))}
-  else if(a==='steal'){const c=pocet(),q=blizko('turnover');if(q)q.dal=`zisk ${kdo}${vz(c)}`;else novy('zisk'+za(c))}
-  else if(a==='turnover'){const c=pocet();if(d==='offensive'&&blizko('foul'))continue;novy('ztráta'+(ZTR[d]?`, ${ZTR[d]}`:'')+za(c))}
-  else if(a==='rebound'){if(h||t)novy(h?d==='offensive'?'útočný doskok'+za(pocet('doskok'+N)):'doskok'+za(pocet()):'týmový doskok')}
-  else if(a==='foul'){const o=!/^(coach|bench)/.test(d);if(o&&h)moje.f++;novy((CHY[d]||'osobní chyba')+(o&&h?`, ${moje.f}.${N}v${N}zápase`:''),{zle:o&&(moje.f>=4||moje.f===3&&p<=2)})}
+  else if(a==='block'){const c=pocet(),q=blizko('2pt','3pt');if(q)q.dal=`blok ${kdo}${vz(c)}`;else novy('blok'+vz(c))}
+  else if(a==='steal'){const c=pocet(),q=blizko('turnover');if(q)q.dal=`zisk ${kdo}${vz(c)}`;else novy('zisk'+vz(c))}
+  else if(a==='turnover'){const c=pocet();if(d==='offensive'&&blizko('foul'))continue;novy('ztráta'+(ZTR[d]?`, ${ZTR[d]}`:'')+vz(c))}
+  else if(a==='rebound'){if(h||t)novy(h?d==='offensive'?'útočný doskok'+vz(pocet('doskok'+N)):'doskok'+vz(pocet()):'týmový doskok')}
+  else if(a==='foul'){const o=!/^(coach|bench)/.test(d);if(o&&h)moje.f++;novy((CHY[d]||'osobní chyba')+(o&&h?` (${moje.f}.${N}v${N}zápase)`:''),{zle:o&&(moje.f>=4||moje.f===3&&p<=2)})}
   else if(a==='substitution'){const q=R.findLast?.(q=>q.a==='substitution'&&q.t===t&&q.p===p&&q.s===s);const w=q||(novy('',{dovn:[],ven:[]}),r);(d==='in'?w.dovn:w.ven).push(kdo);w.kdo=''}
   else if(a==='timeout'){if(d!=='officials')novy('time-out')}
   else if(a==='headcoachchallenge')novy('trenér žádá o'+N+'kontrolu videa')
