@@ -163,15 +163,22 @@ if (!$z['data']['konec']) {
     $mereni = $nacti();
     $k = (string) ($_GET['k'] ?? '');
     $zp = (string) ($_GET['zp'] ?? '');
-    if (preg_match('/^[a-z0-9]{6,12}$/D', $k) && preg_match('/^\d{1,4}(\.\d)?$/D', $zp) && $zp >= ZP_MEZE[0] && $zp <= ZP_MEZE[1]
+    if (preg_match('/^[a-z0-9]{6,12}$/D', $k) && preg_match('/^\d{1,4}(\.\d)?$/D', $zp)
         && ($zamek = fopen(SLOZKA . "/$id-zpozdeni.zamek", 'c')) && flock($zamek, LOCK_EX)) {
+        $uloz = static fn(string $kam, array $co) => file_put_contents("$kam.novy", json_encode($co)) !== false && rename("$kam.novy", $kam);
         $mereni = array_filter($nacti(), static fn($m) => $m[0] > time() - ZP_PLATI);
-        if (isset($mereni["_$k"]) || count($mereni) < ZP_NEJVIC) {
+        $vmezich = $zp >= ZP_MEZE[0] && $zp <= ZP_MEZE[1];
+        if ($vmezich && (isset($mereni["_$k"]) || count($mereni) < ZP_NEJVIC)) {
             $mereni["_$k"] = [time(), (float) $zp];
-            if (file_put_contents("$soubor.novy", json_encode($mereni)) !== false) {
-                rename("$soubor.novy", $soubor);
-            }
+            $uloz($soubor, $mereni);
         }
+        // Záznam pro pozdější vyhodnocení, za každou minutu: počet počítačů, výsledek, nejmenší, největší a poslední hodnota mimo meze
+        $prubeh = SLOZKA . "/$id-zpozdeni-prubeh.json";
+        $radky = (is_file($prubeh) ? json_decode((string) file_get_contents($prubeh), true) : null) ?: [];
+        $minuta = date('Y-m-d H:i');
+        $s = array_column($mereni, 1) ?: [null];
+        $radky[$minuta] = [count($mereni), zpozdeni($mereni), min($s), max($s), $vmezich ? $radky[$minuta][4] ?? null : (float) $zp];
+        $uloz($prubeh, $radky);
         flock($zamek, LOCK_UN);
     }
     $zpozdeni = zpozdeni($mereni);
