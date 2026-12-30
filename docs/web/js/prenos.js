@@ -47,6 +47,8 @@ function novinky(od,po,u0,u,c){if(!autom)return;const V=DEJE.karty(D,od,po,u0,u,
  for(const{t,p,m,k}of milT(S)){const d=drive.get(k),dd=/double$/.test(m.k);if(!m.zbyva&&d?.zbyva!==0)V.push({t,jm:p.jm,c:p.c,co:m.co,cis:m.stav==='dosaženo'?'milník':m.stav,v:m.k==='double-double'?2:1,k})
   else if(m.zbyva&&m.zbyva<=2&&!(d&&d.zbyva<=2))V.push({t,jm:p.jm,c:p.c,co:`${dd?'blízko: ':''}${m.co}`,cis:m.stav,v:m.k==='triple-double'?2:3,k:k+'blizko'})}
  for(const k of V)if(k.co==='trestné hody'){const s=sezTH(S.T[k.t-1][k.h],k.t);if(s)k.cis+=` · v${N}sezóně ${s}`}
+ // bloky a zisky: součet v sezóně i s tímto zápasem
+ for(const k of V){const i=['blok','zisk'].indexOf(k.co),p=i>=0&&S.T[k.t-1][k.h],s=p&&kariera(p,k.t)?.bz;if(s)k.cis+=` · v${N}sezóně celkem ${s[i]+p[i?'stl':'blk']}`}
  const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}${k.k.startsWith('kos')?k.cis:''}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
  fronta.sort((a,b)=>a.v-b.v||a.cas-b.cas)}
 function kresliKartu(){const n=Date.now();if(karta&&n>karta.do){karta=null;kartaKonec=n}

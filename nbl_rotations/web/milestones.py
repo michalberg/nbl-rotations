@@ -20,7 +20,7 @@ def _pred(O,z,K):
     # rekord z profilu ligy platí, jen když padl před tímto zápasem
     rek=lambda k:next((v for v,d in [K['max'].get(k,[0,''])] if d<z['d']),0) if K else 0
     return dict(z=len(H)+(K['games'] if K else 0)+len(G),nbl=int(bool(K)),c=[sum(c(e,k) for _,e in H)+(K[k] if K else 0)+sum(g[k] for g in G) for k in SOUCTY],
-        p=[round(sum(c(e,k) for e in letos)/len(letos),1) if letos else 0 for k in SOUCTY],th=[sum(c(e,k) for e in letos) for k in('ftm','fta')],m=[max([rek(k)]+[c(e,k) for _,e in H]) for k in MAXIMA])
+        p=[round(sum(c(e,k) for e in letos)/len(letos),1) if letos else 0 for k in SOUCTY],th=[sum(c(e,k) for e in letos) for k in('ftm','fta')],bz=[sum(c(e,k) for e in letos) for k in('blk','stl')],m=[max([rek(k)]+[c(e,k) for _,e in H]) for k in MAXIMA])
 
 
 def _sezony(O,K):

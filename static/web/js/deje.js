@@ -61,7 +61,8 @@ function karty(D,od,po,u0,u,c,kratce){const A=D.akce,V=[],S=stav(D,po,u),tym=t=>
    const zaj=b&&(q>=10&&q-b<10?`${bodu(q)} ve${N}${p>4?'prodloužení':p+`.${N}čtvrtině`}`.replace(/ve(\u00a0[14])/,'v$1'):sam>=8&&sam-b<8?`posledních ${sam}${N}bodů týmu`:strela(e)&&rada>=4?`${rada}.${N}proměněná střela v${N}řadě`:'')
    if(strela(e)||th){const as=strela(e)&&A.slice(i+1,i+4).find(f=>f[4]==='assist'&&f[2]===t&&f[1]===e[1])
     pr((th?'trestné hody':a==='3pt'?'trojka':/dunk/.test(d)?'smeč':'koš')+(as?`, asistence ${S.T[t-1][as[3]]?.jm||''}`:''),`<b>${x.pts}</b> b. · ${zaj||(th?`${x.ftm}/${x.fta} TH`:a==='3pt'?`${x.fg3m}/${x.fg3a} za tři`:`${x.fgm}/${x.fga} z${N}pole`)}`,zaj?2:3,'kos')}}
-  else if(a==='block')pr('blok',`<b>${x.blk}</b> ${x.blk===1?'blok':x.blk<5?'bloky':'bloků'} v${N}zápase`,3,'kos')}
+  else if(a==='block')pr('blok',`<b>${x.blk}</b> ${x.blk===1?'blok':x.blk<5?'bloky':'bloků'} v${N}zápase`,3,'kos')
+  else if(a==='steal')pr('zisk',`<b>${x.stl}</b> ${x.stl===1?'zisk':x.stl<5?'zisky':'zisků'} v${N}zápase`,3,'kos')}
  return V}
 
 // přestávka, během které hodiny stojí: time-out nebo konec čtvrtiny
