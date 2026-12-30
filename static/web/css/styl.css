@@ -614,6 +614,8 @@ body:not(.video) .prenos[data-cast=pred] #stranou{display:none}
 @media(max-width:700px){.hracstr.prenos #box .rtab.rtab.rtab{width:700px}.hracstr.prenos #box .rtab.rtab.rtab tr>td:first-child{background:#fff!important}}
 .hracstr.prenos #box .tab.tab.tab td.zle{font-weight:700}
 @media(max-width:700px){#box .rtab thead th:first-child{width:112px!important;min-width:0!important}#box .rtab thead th:nth-child(3){width:54px!important;min-width:0!important}#box .rtab thead .g{width:auto!important}}
+/* box score na telefonu: sloupce podle obsahu, jméno zůstává vlevo a zbytek se posouvá pod ním */
+@media(max-width:700px){.hracstr.prenos #box .tab.tab.tab:not(.rtab){table-layout:auto;width:max-content;min-width:100%}.hracstr.prenos #box .tab.tab.tab:not(.rtab) th{width:auto;min-width:0}.hracstr.prenos #box .tab.tab.tab:not(.rtab) tr>:not(:first-child){padding:0 4px;font-size:13px}.hracstr.prenos #box .tab.tab.tab:not(.rtab) tbody tr:nth-child(odd):not(.skup)>td:first-child{background:var(--pruh)}}
 /* volby jsou pod videem, v obraze jen na celé obrazovce */
 #scena:not(.pres,:fullscreen) .ovl2{display:none}
 .petka.pru{width:22em}.petka.pru>div{grid-template-columns:1.6em minmax(0,1fr) 2.7em 2.4em 2.2em 2.2em 1.9em}.petka.pru header{grid-template-columns:minmax(0,1fr) 2.7em 2.4em 2.2em 2.2em 1.9em}
