@@ -91,36 +91,36 @@ if ($rozpis && !in_array($id, array_column($rozpis['zapasy'], 'game_id'), true))
     exit('{"chyba":"Zápas není v rozpisu"}');
 }
 is_dir(SLOZKA) || mkdir(SLOZKA);
-$f = fopen(SLOZKA . "/$id.json", 'c+');
-$cti = static function () use ($f): array {
-    rewind($f);
-    return json_decode((string) stream_get_contents($f), true) ?: ['pokus' => 0, 'hodiny' => []];
-};
-flock($f, LOCK_SH);
-$z = $cti();
-flock($f, LOCK_UN);
+$soubor = SLOZKA . "/$id.json";
+$cti = static fn(): array => (is_file($soubor) ? json_decode((string) file_get_contents($soubor), true) : null) ?: ['pokus' => 0, 'hodiny' => []];
 $stare = static fn(array $z): bool => microtime(true) - $z['pokus'] >= (($z['data']['konec'] ?? false) ? PLATNOST_KONEC : PLATNOST);
-// Zdroje se ptá jen jeden dotaz, ostatní zatím dostanou poslední známý stav
-if ($stare($z) && flock($f, LOCK_EX | LOCK_NB)) {
-    $z = $cti();
-    if ($stare($z)) {
-        $d = stahni($id);
-        $z['pokus'] = $t = round(microtime(true), 1);
-        if ($d) {
-            $z['data'] = zestihli($d);
-            [$p, $s] = $z['data']['ted'];
-            $n = count($z['hodiny']);
-            // když hodiny stojí, stačí první a poslední okamžik
-            if ($n > 1 && array_slice($z['hodiny'][$n - 1], 1) === [$p, $s] && array_slice($z['hodiny'][$n - 2], 1) === [$p, $s]) {
-                array_pop($z['hodiny']);
+$z = $cti();
+// Zdroje se ptá jen jeden dotaz a drží přitom zámek. Ostatní na něj nečekají a hned dostanou poslední známý stav,
+// jen když ještě žádný není, počkají na první stažení.
+if ($stare($z)) {
+    $zamek = fopen(SLOZKA . "/$id.zamek", 'c');
+    if (flock($zamek, $z['pokus'] ? LOCK_EX | LOCK_NB : LOCK_EX)) {
+        $z = $cti();
+        if ($stare($z)) {
+            $d = stahni($id);
+            $z['pokus'] = $t = round(microtime(true), 1);
+            if ($d) {
+                $z['data'] = zestihli($d);
+                [$p, $s] = $z['data']['ted'];
+                $n = count($z['hodiny']);
+                // když hodiny stojí, stačí první a poslední okamžik
+                if ($n > 1 && array_slice($z['hodiny'][$n - 1], 1) === [$p, $s] && array_slice($z['hodiny'][$n - 2], 1) === [$p, $s]) {
+                    array_pop($z['hodiny']);
+                }
+                $z['hodiny'][] = [$t, $p, $s];
             }
-            $z['hodiny'][] = [$t, $p, $s];
+            // přejmenování vymění soubor naráz, nikdo tak nepřečte rozepsaný
+            if (file_put_contents("$soubor.novy", json_encode($z, JSON_UNESCAPED_UNICODE)) !== false) {
+                rename("$soubor.novy", $soubor);
+            }
         }
-        rewind($f);
-        ftruncate($f, 0);
-        fwrite($f, json_encode($z, JSON_UNESCAPED_UNICODE));
+        flock($zamek, LOCK_UN);
     }
-    flock($f, LOCK_UN);
 }
 if (empty($z['data'])) {
     http_response_code(404);

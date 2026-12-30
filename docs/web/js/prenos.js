@@ -216,11 +216,14 @@ function precti(){const s=sledovani,w=s.w,W=w.videoWidth,H=w.videoHeight,n=Date.
  if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);if(s.odhady.length>7)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o)}
 function zpoz(v){zpozdeni=Math.max(0,v);uloz('zpozdeni',zpozdeni.toFixed(1));minule=null}
 
-let zacal=false,volil=false
+let zacal=false,volil=false,chyb=0
+// při potížích hostingu se rozestupy prodlužují až na minutu, u každého diváka trochu jinak, ať se všichni nevrátí naráz
+const znovu=s=>setTimeout(nacti,Math.min(60,s*2**chyb++)*1e3*(.8+Math.random()*.4))
 async function nacti(){let d
  // dokud je do zápasu daleko, nemá smysl se ptát
  if(PRED&&!D){const za=new Date(`${PRED.d}T${PRED.h}`)-Date.now()-20*6e4;if(za>0){$('stavd').textContent=video?'Statistiky se objeví, až zápas začne.':'';return setTimeout(nacti,Math.min(za,6e5))}}
- try{const r=await fetch(ZDROJ);d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return setTimeout(nacti,D?5000:20000)}
+ try{const r=await fetch(ZDROJ,{signal:AbortSignal.timeout(12e3)});d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return e.message==='Zápas zatím nemá data'?setTimeout(nacti,20000):znovu(D?5:20)}
+ chyb=0
  const prvni=!D;D=d;rozdil=d.cas-Date.now()/1000;const zn=hod.at(-1)?.[0]||0;hod.push(...d.hodiny.filter(h=>h[0]>zn));podpis='';kresliOzap()
  if(prvni){document.body.classList.add('mam');if(!PRED){$('t1').textContent=d.tymy[0].n;$('t2').textContent=d.tymy[1].n}if(!PRED)document.title=`${d.tymy[0].n} – ${d.tymy[1].n}, přenos se statistikami`;
   zazn=d.konec;if(zazn){const p=Math.max(...d.akce.map(a=>a[0]));if(!video)poz=[p,0]}ukazOvladani()}
