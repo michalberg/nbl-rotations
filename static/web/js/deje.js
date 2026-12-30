@@ -46,7 +46,7 @@ function karty(D,od,po,u0,u,c,kratce){const A=D.akce,V=[],S=stav(D,po,u),tym=t=>
   if(b.bod<a.bod){const e=A.slice(od,po).find(e=>e[2]===t&&body(e)),d=e?cas(e)-(u0-a.bod):0;if(d>=180)V.push({...tym(t),co:`první body po ${hh(d)}`,cis:'',v:3,k:'sucho'+t})}}
  // smazaná ztráta: vyrovnání poté, co tým prohrával aspoň o deset
  {let r=0,dno=[0,0];for(let i=0;i<po;i++){const v=body(A[i]);if(!v)continue;r+=A[i][2]===1?v:-v;for(const t of[0,1]){const m=t?-r:r;if(m>=0){if(i>=od&&dno[t]>=10)V.push({...tym(t+1),co:m?'jde do vedení':'vyrovnává',cis:`v${N}zápase prohrával tým už o${N}${dno[t]}`,v:1,k:'obrat'});dno[t]=0}else dno[t]=Math.max(dno[t],-m)}}}
- for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a,d]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k)=>V.push({t,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm})
+ for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a,d]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k)=>V.push({t,h,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm})
   if(a==='foul'&&x.pf>=3){if(x.pf>=5)pr('vyloučení pro 5'+N+'chyb',bodu(x.pts),1,'faul');else pr(`${x.pf}.${N}osobní chyba`,x.pf===4?'hrozí vyloučení':p<=2?'ještě v'+N+'1.'+N+'poločase':bodu(x.pts),problem(x,p)?2:3,'faul')}
   // karta ke každému koši a trestným hodům, zajímavost nahradí běžný druhý řádek
   const b=body(e),th=a==='freethrow'&&/^(\d)of\1$/.test(d);if(b||th){

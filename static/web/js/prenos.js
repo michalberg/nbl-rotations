@@ -32,10 +32,21 @@ function kresliHlid(n,u){const R=[];const s=DEJE.snura(D.akce,n,u);if(s)R.push([
  for(const t of[1,2]){const x=DEJE.sucho(D.akce,n,u,t);if(x.bod>=120)R.push([t,krat(t-1),`${hh(x.bod)} bez bodu`,'']);else if(x.kos>=180)R.push([t,krat(t-1),`${hh(x.kos)} bez koše ze${N}hry`,''])}
  for(const{t,p,co,stav}of hlidane(S))R.push([t,p.jm,co,stav])
  $('hlid').innerHTML=R.slice(0,6).map(([t,k,co,st])=>`<div class="k${t}"><b>${esc(k)}</b><span>${co}${st?`<i>${st}</i>`:''}</span></div>`).join('');hlidMa=!!R.length;document.querySelectorAll('[data-panel=hlid]').forEach(b=>b.hidden=!hlidMa)}
+// trestné hody: úspěšnost v sezóně před tímto zápasem
+const sezTH=(p,t)=>{const s=p&&kariera(p,t)?.th;return s?.[1]?`${Math.round(s[0]/s[1]*100)}${N}% (${s[0]}/${s[1]})`:''}
+// hodiny při trestných hodech stojí, data už ale znají výsledek. Dokud se nerozběhnou nebo hody neproběhnou, ukáže se jen, kdo jde střílet
+let stani=['',0]
+function pockejNaTH(n,c){const z=Math.ceil(c[1]-.01);let i=n;while(i>0&&D.akce[i-1][0]===c[0]&&D.akce[i-1][1]===z)i--
+ const H=[];for(let j=i;j<n;j++)if(D.akce[j][4]==='freethrow')H.push(j);const klic=`${c[0]}-${z}`,novy=klic!==stani[0];if(novy)stani=[klic,Date.now()]
+ if(!video||!H.length||Date.now()-stani[1]>1e4+12e3*H.length)return n
+ if(autom&&stani[2]!==klic){stani[2]=klic;const kdo=new Set();for(const j of H){const[,,t,h,,d]=D.akce[j],x=D.tymy[t-1]?.h[h],p=S?.T[t-1]?.[h];if(!x||!p||kdo.has(t+'-'+h))continue;kdo.add(t+'-'+h)
+  const poc=+(/of(\d)/.exec(d)?.[1]||1),s=sezTH(p,t);fronta.unshift({t,jm:x[0],c:x[1],co:poc>1?`jde na ${poc===2?'dva':'tři'} trestné hody`:'jde na trestný hod',cis:[s&&`v${N}sezóně <b>${s}</b>`,p.fta&&`v${N}zápase ${p.ftm}/${p.fta}`].filter(Boolean).join(' · '),v:0,k:'th',cas:Date.now()})}}
+ return H[0]}
 // karty v obraze: každý koš, trestné hody, blok a faul od třetího, k tomu šňůry, období bez bodu a milníky. Důležitější jdou dřív, ostatní po chvíli propadnou
 function novinky(od,po,u0,u,c){if(!autom)return;const V=DEJE.karty(D,od,po,u0,u,c,krat),drive=new Map(milT(DEJE.stav(D,od,u0)).map(v=>[v.k,v.m]))
  for(const{t,p,m,k}of milT(S)){const d=drive.get(k),dd=/double$/.test(m.k);if(!m.zbyva&&d?.zbyva!==0)V.push({t,jm:p.jm,c:p.c,co:m.co,cis:m.stav==='dosaženo'?'milník':m.stav,v:m.k==='double-double'?2:1,k})
   else if(m.zbyva&&m.zbyva<=2&&!(d&&d.zbyva<=2))V.push({t,jm:p.jm,c:p.c,co:`${dd?'blízko: ':''}${m.co}`,cis:m.stav,v:m.k==='triple-double'?2:3,k:k+'blizko'})}
+ for(const k of V)if(k.co==='trestné hody'){const s=sezTH(S.T[k.t-1][k.h],k.t);if(s)k.cis+=` · v${N}sezóně ${s}`}
  const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}${k.k.startsWith('kos')?k.cis:''}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
  fronta.sort((a,b)=>a.v-b.v||a.cas-b.cas)}
 function kresliKartu(){const n=Date.now();if(karta&&n>karta.do){karta=null;kartaKonec=n}
@@ -62,7 +73,7 @@ let pctv=0,jenKose=false
 let cely=false
 function kresliPrubeh(n,c){const P=Math.max(1,c[0]),q=pctv&&pctv<=P?pctv:P,VSE=DEJE.prubeh(D,n,esc)
  $('pvol').innerHTML=Array.from({length:P},(_,i)=>`<button data-q="${i+1}" aria-pressed="${i+1===q}">${i>3?'P'+(i-3):'Q'+(i+1)}</button>`).join('')+`<button data-kose aria-pressed="${jenKose}">Jen body</button>`
- $('akce').innerHTML=radky(cely?VSE.filter(r=>r.p===q&&(!jenKose||r.kos||r.predel)):VSE.filter(r=>r.a!=='substitution').slice(0,4))||'<li class="predel">Zatím žádná akce.</li>'}
+ $('akce').innerHTML=radky(cely?VSE.filter(r=>r.p===q&&(!jenKose||r.kos||r.predel)):VSE.filter(r=>r.a!=='substitution').slice(0,5))||'<li class="predel">Zatím žádná akce.</li>'}
 const radky=R=>R.map(r=>r.predel?`<li class="predel">${r.co}</li>`:`<li class="t${r.t} ${r.kos?'kos':''}"><time>${hh(r.s)}</time><span class="klic"></span><span>${r.kdo?`<b>${r.kdo}</b> `:r.a==='substitution'?'':`<b>${esc(krat(r.t-1))}</b> `}<span class="${r.zle?'zle':''}">${r.co}</span>${r.kos?` <small>${bodu(r.b)}</small>`:''}${r.dal?`<small class="dop">${r.dal}</small>`:''}</span><span class="n">${r.kos?r.sk:''}</span></li>`).join('')
 function kresliTymy(n,c){const u=uplynulo(...c),A=D.akce.slice(0,n),P=Math.max(1,c[0]),L=p=>p>4?`P${p-4}`:`Q${p}`
  if(obd[0]==='q'&&+obd.slice(1)>P)obd='vse'
@@ -118,7 +129,7 @@ function tik(){if(!D)return
  let c;if(zaznam()){const n=Date.now();if(bezi&&poz&&sledovani)poz=[poz[0],Math.max(0,poz[1]-(n-cas0)/1000)];else if(bezi&&poz){const nove=Math.max(0,poz[1]-(n-cas0)/1000),st=D.akce.slice(index).find(e=>e[0]===poz[0]&&e[1]<poz[1]&&PISKOT.has(e[4]));if(st&&nove<=st[1]){poz=[poz[0],st[1]];pust(false)}else poz=[poz[0],nove]}cas0=n;c=poz}
  else c=hodinyV(ted()-(video?zpozdeni:0))||(hod[0]&&[hod[0][1],hod[0][2]])
  if(!c)return
- const n=kolik(c[0],Math.ceil(c[1]-.01)),u=uplynulo(...c);const f=Math.floor(u);minuleC=c;if(n!==index||f!==sek||!S)S=DEJE.stav(D,n,u)
+ const n=pockejNaTH(kolik(c[0],Math.ceil(c[1]-.01)),c),u=uplynulo(...c);const f=Math.floor(u);minuleC=c;if(n!==index||f!==sek||!S)S=DEJE.stav(D,n,u)
  // po skoku v záznamu nebo po sladění na jiné místo se karty zahodí, drobné posuny je nechají být
  if(!ku||u<ku[1]-5||u-ku[1]>=25){fronta=[];karta=null;uz.clear();ku=[n,u]}else if(n>ku[0]||f>Math.floor(ku[1])){novinky(ku[0],Math.max(n,ku[0]),ku[1],Math.max(u,ku[1]),c);ku=[Math.max(n,ku[0]),Math.max(u,ku[1])]}
  index=n;minule=u;$('cas').textContent=`${ctv(c[0])}, ${hh(c[1])}`
@@ -139,7 +150,7 @@ function slad(p,s,kdy=ted()){const t=okamzik(p,s);if(t==null)return(hod.length&&
 
 // koš podle klepnutí: vezme nejbližší koš v datech, šipkami se přejde na sousední, okamžik klepnutí zůstává
 let kos=null
-function ukazKos(){const{K,k,kdy}=kos,n=K[k],e=D.akce[n];let a=0,b=0;for(const x of D.akce.slice(0,n+1)){if(x[2]===1)a+=body(x);else b+=body(x)}
+function ukazKos(){const{K,k,kdy}=kos,n=K[k],e=D.akce[n];stani=[`${e[0]}-${e[1]}`,0,`${e[0]}-${e[1]}`];let a=0,b=0;for(const x of D.akce.slice(0,n+1)){if(x[2]===1)a+=body(x);else b+=body(x)}
  if(zaznam()){poz=[e[0],Math.max(0,e[1]-(Date.now()/1000-kdy))];minule=null;pust(true)}else{const v=slad(e[0],e[1],kdy+rozdil);if(v!==true){$('zprava').textContent=v;return}}
  const h=D.tymy[e[2]-1].h[e[3]];$('kos').hidden=false;$('kosco').innerHTML=`Sladěno na stav <b>${a}:${b}</b>, ${esc(h?.[0]||krat(e[2]-1))}, ${e[4]==='3pt'?'trojka':e[4]==='freethrow'?'trestný hod':'dvojka'}`;$('zprava').textContent='Když v\u00a0obraze svítí jiné skóre, přejdi šipkou na správný koš.';tik()}
 function padlKos(){if(!D)return;const kdy=Date.now()/1000,K=D.akce.map((e,i)=>body(e)?i:-1).filter(i=>i>=0);if(!K.length)return
