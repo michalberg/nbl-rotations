@@ -51,7 +51,7 @@ SKRIPTY='<script src="../data/web/rozpis.js"></script><script src="js/milniky.js
 
 
 NAPOVEDA=('<h3>Jak to funguje</h3><p>Po zapnutí se prohlížeč zeptá, jestli může sdílet tuto kartu. Potvrď to, stránka si pak z&nbsp;obrazu čte skóre a&nbsp;čas a&nbsp;podle nich ukazuje statistiky ve správnou chvíli. Obraz se zpracuje jen ve tvém počítači a&nbsp;nikam se neposílá.</p>'
-  '<p>Události jsou karty u&nbsp;košů, bloků, zisků, faulů a&nbsp;šňůr. Objevují se samy vlevo dole. Hráči na hřišti a&nbsp;srovnání týmů zůstanou v&nbsp;obraze, dokud je zase nevypneš.</p>'
+  '<p>Události jsou karty u&nbsp;košů, bloků, zisků, faulů, time-outů a&nbsp;šňůr. Objevují se samy vlevo dole. Hráči na hřišti a&nbsp;srovnání týmů zůstanou v&nbsp;obraze, dokud je zase nevypneš.</p>'
   '<h3>Kdy to nefunguje</h3><ul><li>V&nbsp;jiném prohlížeči než Chrome nebo Edge a&nbsp;na mobilu.</li><li>Když v&nbsp;obraze není skóre a&nbsp;čas, třeba při opakovaném záběru. Jakmile se vrátí, statistiky se samy srovnají.</li><li>Když je obraz malý nebo rozmazaný. Pomůže větší okno a&nbsp;vyšší kvalita videa.</li><li>Když má přenos jinou grafiku než TVCOM nebo Česká televize.</li><li>Na celé obrazovce spuštěné tlačítkem v&nbsp;přehrávači, tam je vidět jen video. Použij tlačítko Celá obrazovka se statistikami.</li></ul>')
 
 

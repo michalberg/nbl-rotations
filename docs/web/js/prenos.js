@@ -61,11 +61,11 @@ function novinky(od,po,u0,u,c){if(!autom)return;let V=DEJE.karty(D,od,po,u0,u,c,
  for(const k of V)if(k.co==='trestné hody'&&!k.sez){const s=sezTH(S.T[k.t-1][k.h],k.t);if(s)k.cis+=` · v${N}sezóně ${s}`}
  // bloky a zisky: součet v sezóně i s tímto zápasem
  for(const k of V){const i=['blok','zisk'].indexOf(k.co),p=i>=0&&S.T[k.t-1][k.h],s=p&&kariera(p,k.t)?.bz;if(s)k.cis+=` · v${N}sezóně celkem ${s[i]+p[i?'stl':'blk']}`}
- const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}${k.k.startsWith('kos')?k.cis:''}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
+ const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}${k.k.startsWith('kos')||k.k==='timeout'?k.cis:''}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
  fronta.sort((a,b)=>a.v-b.v||a.cas-b.cas)}
 function kresliKartu(){const n=Date.now();if(karta&&n>karta.do){karta=null;kartaKonec=n}
  fronta=fronta.filter(k=>n-k.cas<(k.v<3?45000:20000))
- if(!karta&&fronta.length&&n-kartaKonec>300){karta=fronta.shift();karta.do=n+KARTA;videl.set(karta.t+karta.jm,n)}
+ if(!karta&&fronta.length&&n-kartaKonec>300){karta=fronta.shift();karta.do=n+KARTA;if(karta.k!=='timeout')videl.set(karta.t+karta.jm,n)}
  const k=$('karta'),p=karta?karta.co+karta.jm+karta.do:'';if(k.dataset.p===p)return;k.dataset.p=p;k.classList.toggle('je',!!karta);if(karta)k.innerHTML=`<span class="c k${karta.t}">${esc(karta.c)}</span><span><strong>${esc(karta.jm)}</strong> ${karta.co}${karta.cis?`<br>${karta.cis}`:''}</span>`}
 
 // souhrn obou týmů za zvolené období; body podle situace, lavičky a průběhu stejně jako na stránce odehraného zápasu

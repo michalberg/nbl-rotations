@@ -43,6 +43,10 @@ function vRade(A,n){let t=0,b=0;for(let i=n-1;i>=0;i--){const v=body(A[i]);if(!v
 // jak dlouho tým nedal bod a jak dlouho koš ze hry
 function sucho(A,n,u,t){let bod=null,kos=null,th=0;for(let i=n-1;i>=0&&kos==null;i--){const e=A[i],v=body(e);if(!v||e[2]!==t)continue;bod??=cas(e);if(strela(e))kos=cas(e);else th++}
  return{bod:u-(bod??0),kos:u-(kos??0),th}}
+// kolik time-outů týmu zbývá po n akcích: dva v prvním poločase, tři ve druhém, z nich nejvýš dva v posledních dvou minutách, jeden v každém prodloužení
+const obdobi=p=>p<3?1:p<5?2:p
+function timeouty(A,n,t){const[p,s]=A[n-1],T=A.slice(0,n).filter(e=>e[4]==='timeout'&&e[5]!=='officials'&&e[2]===t&&obdobi(e[0])===obdobi(p)),z=(p<3?2:p<5?3:1)-T.length
+ return Math.max(0,p===4&&s<=120?Math.min(z,2-T.filter(e=>e[0]===4&&e[1]<=120).length):z)}
 const problem=(p,c)=>p.pf>=4||p.pf===3&&c<=2
 
 // karty pro okamžik mezi akcemi od a po; stačí porovnat stav před a po, nic se nepamatuje. v: důležitost, 1 je nejvyšší
@@ -54,6 +58,7 @@ function karty(D,od,po,u0,u,c,kratce){const A=D.akce,V=[],S=stav(D,po,u),tym=t=>
   if(b.bod<a.bod){const e=A.slice(od,po).find(e=>e[2]===t&&body(e)),d=e?cas(e)-(u0-a.bod):0;if(d>=180)V.push({...tym(t),co:`první body po ${hh(d)}`,cis:'',v:3,k:'sucho'+t})}}
  // smazaná ztráta: vyrovnání poté, co tým prohrával aspoň o deset
  {let r=0,dno=[0,0];for(let i=0;i<po;i++){const v=body(A[i]);if(!v)continue;r+=A[i][2]===1?v:-v;for(const t of[0,1]){const m=t?-r:r;if(m>=0){if(i>=od&&dno[t]>=10)V.push({...tym(t+1),co:m?'jde do vedení':'vyrovnává',cis:`v${N}zápase prohrával tým už o${N}${dno[t]}`,v:1,k:'obrat'});dno[t]=0}else dno[t]=Math.max(dno[t],-m)}}}
+ for(let i=od;i<po;i++)if(A[i][4]==='timeout'&&A[i][5]!=='officials'&&A[i][2]){const z=timeouty(A,i+1,A[i][2]);V.push({...tym(A[i][2]),co:'time-out',cis:`v${N}${A[i][0]>4?'prodloužení':'poločase'} ${z?`${z>1?'zbývají':'zbývá'} ještě ${z}`:'už žádný nezbývá'}`,v:2,k:'timeout'})}
  for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a,d]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k,dal)=>V.push({t,h,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm,...dal})
   if(a==='foul'&&x.pf>=3){if(x.pf>=5)pr('vyloučení pro 5'+N+'chyb',bodu(x.pts),1,'faul');else pr(`${x.pf}.${N}osobní chyba`,x.pf===4?'hrozí vyloučení':p<=2?'ještě v'+N+'1.'+N+'poločase':bodu(x.pts),problem(x,p)?2:3,'faul')}
   // karta ke každému koši a trestným hodům, zajímavost nahradí běžný druhý řádek
@@ -94,5 +99,5 @@ function prubeh(D,n,esc){const R=[],A=D.akce,P={},sk=[0,0],jm=(t,h)=>esc(D.tymy[
   else if(a==='period'&&d==='end')novy(`konec ${p>4?`${p-4}.${N}prodloužení`:`${p}.${N}čtvrtiny`}, ${sk.join(':')}`,{predel:1,t:0})}
  for(const q of R){if(q.a==='freethrow')q.co=`trestné hody ${q.m}/${q.z}`;if(q.a==='substitution')q.co=`střídání: ${[q.dovn.length?'na hřiště '+q.dovn.join(', '):'',q.ven.length?'z'+N+'hřiště '+q.ven.join(', '):''].filter(Boolean).join('; ')}`}
  return R.reverse()}
-return{vRade,poradi,minuty,delka,uplynulo,hh,body,stav,snura,sucho,problem,karty,pauza,prubeh,bodu}})()
+return{timeouty,vRade,poradi,minuty,delka,uplynulo,hh,body,stav,snura,sucho,problem,karty,pauza,prubeh,bodu}})()
 if(typeof module!=='undefined')module.exports=DEJE
