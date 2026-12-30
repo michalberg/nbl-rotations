@@ -11,7 +11,7 @@ const SITUACE = ['fromturnover' => 'z', '2ndchance' => 'd', 'fastbreak' => 'r', 
 // Zpoždění obrazu: počítače, které čtou čas z přenosu, posílají naměřené sekundy, ostatním se vrací prostřední hodnota
 const ZP_PLATI = 300;           // sekund, po kterých se měření zapomene
 const ZP_MEZE = [0, 180];       // co je mimo, je pozastavené video nebo chyba
-const ZP_OBVYKLE = [20, 80];    // jedno nebo dvě měření se berou, jen když leží tady
+const ZP_NEJMENE = 3;           // od kolika počítačů se měření bere, jednotlivá se liší i o minutu
 const ZP_NEJVIC = 300;          // tolik měření se u zápasu nejvýš drží
 const HISTORIE = 20 * 60;       // tolik sekund hodin zpět dostane prohlížeč
 
@@ -102,11 +102,27 @@ function zpozdeni(array $mereni): ?float
     $s = array_column(array_filter($mereni, static fn($m) => $m[0] > time() - ZP_PLATI), 1);
     sort($s);
     $n = count($s);
-    if (!$n) {
-        return null;
+    return $n < ZP_NEJMENE ? null : round(($s[intdiv($n - 1, 2)] + $s[intdiv($n, 2)]) / 2, 1);
+}
+
+/** Přičte jedničku k aktuální minutě: s $i do i-té ze tří přihrádek, bez něj k jedinému číslu */
+function pricti(string $soubor, ?int $i = null): void
+{
+    if (!($p = fopen($soubor, 'c+')) || !flock($p, LOCK_EX)) {
+        return;
     }
-    $m = ($s[intdiv($n - 1, 2)] + $s[intdiv($n, 2)]) / 2;
-    return $n > 2 || ($m >= ZP_OBVYKLE[0] && $m <= ZP_OBVYKLE[1]) ? round($m, 1) : null;
+    $pocty = json_decode((string) stream_get_contents($p), true) ?: [];
+    $minuta = date('Y-m-d H:i');
+    if ($i === null) {
+        $pocty[$minuta] = ($pocty[$minuta] ?? 0) + 1;
+    } else {
+        $pocty[$minuta] ??= [0, 0, 0];
+        $pocty[$minuta][$i]++;
+    }
+    rewind($p);
+    ftruncate($p, 0);
+    fwrite($p, json_encode($pocty));
+    fclose($p);
 }
 
 date_default_timezone_set('Europe/Prague');
@@ -171,14 +187,12 @@ if (isset($_GET['skore'])) {
     exit(json_encode(['s' => $e ? [$e[7], $e[8]] : [0, 0], 'ted' => $z['data']['ted'], 'konec' => $z['data']['konec']]));
 }
 // Kolik lidí se dívá: počet dotazů v každé minutě živého zápasu, nic o návštěvnících. Jeden divák se ptá asi 12krát za minutu.
-if (!$z['data']['konec'] && ($p = fopen(SLOZKA . "/$id-divaci.json", 'c+')) && flock($p, LOCK_EX)) {
-    $pocty = json_decode((string) stream_get_contents($p), true) ?: [];
-    $minuta = date('Y-m-d H:i');
-    $pocty[$minuta] = ($pocty[$minuta] ?? 0) + 1;
-    rewind($p);
-    ftruncate($p, 0);
-    fwrite($p, json_encode($pocty));
-    fclose($p);
+// Kdo má statistiky v obraze zapnuté, počítá se zvlášť i podle toho, jestli grafiku nevidí (0), nepotvrdil čas (1), nebo čte (2). Čas zastavený při time-outu je čtení.
+if (!$z['data']['konec']) {
+    pricti(SLOZKA . "/$id-divaci.json");
+    if (in_array($_GET['c'] ?? '', ['0', '1', '2'], true)) {
+        pricti(SLOZKA . "/$id-cteni.json", (int) $_GET['c']);
+    }
 }
 // Měření zpoždění: k je náhodná značka otevřené stránky, ať má každý počítač jen jeden, poslední údaj
 $zpozdeni = null;
