@@ -35,4 +35,18 @@ const OBRAZ=(()=>{
   // přehrávač nemusí mít poměr 16:9, obraz je pak uprostřed
   const sw=Math.min(r.width,r.height*16/9),sh=sw*9/16,x=l-r.left-(r.width-sw)/2,y=Math.max(0,-r.top)-(r.height-sh)/2;c.width=Math.round(sw*k);c.height=Math.round(sh*k)
   c.getContext('2d',{willReadFrequently:true}).drawImage(v,x*k,y*k);return{od:y/sh,do:y/sh+v.videoHeight/k/sh,sw:c.width,sh:c.height}}
- return{precti,platno}})()
+ // Při time-outu grafika místo hodin zápasu odpočítává čas do pokračování. Vrací true, když přečtený čas q, z není čas zápasu.
+ // s.over je poslední čas zápasu, A akce z dat, sedi říká, že skóre v obraze odpovídá datům v tom čase
+ function odpocet(s,q,z,n,A,zive,sedi){if(!A.length)return false
+  const u=DEJE.uplynulo(q,z),data=A.reduce((m,e)=>Math.max(m,DEJE.uplynulo(e[0],e[1])),0),v=s.over;let o=s.odp
+  if(o){const [,z0]=v;if(z!==o.z)o.stoji=n
+   const skok=Math.abs(z-o.z+(n-o.n)/1e3)>3,zpet=z<=z0+1&&z>=z0-6&&(skok||n-o.stoji>1500)
+   if(q!==v[0]||z>62||zpet||sedi&&u<=data&&z0>75||n-o.od>9e4&&u<=data+20){s.odp=null;s.min=null;s.over=[q,z,n];return false}
+   o.z=z;o.n=n;s.over=[q,z0,n];return true}
+  if(v&&v[0]===q){const z0=v[1],skok=z>z0+2||z<z0-(n-v[2])/1e3-3,to=A.some(e=>e[4]==='timeout'&&e[0]===q&&Math.abs(e[1]-z0)<=2)
+   if(skok&&z<=62&&(to||zive&&u>data+20)&&!(sedi&&u<=data&&z0>75)){s.odp={od:n,z,n,stoji:n};s.over=[q,z0,n];return true}
+   // po konci čtvrtiny běží odpočet přestávky
+   if(z0<=3&&z>z0+2&&!sedi)return true}
+  // obraz je za daty pozadu, daleko před nimi být nemůže
+  return zive&&u>data+90}
+ return{precti,platno,odpocet}})()

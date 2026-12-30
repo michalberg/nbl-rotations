@@ -207,6 +207,7 @@ function precti(){const s=sledovani,w=s.w,n=Date.now();if(!D||!w.videoWidth)retu
  const maS=r.s1!=null&&r.s2!=null,P=r.ctv?[r.ctv]:[...new Set(D.akce.map(e=>e[0]))].reverse(),p=maS?P.find(p=>r.z<=delka(p)&&sediSkore(p,r.z,r.s1,r.s2)):s.p===r.ctv||!r.ctv?s.p:null
  // skóre v datech ještě není nebo se právě přepisuje: stačí čtvrtina z předchozího čtení, nová až po šesti shodných
  s.bez=p!=null||s.pct!==r.ctv?0:(s.bez||0)+1;s.pct=r.ctv;const q=p??(r.ctv&&(r.ctv===s.p||s.bez>=5)&&r.z<=600?r.ctv:null);if(q==null)return
+ if(OBRAZ.odpocet(s,q,r.z,n,D.akce,!zaznam(),p!=null)){s.videt=n;s.min=null;if(zaznam()&&bezi)pust(false);return}
  s.druh=r.druh;const m=s.min;s.min=[q,r.z,n];s.videt=n
  // jedno čtení nestačí, druhé musí navazovat
  if(!m||m[0]!==q||m[1]<r.z||m[1]-r.z>(n-m[2])/1000+1.5)return
