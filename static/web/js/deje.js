@@ -9,22 +9,28 @@ const NIC=()=>({fgm:0,fga:0,fg3m:0,fg3a:0,ftm:0,fta:0,reb:0,oreb:0,ast:0,stl:0,b
 
 // hráči a týmy po prvních n akcích, u: odehrané sekundy
 function stav(D,n,u=0){
- const T=D.tymy.map(t=>Object.fromEntries(Object.entries(t.h).map(([k,[jm,c,z,cele]])=>[k,{jm,c,cele,on:false,hral:!!z,pts:0,sek:0,pm:0,od:z?0:null,...NIC()}]))),C=[NIC(),NIC()]
+ const T=D.tymy.map(t=>Object.fromEntries(Object.entries(t.h).map(([k,[jm,c,z,cele]])=>[k,{jm,c,cele,on:false,hral:!!z,pts:0,sek:0,pm:0,od:z?0:null,vstup:z?0:null,zakl:!!z,useky:[],mb:{},...NIC()}]))),C=[NIC(),NIC()]
  const nah=T.map(t=>new Set(Object.keys(t).filter(k=>t[k].od!=null))),hriste=nah.map(s=>new Set(s))
  for(const e of D.akce.slice(0,n)){const[,,t,h,a,d,uspech]=e;if(!t)continue
   const zname=T[t-1][h],p=zname||{},pr=(k,v=1)=>{p[k]=(p[k]||0)+v;if(zname&&k in C[t-1])C[t-1][k]+=v},b=body(e)
+  if(b&&zname){const m=Math.min(Math.floor(cas(e)/60),uplynulo(e[0],0)/60-1);p.mb[m]=(p.mb[m]||0)+b}
   if(b)for(const i of[0,1])for(const k of nah[i])if(T[i][k])T[i][k].pm+=i===t-1?b:-b
   if(strela(e)){pr('fga');if(a==='3pt')pr('fg3a');if(uspech){pr('fgm');if(a==='3pt')pr('fg3m');pr('pts',+a[0])}}
   else if(a==='freethrow'){pr('fta');if(uspech){pr('ftm');pr('pts')}}
   else if(a==='rebound'){pr('reb');if(d==='offensive')pr('oreb')}
   else if(a==='foul')pr('pf')
   else if(a==='substitution'){if(!zname)continue
-   if(d==='in'){p.hral=true;p.od??=cas(e);nah[t-1].add(String(h))}else{if(p.od!=null)p.sek+=Math.max(0,cas(e)-p.od);p.od=null;nah[t-1].delete(String(h))}
+   if(d==='in'){p.hral=true;p.od??=cas(e);p.vstup??=cas(e);nah[t-1].add(String(h))}else{if(p.od!=null){p.sek+=Math.max(0,cas(e)-p.od);p.useky.push([p.od,cas(e)])}p.od=null;nah[t-1].delete(String(h))}
    // střídání se zapisuje po jednom, sestava platí, až je zase pět hráčů
    if(nah[t-1].size===5)hriste[t-1]=new Set(nah[t-1])}
   else{const k={assist:'ast',steal:'stl',block:'blk',turnover:'tov'}[a];if(k)pr(k)}}
- T.forEach((t,i)=>{for(const k in t){const p=t[k];if(p.od!=null)p.sek+=Math.max(0,u-p.od);p.on=hriste[i].has(k)}})
+ T.forEach((t,i)=>{for(const k in t){const p=t[k];if(p.od!=null){p.sek+=Math.max(0,u-p.od);p.useky.push([p.od,u])}p.on=hriste[i].has(k)}})
  return{T,C}}
+
+// základní pětka podle dresu, za ní lavička v pořadí, v jakém hráči nastoupili, a nakonec ti, kdo ještě nehráli
+const poradi=t=>Object.entries(t).sort(([,p],[,q])=>q.zakl-p.zakl||(p.vstup??1e9)-(q.vstup??1e9)||p.c-q.c)
+// minuty hráče: [podíl minuty na hřišti, body], rozehraná minuta se měří proti tomu, co z ní uplynulo
+const minuty=(p,u)=>Array.from({length:Math.ceil(u/60)},(_,m)=>{const a=m*60,b=Math.min(u,a+60);return[p.useky.reduce((s,[x,y])=>s+Math.max(0,Math.min(y,b)-Math.max(x,a)),0)/(b-a),p.mb[m]||0]})
 
 // šňůra, která právě trvá: soupeř mezitím dal nejvýš čtvrtinu toho, co tým nad osm bodů, tedy 8:0, 12:1, 16:2
 function snura(A,n,u){let naj=null;const s=[0,0];let posl=null
@@ -85,5 +91,5 @@ function prubeh(D,n,esc){const R=[],A=D.akce,P={},sk=[0,0],jm=(t,h)=>esc(D.tymy[
   else if(a==='period'&&d==='end')novy(`konec ${p>4?`${p-4}.${N}prodloužení`:`${p}.${N}čtvrtiny`}, ${sk.join(':')}`,{predel:1,t:0})}
  for(const q of R){if(q.a==='freethrow')q.co=`trestné hody ${q.m}/${q.z}`;if(q.a==='substitution')q.co=`střídání: ${[q.dovn.length?'na hřiště '+q.dovn.join(', '):'',q.ven.length?'z'+N+'hřiště '+q.ven.join(', '):''].filter(Boolean).join('; ')}`}
  return R.reverse()}
-return{delka,uplynulo,hh,body,stav,snura,sucho,problem,karty,pauza,prubeh,bodu}})()
+return{poradi,minuty,delka,uplynulo,hh,body,stav,snura,sucho,problem,karty,pauza,prubeh,bodu}})()
 if(typeof module!=='undefined')module.exports=DEJE

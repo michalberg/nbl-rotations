@@ -109,7 +109,22 @@ function kresli(S){
  $('hriste').innerHTML=five(1)+five(2)
  const[a,b]=S.C,r=(n,f)=>`<div><b>${f(a)}</b><span>${n}</span><b>${f(b)}</b></div>`
  $('tymy').innerHTML=`<header><span>${esc(D.tymy[0].k)}</span><span></span><span>${esc(D.tymy[1].k)}</span></header>`+r('Z'+N+'pole',c=>pr(c.fgm,c.fga))+r('Trojky',c=>`${c.fg3m}/${c.fg3a}`)+r('Trestné hody',c=>`${c.ftm}/${c.fta}`)+r('Doskoky',c=>c.reb)+r('Útočné doskoky',c=>c.oreb)+r('Asistence',c=>c.ast)+r('Ztráty',c=>c.tov)
- $('box').innerHTML=[1,2].map(t=>{const x=D.tymy[t-1];return`<section class="t${t}"><h2><span class="klic"></span>${esc(x.n)}</h2><div class="posun"><table class="tab radky"><thead><tr><th class="vlevo">Hráč</th>${['MIN','PTS','REB','AST','STL','BLK','FG','3PT','FT','TO','PF','+/−'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${Object.entries(S.T[t-1]).sort(([,p],[,q])=>q.on-p.on||q.hral-p.hral||q.pts-p.pts).map(([k,p])=>`<tr class="${p.on?'on':''}"><td class="vlevo"><i class="tecka" ${p.on?`role="img" aria-label="na${N}hřišti" title="na${N}hřišti"`:''}></i>${esc(p.jm)}</td><td class="n" ${p.hral?`data-m="${t}-${k}"`:''}>–</td>${(p.hral?[p.pts,p.reb,p.ast,p.stl,p.blk,`${p.fgm}/${p.fga}`,`${p.fg3m}/${p.fg3a}`,`${p.ftm}/${p.fta}`,p.tov,p.pf,p.pm>0?'+'+p.pm:p.pm<0?'−'+-p.pm:0]:Array(11).fill('')).map((v,i)=>`<td class="n ${i===9&&DEJE.problem(p,minuleC[0])?'zle':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.tr?`<p class="trener"><span>Trenér</span> <b>${esc(x.tr)}</b>${x.as?.length?` <span>${x.as.length>1?'asistenti':'asistent'}</span> ${x.as.map(esc).join(', ')}`:''}</p>`:''}</section>`}).join('')}
+ kresliHrace(true)}
+// hráči: box score, nebo rotace po minutách ve stejné podobě jako na stránce odehraného zápasu
+let pohled=cti('hraci')==='rot'?'rot':'box',hrHtml=''
+const SL=['MIN','PTS','REB','AST','STL','BLK','FG','3PT','FT','TO','PF','+/−'],pmz=p=>p.pm>0?'+'+p.pm:p.pm<0?'−'+-p.pm:0
+function kresliHrace(vse){if(!vse&&pohled==='box')return
+ const u=uplynulo(...minuleC),rot=pohled==='rot',P=Math.max(4,minuleC[0]),CT=Array.from({length:P},(_,i)=>i+1),zac=i=>uplynulo(i,delka(i))/60,L=i=>i>4?`P${i-4}`:`Q${i}`,prob=p=>DEJE.problem(p,minuleC[0])?'zle':''
+ const jm=p=>`<td class="vlevo"><i class="tecka" ${p.on?`role="img" aria-label="na${N}hřišti" title="na${N}hřišti"`:''}></i>${esc(p.jm)}</td>`
+ const min=(p,k,t)=>`<td class="n min" ${p.hral?`data-m="${t}-${k}">${hh(p.sek)}`:'>–'}</td>`
+ const graf=p=>{const M=DEJE.minuty(p,u);return`<td class="g"><div class="rot">${CT.map(q=>`<span style="flex:${delka(q)/60}">${Array.from({length:delka(q)/60},(_,i)=>{const[d,b]=M[zac(q)+i]||[0,0];return d>0||b?`<i class="o${d>.99?100:d>.75?85:d>.5?50:d>.25?35:20}">${b||''}</i>`:'<i></i>'}).join('')}</span>`).join('')}</div></td>`}
+ const telo=(p,k,t)=>rot?graf(p)+min(p,k,t)+(p.hral?[p.pts,p.pf,pmz(p)]:['','','']).map((v,i)=>`<td class="n ${i?i===1?prob(p):'':'pts'}">${v}</td>`).join('')
+  :min(p,k,t)+(p.hral?[p.pts,p.reb,p.ast,p.stl,p.blk,`${p.fgm}/${p.fga}`,`${p.fg3m}/${p.fg3a}`,`${p.ftm}/${p.fta}`,p.tov,p.pf,pmz(p)]:Array(11).fill('')).map((v,i)=>`<td class="n ${i?i===9?prob(p):'':'pts'}">${v}</td>`).join('')
+ const hl=rot?`<th class="g"><span class="osa">${CT.map(q=>`<span style="flex:${delka(q)/60}">${L(q)}</span>`).join('')}</span></th><th>MIN</th><th>PTS</th><th>PF</th><th>+/−</th>`:SL.map(x=>`<th>${x}</th>`).join('')
+ const html=[1,2].map(t=>{const x=D.tymy[t-1],H=DEJE.poradi(S.T[t-1]),cast=(z,n)=>{const R=H.filter(([,p])=>p.zakl===z);return R.length?`<tbody>${n?`<tr class="skup"><th class="vlevo" colspan="${rot?6:13}">${n}</th></tr>`:''}${R.map(([k,p])=>`<tr class="${p.on?'on':''}">${jm(p)}${telo(p,k,t)}</tr>`).join('')}</tbody>`:''}
+  return`<section class="t${t}"><h2><span class="klic"></span>${esc(x.n)}</h2><div class="posun"><table class="tab radky ${rot?'rtab':''}"><thead><tr><th class="vlevo">Hráč</th>${hl}</tr></thead>${cast(true,'')}${cast(false,'Lavička')}</table></div>${x.tr?`<p class="trener"><span>Trenér</span> <b>${esc(x.tr)}</b>${x.as?.length?` <span>${x.as.length>1?'asistenti':'asistent'}</span> ${x.as.map(esc).join(', ')}`:''}</p>`:''}</section>`}).join('')+(rot?`<p class="napoveda">Jedno políčko je minuta, číslo v${N}něm body hráče. Čím světlejší políčko, tím kratší část minuty byl na${N}hřišti.</p>`:'')
+ // rotace se mění jen občas, posunutá tabulka na mobilu zůstane, kde byla
+ const bez=html.replace(/(data-m="[^"]*">)[^<]*/g,'$1');if(bez===hrHtml)return;hrHtml=bez;const X=[...$('box').querySelectorAll('.posun')].map(p=>p.scrollLeft);$('box').innerHTML=html;$('box').querySelectorAll('.posun').forEach((p,i)=>p.scrollLeft=X[i]||0)}
 // čas na hřišti běží po sekundách, přepisuje se jen text, ať tabulka neposkočí
 function kresliCasy(){document.querySelectorAll('[data-m]').forEach(e=>{const[t,k]=e.dataset.m.split('-'),p=S.T[t-1][k];if(p)e.textContent=hh(p.sek)})}
 let misto={}
@@ -140,7 +155,7 @@ function tik(){if(!D)return
  if(!ku||u<ku[1]-5||u-ku[1]>=25){fronta=[];karta=null;uz.clear();ku=[n,u]}else if(n>ku[0]||f>Math.floor(ku[1])){novinky(ku[0],Math.max(n,ku[0]),ku[1],Math.max(u,ku[1]),c);ku=[Math.max(n,ku[0]),Math.max(u,ku[1])]}
  index=n;minule=u;$('cas').textContent=`${ctv(cv[0])}, ${hh(cv[1])}`
  const p=`${n}/${D.akce.length}`;if(p!==podpis){podpis=p;S=DEJE.stav(D,n,u);kresli(S);kresliPrubeh(n,c);sek=-1}
- if(f!==sek){sek=f;kresliTymy(n,c);kresliVyvoj(n,c);kresliCasy();kresliHlid(n,u)}$('skore').lastElementChild.textContent=$('cas').textContent;kresliPanely(n,c,u);kresliKartu()}
+ if(f!==sek){sek=f;kresliTymy(n,c);kresliVyvoj(n,c);kresliHrace();kresliCasy();kresliHlid(n,u)}$('skore').lastElementChild.textContent=$('cas').textContent;kresliPanely(n,c,u);kresliKartu()}
 function pust(b){bezi=b;cas0=Date.now();$('beh').textContent=b?'Zastavit hodiny':'Spustit hodiny';$('beh').setAttribute('aria-pressed',b)}
 
 function nastav(e){e.preventDefault();const p=+$('ctv').value,m=/^\s*(\d{1,2})[:.,](\d{2})\s*$/.exec($('hodiny').value),s=m?+m[1]*60+ +m[2]:NaN,z=x=>$('zprava').textContent=x
@@ -205,6 +220,8 @@ $('obdobi').onclick=e=>{if(e.target.dataset.o){obd=e.target.dataset.o;sek=-1;tik
 $('pvol').onclick=e=>{const b=e.target.dataset;if(b.q)pctv=+b.q===minuleC[0]?0:+b.q;else if('kose'in b)jenKose=!jenKose;else return;$('akce').scrollTop=0;podpis='';tik()}
 $('vic').onclick=()=>{cely=!cely;$('vic').textContent=cely?'Sbalit':'Zobrazit celý';$('vic').setAttribute('aria-expanded',cely);$('pvol').hidden=!cely;$('akce').classList.toggle('cely',cely);$('akce').scrollTop=0;podpis='';tik()}
 const cast=k=>{document.querySelector('main').dataset.cast=k;$('casti').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.cast===k));sek=-1;tik()}
+const ukazPohled=()=>$('pohled').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.po===pohled))
+$('pohled').onclick=e=>{const k=e.target.dataset.po;if(!k)return;pohled=k;uloz('hraci',k);ukazPohled();if(S)kresliHrace(true)};ukazPohled()
 $('casti').onclick=e=>{const k=e.target.closest('button')?.dataset.cast;if(k){volil=true;cast(k)}}
 addEventListener('resize',()=>sek=-1)
 const scena=$('scena'),Z=ROZPIS.find(z=>z.i===ID);if(Z&&!PRED){$('t1').textContent=Z.a;$('t2').textContent=Z.b}

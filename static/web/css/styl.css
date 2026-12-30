@@ -531,8 +531,8 @@ body:not(.data) :is(#vobraze,#ladit,#zprava,.ovl2 [data-panel]){display:none!imp
 #tymstat h3{font-size:13px;font-weight:600;color:var(--seda);margin:12px 0 2px}#tymstat .par{padding:3px 0 0;gap:0 8px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#tymstat .par .n{font-size:15px;white-space:nowrap}#tymstat .par small{font-size:12.5px}#tymstat .par>span:nth-child(2){font-size:14px}#tymstat .delic{margin:2px 0 3px}#tymstat .napoveda{margin:6px 0 0}
 #vgraf svg{display:block;width:100%}#vgraf text{font:12.5px var(--pismo);fill:var(--seda)}.hracstr.prenos #vyvoj{margin-top:14px;width:auto}.prenos .hlavni{min-width:0}
 @media(min-width:1100px){.prenos{display:grid;grid-template-columns:minmax(0,max(640px,min(100% - 384px,(100vh - 250px)*16/9))) 364px;gap:20px;align-items:start}.prenos #box>section{flex:1 1 100%;min-width:0}}
-@media(max-width:1099px){.prenos{display:flex;flex-direction:column}.prenos .hlavni{display:contents}#scena{order:1}#vobraze{order:1}#stavd,#ladit{order:2}#zprava{order:3}#casti{order:4}#stranou{order:5}#vyvoj,#box{order:6}}
-@media(max-width:700px){#scena:not(.pres){position:sticky;top:0;z-index:20;flex:none}.prenos:not([data-cast=hraci]) #box,.prenos[data-cast=hraci] :is(#stranou,#vyvoj),.prenos[data-cast=pred] #stranou{display:none}#stranou{margin-top:10px}#vyvoj{order:6}body:not(.data) #casti{display:none}}
+@media(max-width:1099px){.prenos{display:flex;flex-direction:column}.prenos .hlavni{display:contents}#scena{order:1}#vobraze{order:1}#stavd,#ladit{order:2}#zprava{order:3}#casti{order:4}#stranou{order:5}#vyvoj,#pohled,#box{order:6}}
+@media(max-width:700px){#scena:not(.pres){position:sticky;top:0;z-index:20;flex:none}.prenos:not([data-cast=hraci]) :is(#box,#pohled),.prenos[data-cast=hraci] :is(#stranou,#vyvoj),.prenos[data-cast=pred] #stranou{display:none}#stranou{margin-top:10px}#vyvoj{order:6}body:not(.data) #casti{display:none}}
 @media(min-width:1100px){.hracstr.prenos #box .tab.tab.tab :is(td,th){padding:0 4px;font-size:13.5px}}
 /* kariéra */
 .kar{width:auto;min-width:0;font-size:14px}.hracstr .kar.kar.kar td,.hracstr .kar.kar.kar th{height:30px;padding:0 9px;white-space:nowrap}.hracstr .kar.kar.kar .vlevo{text-align:left}.hracstr .kar.kar.kar .ted td{background:color-mix(in srgb,var(--liga) 9%,#fff)!important}.hracstr .kar.kar.kar .cast td{color:var(--seda);font-size:13px;height:26px}.hracstr .kar.kar.kar .nejs,.hracstr .kar.kar.kar .nejs span{font-weight:750;color:var(--ink)}.hracstr .kar.kar.kar tfoot td{border-top:2px solid var(--ink);font-weight:600}
@@ -582,14 +582,21 @@ body:not(.data) :is(#vobraze,#ladit,#zprava,.ovl2 [data-panel]){display:none!imp
 @media(max-width:700px){#vobraze button,:is(#obdobi,#pvol) button{min-height:40px}}
 #prave{margin-bottom:18px}#deje{margin-top:12px;font-size:14.5px}#deje>div{display:flex;justify-content:space-between;gap:12px;padding:4px;border-top:1px solid var(--linka)}#deje b{font-weight:650;font-variant-numeric:tabular-nums}#deje .klic{margin-right:7px}#posl5{margin:4px 4px 0;font-size:13px;color:var(--seda);text-align:right}#posl5:empty,#deje:empty{display:none}#prub{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin-top:14px}#prub>:is(#pvol,#akce){grid-column:1/-1}#prub [hidden]{display:none}#prub:not(:has(.cely)) #akce{min-height:145px}#vic{border:0;background:none;padding:0;min-height:32px;font-size:13.5px;color:var(--liga);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #ladit #zprava{flex:1 1 220px;font-size:13px;line-height:1.35;color:var(--seda)}
-.hracstr.prenos #box .tab.tab.tab{width:100%}.hracstr.prenos #box .tab.tab.tab td:nth-child(2){font-weight:400}.hracstr.prenos #box .tab.tab.tab td:nth-child(3){font-weight:650}
+.hracstr.prenos #box .tab.tab.tab{width:100%}.hracstr.prenos #box .tab.tab.tab td.n{font-weight:400}.hracstr.prenos #box .tab.tab.tab td.pts{font-weight:650}
 #deje>div{align-items:baseline}#deje :is(b,small){text-align:right}#deje .zle{color:#b63400}#deje small{color:var(--seda);font-size:13px}
 
 [data-panel][hidden]{display:none!important}
 /* stránka zápasu: přenos, živé statistiky a záložka Před zápasem */
 #casti .nam{display:none}#casti{margin:10px 0 0;padding:0}.prenos:not(.mapred) #casti,body:not(.data) #casti{display:none}#casti [data-cast=hraci]{display:none}
-.prenos.mapred>#pred{grid-column:1/-1;padding:0;margin:0;max-width:none;min-width:0}.prenos:not([data-cast=pred])>#pred{display:none}.prenos[data-cast=pred] :is(#miln,#vyvoj,#box,#stat,#ozap){display:none}
+.prenos.mapred>#pred{grid-column:1/-1;padding:0;margin:0;max-width:none;min-width:0}.prenos:not([data-cast=pred])>#pred{display:none}.prenos[data-cast=pred] :is(#miln,#vyvoj,#box,#pohled,#stat,#ozap){display:none}
 body:not(.video) :is(#scena,#vobraze,#ladit){display:none!important}body.video #tv{display:none}#tv:empty{display:none}
 @media(max-width:1099px){#tv{order:1}#pred{order:7}}
 @media(max-width:700px){#casti .nam{display:inline}#casti .naw{display:none}#casti [data-cast=hraci]{display:flex}body.data .prenos #casti#casti{display:flex}#vic{min-height:44px}}
 body:not(.video) .prenos[data-cast=pred] #stranou{display:none}
+/* přenos: box score a rotace, základní pětka a lavička */
+.hracstr.prenos #pohled.sk2{padding:14px 0 0}body:not(.data) #pohled{display:none!important}#pohled button{min-height:36px;font-size:14.5px;padding:0 14px}.hracstr.prenos #box{margin-top:10px}
+.hracstr.prenos #box .tab.tab.tab .skup th{text-align:left;padding:9px 8px 3px;font-size:13px;color:var(--seda);background:#fff;border-top:1px solid var(--linka)}
+.hracstr.prenos #box .rtab.rtab.rtab{table-layout:fixed}#box .rtab th:first-child{width:120px}#box .rtab th:nth-child(n+3){width:40px}#box .rtab th:nth-child(3){width:50px}#box .rtab .rot{height:24px;cursor:default}#box .rtab .g{padding:0 8px!important}#box .rtab tbody td,#box .rtab tbody tr{background:none!important}
+@media(max-width:700px){#pohled button{min-height:42px}.hracstr.prenos #box .rtab.rtab.rtab{width:820px}.hracstr.prenos #box .rtab.rtab.rtab tr>td:first-child{background:#fff!important}}
+.hracstr.prenos #box .tab.tab.tab td.zle{font-weight:700}
+@media(max-width:700px){#box .rtab thead th:first-child{width:112px!important;min-width:0!important}#box .rtab thead th:nth-child(n+3){width:42px!important;min-width:0!important}#box .rtab thead th:nth-child(3){width:54px!important}#box .rtab thead .g{width:auto!important}}
