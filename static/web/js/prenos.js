@@ -2,7 +2,7 @@
 // řídí hodinami zápasu: na počítači si je přečte z obrazu (obraz.js), jinak je divák opíše nebo klepne, když padne koš. Skóre, čas a fauly týmů ukazuje už grafika přenosu, tady se neopakují.
 {const Q=new URLSearchParams(location.search),ID=/^\d+$/.test(Q.get('z'))?Q.get('z'):'',TV=/^[0-9a-f-]{36}$/.test(Q.get('tv'))?Q.get('tv'):'',N='\u00a0'
 const ZDROJ=(['127.0.0.1','localhost'].includes(location.hostname)?'/':'https://michalberg.savana-hosting.cz/')+'nbl-zive.php?z='+ID
-const ODHAD=40,KARTA=7000,ROZESTUP=20000,SNIMEK=12000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
+const ODHAD=40,KARTA=7000,SNIMEK=12000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
 let D=null,hod=[],rozdil=0,zpozdeni=+(cti('zpozdeni')||ODHAD),ladeno=!!cti('zpozdeni'),poz=null,bezi=false,cas0=0,index=0,minule=null,fronta=[],karta=null,panel={hriste:false,tymy:false,hlid:false},podpis='',autom=cti('vrstva')!=='rucne',S=null,ku=null,uz=new Set(),pauzaOd=0,kartaKonec=0
 const{delka,uplynulo,hh,body,bodu}=DEJE,ctv=p=>p>4?`${p-4}.${N}prodl.`:`${p}.${N}čtvrtina`
 const kolik=(p,s)=>{let n=0;for(const a of D.akce){if(a[0]>p||a[0]===p&&a[1]<s)break;n++}return n}
@@ -27,15 +27,15 @@ function kresliHlid(n,u){const R=[];const s=DEJE.snura(D.akce,n,u);if(s)R.push([
  for(const t of[1,2]){const x=DEJE.sucho(D.akce,n,u,t);if(x.bod>=120)R.push([t,krat(t-1),`${hh(x.bod)} bez bodu`,'']);else if(x.kos>=180)R.push([t,krat(t-1),`${hh(x.kos)} bez koše ze${N}hry`,''])}
  for(const{t,p,co,stav}of hlidane(S))R.push([t,p.jm,co,stav])
  $('hlid').innerHTML=R.slice(0,6).map(([t,k,co,st])=>`<div class="k${t}"><b>${esc(k)}</b><span>${co}${st?`<i>${st}</i>`:''}</span></div>`).join('')||'<p>Zatím nic mimořádného.</p>';return R.length}
-// karty v obraze: jen to, co z grafiky přenosu nejde poznat. Důležitější jdou dřív, drobné mají mezi sebou rozestup a po chvíli propadnou
+// karty v obraze: každý koš, trestné hody, blok a faul od třetího, k tomu šňůry, období bez bodu a milníky. Důležitější jdou dřív, ostatní po chvíli propadnou
 function novinky(od,po,u0,u,c){if(!autom)return;const V=DEJE.karty(D,od,po,u0,u,c,krat),drive=new Map(milT(DEJE.stav(D,od,u0)).map(v=>[v.k,v.m]))
  for(const{t,p,m,k}of milT(S)){const d=drive.get(k),dd=/double$/.test(m.k);if(!m.zbyva&&d?.zbyva!==0)V.push({t,jm:p.jm,c:p.c,co:m.co,cis:m.stav==='dosaženo'?'milník':m.stav,v:m.k==='double-double'?2:1,k})
   else if(m.zbyva&&m.zbyva<=2&&!(d&&d.zbyva<=2))V.push({t,jm:p.jm,c:p.c,co:`${dd?'blízko: ':''}${m.co}`,cis:m.stav,v:m.k==='triple-double'?2:3,k:k+'blizko'})}
- const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
+ const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}${k.k.startsWith('kos')?k.cis:''}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
  fronta.sort((a,b)=>a.v-b.v||a.cas-b.cas)}
 function kresliKartu(){const n=Date.now();if(karta&&n>karta.do){karta=null;kartaKonec=n}
  fronta=fronta.filter(k=>n-k.cas<(k.v<3?45000:15000))
- if(!karta&&fronta.length&&n-kartaKonec>(fronta[0].v<3?1500:ROZESTUP)){karta=fronta.shift();karta.do=n+KARTA}
+ if(!karta&&fronta.length&&n-kartaKonec>300){karta=fronta.shift();karta.do=n+(fronta.length?KARTA/2:KARTA)}
  const k=$('karta'),p=karta?karta.co+karta.jm+karta.do:'';if(k.dataset.p===p)return;k.dataset.p=p;k.classList.toggle('je',!!karta);if(karta)k.innerHTML=`<span class="c k${karta.t}">${esc(karta.c)}</span><span><strong>${esc(karta.jm)}</strong> ${karta.co}${karta.cis?`<br>${karta.cis}`:''}</span>`}
 
 // souhrn obou týmů za zvolené období; body podle situace, lavičky a průběhu stejně jako na stránce odehraného zápasu

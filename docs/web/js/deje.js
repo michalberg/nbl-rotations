@@ -46,18 +46,16 @@ function karty(D,od,po,u0,u,c,kratce){const A=D.akce,V=[],S=stav(D,po,u),tym=t=>
   if(b.bod<a.bod){const e=A.slice(od,po).find(e=>e[2]===t&&body(e)),d=e?cas(e)-(u0-a.bod):0;if(d>=180)V.push({...tym(t),co:`první body po ${hh(d)}`,cis:'',v:3,k:'sucho'+t})}}
  // smazaná ztráta: vyrovnání poté, co tým prohrával aspoň o deset
  {let r=0,dno=[0,0];for(let i=0;i<po;i++){const v=body(A[i]);if(!v)continue;r+=A[i][2]===1?v:-v;for(const t of[0,1]){const m=t?-r:r;if(m>=0){if(i>=od&&dno[t]>=10)V.push({...tym(t+1),co:m?'jde do vedení':'vyrovnává',cis:`v${N}zápase prohrával tým už o${N}${dno[t]}`,v:1,k:'obrat'});dno[t]=0}else dno[t]=Math.max(dno[t],-m)}}}
- for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k)=>V.push({t,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm})
-  if(a==='foul'){if(x.pf>=5)pr('vyloučení pro 5'+N+'chyb',bodu(x.pts),1,'faul');else if(x.pf===4||x.pf===3&&p<=2)pr(`${x.pf}.${N}osobní chyba`,x.pf===3?'ještě v'+N+'1.'+N+'poločase':'další znamená vyloučení',2,'faul')}
-  const b=body(e);if(b){
+ for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a,d]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k)=>V.push({t,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm})
+  if(a==='foul'&&x.pf>=3){if(x.pf>=5)pr('vyloučení pro 5'+N+'chyb',bodu(x.pts),1,'faul');else pr(`${x.pf}.${N}osobní chyba`,x.pf===4?'hrozí vyloučení':p<=2?'ještě v'+N+'1.'+N+'poločase':bodu(x.pts),problem(x,p)?2:3,'faul')}
+  // karta ke každému koši a trestným hodům, zajímavost nahradí běžný druhý řádek
+  const b=body(e),th=a==='freethrow'&&/^(\d)of\1$/.test(d);if(b||th){
    let q=0,rada=0,sam=0,jeSam=true;for(let j=i;j>=0;j--){const f=A[j];if(f[2]!==t)continue;const w=body(f);if(f[3]===h){if(f[0]===p)q+=w;if(strela(f)&&rada>=0){if(f[6])rada++;else rada=-rada-1}}if(w&&jeSam){if(f[3]===h)sam+=w;else jeSam=false}}
-   rada=rada<0?-rada-1:rada;const pred=x.pts-A.slice(i,po).filter(f=>f[2]===t&&f[3]===h).reduce((s,f)=>s+body(f),0),ted=pred+b,stre=`${x.fgm}/${x.fga} z${N}pole`
-   const pres=m=>pred<m&&ted>=m,mez=[40,35,30,25,20,15].find(pres)
-   if(mez)pr(bodu(x.pts),stre,mez>=20?2:3,'body')
-   else if(q>=10&&q-b<10)pr(`${bodu(q)} ve${N}${p>4?'prodloužení':p+`.${N}čtvrtině`}`.replace(/ve(\u00a0[14])/,'v$1'),`celkem ${bodu(x.pts)}`,2,'ctv')
-   else if(sam>=8&&sam-b<8)pr(`posledních ${sam}${N}bodů týmu`,`celkem ${bodu(x.pts)}`,2,'sam')
-   else if(strela(e)&&rada>=4)pr(`${rada}.${N}proměněná střela v${N}řadě`,`${bodu(x.pts)}, ${stre}`,3,'rada')
-   else if(a==='3pt'&&x.fg3m>=3)pr(`${x.fg3m}.${N}trojka`,`${bodu(x.pts)}, ${x.fg3m}/${x.fg3a} za tři`,3,'tri')}
-  else if(a==='block'&&x.blk>=3)pr(`${x.blk}.${N}blok`,'',3,'blok')}
+   rada=rada<0?-rada-1:rada
+   const zaj=b&&(q>=10&&q-b<10?`${bodu(q)} ve${N}${p>4?'prodloužení':p+`.${N}čtvrtině`}`.replace(/ve(\u00a0[14])/,'v$1'):sam>=8&&sam-b<8?`posledních ${sam}${N}bodů týmu`:strela(e)&&rada>=4?`${rada}.${N}proměněná střela v${N}řadě`:'')
+   if(strela(e)||th){const as=strela(e)&&A.slice(i+1,i+4).find(f=>f[4]==='assist'&&f[2]===t&&f[1]===e[1])
+    pr((th?'trestné hody':a==='3pt'?'trojka':/dunk/.test(d)?'smeč':'koš')+(as?`, asistence ${S.T[t-1][as[3]]?.jm||''}`:''),`<b>${x.pts}</b> b. · ${zaj||(th?`${x.ftm}/${x.fta} TH`:a==='3pt'?`${x.fg3m}/${x.fg3a} za tři`:`${x.fgm}/${x.fga} z${N}pole`)}`,zaj?2:3,'kos')}}
+  else if(a==='block')pr('blok',`<b>${x.blk}</b> ${x.blk===1?'blok':x.blk<5?'bloky':'bloků'} v${N}zápase`,3,'kos')}
  return V}
 
 // přestávka, během které hodiny stojí: time-out nebo konec čtvrtiny
