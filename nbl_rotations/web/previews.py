@@ -47,17 +47,30 @@ def _vzajemne(z,Z):
     return [[y['i'],y['d'],players.mesto(y['a']),players.mesto(y['b']),y['x'],y['y']] for y in Z if not y.get('bar') and {_klub(y['s'],y['a']),_klub(y['s'],y['b'])}==dv][:VZAJEMNYCH]
 
 
-def _prenos(stranka):
-    """Společná stránka přenosů se statistikami, zápas dostane v adrese (?z=číslo&tv=přenos)"""
-    panely='<button type="button" data-panel="autom">Automaticky</button><button type="button" data-panel="hriste">Hráči na&nbsp;hřišti</button><button type="button" data-panel="tymy">Srovnání týmů</button><button type="button" data-panel="hlid">Co sledovat</button>'
-    stranka('prenos/index.html','Přenos se statistikami','zapasy','Přenos zápasu NBL se živými statistikami přímo v obraze.',
-      '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore proti" id="skore">–</div><div class="tym" id="t2"></div></div>',
-      f'<main class="hracstr prenos" data-cast="tymy" data-sl="stat"><div class="hlavni"><div id="scena"><div id="video"></div><div id="vrstva"><div id="hriste"></div><div id="tymy"></div><div id="hlid"></div><div id="karta" role="status"></div><div class="ovl2">{panely}<button id="cela">Celá obrazovka</button></div></div></div>'
+SKRIPTY='<script src="../data/web/rozpis.js"></script><script src="js/milniky.js"></script>{}<script src="js/obraz.js"></script><script src="js/deje.js"></script><script src="js/prenos.js"></script>'
+
+
+def _telo(pred=''):
+    """Přenos, statistiky a průběh; pred: srovnání před zápasem, které má u budoucích zápasů vlastní záložku"""
+    panely='<button type="button" data-panel="autom">Automaticky</button><button type="button" data-panel="hriste">Hráči na&nbsp;hřišti</button><button type="button" data-panel="tymy">Srovnání týmů</button><button type="button" data-panel="hlid" hidden>Šňůry, fauly, milníky</button>'
+    return (f'<main class="hracstr prenos{" mapred" if pred else ""}" data-cast="{"pred" if pred else "tymy"}"><div class="hlavni">'
+      f'{"""<div class="tv" id="tv"></div>""" if pred else ""}<div id="scena"><div id="video"></div><div id="vrstva"><div id="hriste"></div><div id="tymy"></div><div id="hlid"></div><div id="karta" role="status"></div><div class="ovl2">{panely}<button id="cela">Celá obrazovka</button></div></div></div>'
       f'<div id="vobraze" role="group" aria-label="Statistiky v&nbsp;obraze"><span>V&nbsp;obraze</span>{panely}</div>'
       '<p id="stavd"></p><form id="ladit"><div class="lhl"><button type="button" class="hl" id="cist" aria-pressed="false" hidden>Číst čas z&nbsp;obrazu</button><button type="button" id="rucne" aria-expanded="false" hidden>Sladit ručně</button><button type="button" id="padl">Teď padl koš</button></div><div id="kos" hidden><button type="button" data-kos="-1" aria-label="Předchozí koš">‹</button><span id="kosco"></span><button type="button" data-kos="1" aria-label="Další koš">›</button></div><label for="hodiny">Čas zápasu v&nbsp;obraze</label><select id="ctv" aria-label="Čtvrtina"></select><input id="hodiny" inputmode="numeric" placeholder="7:34" autocomplete="off" size="5"><button>Sladit</button>'
       '<button type="button" id="beh" class="jen-zaz">Spustit hodiny</button><span class="posuny"><button type="button" data-pos="-1">Statistiky o&nbsp;1&nbsp;s později</button><button type="button" data-pos="1">o&nbsp;1&nbsp;s dřív</button></span><span id="cas"></span><span id="zprava" role="status"></span></form>'
-      '<div class="zal jen-mobil" id="casti" role="tablist"><button role="tab" data-cast="tymy" aria-selected="true">Týmy</button><button role="tab" data-cast="prubeh" aria-selected="false">Průběh</button><button role="tab" data-cast="hraci" aria-selected="false">Hráči</button></div><section id="miln" hidden><h2>Milníky</h2><div></div></section><section id="vyvoj" hidden><h2>Vývoj skóre</h2><div id="vgraf"></div></section><div id="box" class="dva"></div></div><aside id="stranou" hidden><section id="prave"><div id="ctvrtiny"></div><div id="deje"></div><ol id="posl" class="akce"></ol></section><div class="zal" id="strany" role="tablist"><button role="tab" data-sl="stat" aria-selected="true">Statistiky týmů</button><button role="tab" data-sl="prub" aria-selected="false">Průběh zápasu</button></div><section id="stat"><div id="obdobi" role="group" aria-label="Období"></div><div id="tymstat"></div></section><section id="prub"><div id="pvol" role="group" aria-label="Čtvrtina"></div><ol id="akce" class="akce"></ol></section><section id="ozap" hidden><h2>O&nbsp;zápase</h2><dl></dl></section></aside></main>',
-      '<script src="../data/web/rozpis.js"></script><script src="js/milniky.js"></script><script src="js/obraz.js"></script><script src="js/deje.js"></script><script src="js/prenos.js"></script>')
+      '<div class="zal" id="casti" role="tablist"><button role="tab" data-cast="tymy" aria-selected="true"><span class="naw">Zápas</span><span class="nam">Týmy</span></button><button role="tab" data-cast="hraci" aria-selected="false">Hráči</button>'
+      f'{"""<button role="tab" data-cast="pred" aria-selected="false">Před&nbsp;zápasem</button>""" if pred else ""}</div>'
+      '<section id="miln" hidden><h2>Milníky</h2><div></div></section><div id="box" class="dva"></div><section id="vyvoj" hidden><h2>Vývoj skóre</h2><div id="vgraf"></div></section></div>'
+      '<aside id="stranou" hidden><section id="prave"><div id="ctvrtiny"></div><p id="posl5"></p><div id="deje"></div><div id="prub"><h2>Průběh</h2><button type="button" id="vic" aria-expanded="false" aria-controls="akce">Zobrazit celý</button><div id="pvol" role="group" aria-label="Čtvrtina" hidden></div><ol id="akce" class="akce"></ol></div></section>'
+      '<section id="stat"><h2>Statistiky týmů</h2><div id="obdobi" role="group" aria-label="Období"></div><div id="tymstat"></div></section><section id="ozap" hidden><h2>O&nbsp;zápase</h2><dl></dl></section></aside>'
+      f'{pred}</main>')
+
+
+def _prenos(stranka):
+    """Společná stránka záznamů se statistikami, zápas dostane v adrese (?z=číslo&tv=přenos). Budoucí zápasy mají přenos na své stránce"""
+    stranka('prenos/index.html','Přenos se statistikami','zapasy','Přenos zápasu NBL se živými statistikami přímo v obraze.',
+      '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore proti" id="skore">–</div><div class="tym" id="t2"></div></div>',
+      _telo(),SKRIPTY.format(''))
 
 
 def stranky(stranka,Z,skupiny):
@@ -71,7 +84,7 @@ def stranky(stranka,Z,skupiny):
         r,m,d=map(int,z['d'].split('-'));kdy=f'{d}.\u00a0{m}.\u00a0{r} v\u00a0{z["h"]}'
         stranka(f"game/{z['i']}.html",f"{z['a']} – {z['b']}",'zapasy',f'Srovnání soupeřů před zápasem NBL {kdy}: forma, útok, obrana, vzájemné zápasy a nejlepší střelci.',
           '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore" id="skore"></div><div class="tym" id="t2"></div></div>',
-          '<main class="hracstr nahled"><div id="tv"></div>'+(f'<p class="obd">Hala: {escape(h)}</p>' if (h:=D.get(z['i'],{}).get('hall')) else '')+'<div id="nahled"></div><details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></main>',
-          f'<script>const ZAPAS={json.dumps({**z,"vz":_vzajemne(z,Z)},ensure_ascii=False,separators=(",",":"))}</script><script src="js/tvcom.js"></script><script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/milniky.js"></script><script src="js/nahled.js"></script>',
+          _telo('<div class="hracstr nahled" id="pred">'+(f'<p class="obd">Hala: {escape(h)}</p>' if (h:=D.get(z['i'],{}).get('hall')) else '')+'<div id="nahled"></div><details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></div>'),
+          f'<script>const ZAPAS={json.dumps({**z,"vz":_vzajemne(z,Z)},ensure_ascii=False,separators=(",",":"))}</script>'+SKRIPTY.format('<script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/nahled.js"></script>'),
           karta=f"game/{z['i']}",znaky=[f"{z['a']} – {z['b']}",kdy])
     return len(R)

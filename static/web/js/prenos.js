@@ -1,6 +1,9 @@
 // Přenos se statistikami: vrstva přes přehrávač TVCOM. Přehrávač svou pozici cizí stránce nesdělí, proto se vrstva
 // řídí hodinami zápasu: na počítači si je přečte z obrazu (obraz.js), jinak je divák opíše nebo klepne, když padne koš. Skóre, čas a fauly týmů ukazuje už grafika přenosu, tady se neopakují.
-{const Q=new URLSearchParams(location.search),ID=/^\d+$/.test(Q.get('z'))?Q.get('z'):'',TV=/^[0-9a-f-]{36}$/.test(Q.get('tv'))?Q.get('tv'):'',N='\u00a0'
+{const PRED=typeof ZAPAS==='undefined'?null:ZAPAS,Q=new URLSearchParams(location.search),ID=PRED?PRED.i:/^\d+$/.test(Q.get('z'))?Q.get('z'):'',TV=PRED?PRED.tv||'':/^[0-9a-f-]{36}$/.test(Q.get('tv'))?Q.get('tv'):'',N='\u00a0'
+// zápas, který teprve přijde nebo se hraje, má přenos na své stránce
+if(!PRED&&NAHLEDY.includes(ID))location.replace(U.zapas(ID)+'#prenos')
+let video=false // bez puštěného přenosu není co slaďovat, statistiky jedou bez zpoždění
 const ZDROJ=(['127.0.0.1','localhost'].includes(location.hostname)?'/':'https://michalberg.savana-hosting.cz/')+'nbl-zive.php?z='+ID
 const ODHAD=40,KARTA=7000,SNIMEK=12000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
 let D=null,hod=[],rozdil=0,zpozdeni=+(cti('zpozdeni')||ODHAD),ladeno=!!cti('zpozdeni'),poz=null,bezi=false,cas0=0,index=0,minule=null,fronta=[],karta=null,panel={hriste:false,tymy:false,hlid:false},podpis='',autom=cti('vrstva')!=='rucne',S=null,ku=null,uz=new Set(),pauzaOd=0,kartaKonec=0
@@ -23,10 +26,12 @@ const jeDD=v=>/double$/.test(v.m?.k||'')
 // milníky jsou pod videem, fauly a double-double vpravo u šňůr
 function kresliMil(S){const V=hlidane(S).filter(v=>v.m&&!jeDD(v));$('miln').hidden=!V.length
  $('miln').lastElementChild.innerHTML=`<table class="tab radky miln"><tbody>${V.map(({t,p,co,stav,hot})=>`<tr class="t${t} ${hot?'hotovo':''}"><td class="vlevo"><span class="klic"></span>${esc(p.kr?.jm||p.jm)}</td><td class="vlevo">${co}</td><td class="vlevo">${stav}</td></tr>`).join('')}</tbody></table>`}
+// panel i jeho tlačítko jsou vidět, jen když je co ukázat
+let hlidMa=false
 function kresliHlid(n,u){const R=[];const s=DEJE.snura(D.akce,n,u);if(s)R.push([s.t,krat(s.t-1),`šňůra ${s.a}:${s.b}`,`za${N}${hh(s.trva)}`])
  for(const t of[1,2]){const x=DEJE.sucho(D.akce,n,u,t);if(x.bod>=120)R.push([t,krat(t-1),`${hh(x.bod)} bez bodu`,'']);else if(x.kos>=180)R.push([t,krat(t-1),`${hh(x.kos)} bez koše ze${N}hry`,''])}
  for(const{t,p,co,stav}of hlidane(S))R.push([t,p.jm,co,stav])
- $('hlid').innerHTML=R.slice(0,6).map(([t,k,co,st])=>`<div class="k${t}"><b>${esc(k)}</b><span>${co}${st?`<i>${st}</i>`:''}</span></div>`).join('')||'<p>Zatím nic mimořádného.</p>';return R.length}
+ $('hlid').innerHTML=R.slice(0,6).map(([t,k,co,st])=>`<div class="k${t}"><b>${esc(k)}</b><span>${co}${st?`<i>${st}</i>`:''}</span></div>`).join('');hlidMa=!!R.length;document.querySelectorAll('[data-panel=hlid]').forEach(b=>b.hidden=!hlidMa)}
 // karty v obraze: každý koš, trestné hody, blok a faul od třetího, k tomu šňůry, období bez bodu a milníky. Důležitější jdou dřív, ostatní po chvíli propadnou
 function novinky(od,po,u0,u,c){if(!autom)return;const V=DEJE.karty(D,od,po,u0,u,c,krat),drive=new Map(milT(DEJE.stav(D,od,u0)).map(v=>[v.k,v.m]))
  for(const{t,p,m,k}of milT(S)){const d=drive.get(k),dd=/double$/.test(m.k);if(!m.zbyva&&d?.zbyva!==0)V.push({t,jm:p.jm,c:p.c,co:m.co,cis:m.stav==='dosaženo'?'milník':m.stav,v:m.k==='double-double'?2:1,k})
@@ -34,8 +39,8 @@ function novinky(od,po,u0,u,c){if(!autom)return;const V=DEJE.karty(D,od,po,u0,u,
  const n=Date.now();for(const k of V){const id=`${k.t}${k.jm}${k.co}${k.k.startsWith('kos')?k.cis:''}`;if(uz.has(id))continue;uz.add(id);fronta.push({...k,cas:n})}
  fronta.sort((a,b)=>a.v-b.v||a.cas-b.cas)}
 function kresliKartu(){const n=Date.now();if(karta&&n>karta.do){karta=null;kartaKonec=n}
- fronta=fronta.filter(k=>n-k.cas<(k.v<3?45000:15000))
- if(!karta&&fronta.length&&n-kartaKonec>300){karta=fronta.shift();karta.do=n+(fronta.length?KARTA/2:KARTA)}
+ fronta=fronta.filter(k=>n-k.cas<(k.v<3?45000:20000))
+ if(!karta&&fronta.length&&n-kartaKonec>300){karta=fronta.shift();karta.do=n+KARTA}
  const k=$('karta'),p=karta?karta.co+karta.jm+karta.do:'';if(k.dataset.p===p)return;k.dataset.p=p;k.classList.toggle('je',!!karta);if(karta)k.innerHTML=`<span class="c k${karta.t}">${esc(karta.c)}</span><span><strong>${esc(karta.jm)}</strong> ${karta.co}${karta.cis?`<br>${karta.cis}`:''}</span>`}
 
 // souhrn obou týmů za zvolené období; body podle situace, lavičky a průběhu stejně jako na stránce odehraného zápasu
@@ -48,16 +53,16 @@ function souhrn(E){const C=[0,1].map(()=>({pts:0,fgm:0,fga:0,fg2m:0,fg2a:0,fg3m:
  return C}
 let obd='vse',sek=-1
 const krat=t=>{const n=D.tymy[t].n;return TYMY[Z?.s||Object.keys(TYMY).sort().at(-1)]?.find(x=>x[1]===n)?.[2]||n}
-const posl5=(A,u)=>{if(u<=300)return[];const s=[0,0];for(const e of A)if(uplynulo(e[0],e[1])>u-300)s[e[2]-1]+=body(e);return[`<span>Posledních 5${N}minut</span><b>${s[0]}:${s[1]}</b>`]}
+const posl5=(A,u)=>{if(u<=300)return'';const s=[0,0];for(const e of A)if(uplynulo(e[0],e[1])>u-300)s[e[2]-1]+=body(e);return`Posledních 5${N}minut ${s[0]}:${s[1]}`}
 function deje(n,u){const V=[],s=DEJE.snura(D.akce,n,u);if(s)V.push(`<span><i class="klic t${s.t}"></i>${esc(krat(s.t-1))}, šňůra za${N}${hh(s.trva)}</span><b>${s.a}:${s.b}</b>`)
  for(const t of[1,2]){const x=DEJE.sucho(D.akce,n,u,t);if(x.bod>=120)V.push(`<span><i class="klic t${t}"></i>${esc(krat(t-1))} bez bodu</span><b>${hh(x.bod)}</b>`);else if(x.kos>=180)V.push(`<span><i class="klic t${t}"></i>${esc(krat(t-1))} bez koše ze${N}hry</span><b>${hh(x.kos)}</b>`)}
  return V}
 // průběh zápasu po čtvrtinách, nejnovější nahoře
 let pctv=0,jenKose=false
-function kresliPrubeh(n,c){const P=Math.max(1,c[0]),q=pctv&&pctv<=P?pctv:P,VSE=DEJE.prubeh(D,n,esc),R=VSE.filter(r=>r.p===q&&(!jenKose||r.kos||r.predel))
+let cely=false
+function kresliPrubeh(n,c){const P=Math.max(1,c[0]),q=pctv&&pctv<=P?pctv:P,VSE=DEJE.prubeh(D,n,esc)
  $('pvol').innerHTML=Array.from({length:P},(_,i)=>`<button data-q="${i+1}" aria-pressed="${i+1===q}">${i>3?'P'+(i-3):'Q'+(i+1)}</button>`).join('')+`<button data-kose aria-pressed="${jenKose}">Jen body</button>`
- $('posl').innerHTML=radky(VSE.filter(r=>r.a!=='substitution').slice(0,3))
- $('akce').innerHTML=radky(R)||'<li class="predel">Zatím žádná akce.</li>'}
+ $('akce').innerHTML=radky(cely?VSE.filter(r=>r.p===q&&(!jenKose||r.kos||r.predel)):VSE.filter(r=>r.a!=='substitution').slice(0,4))||'<li class="predel">Zatím žádná akce.</li>'}
 const radky=R=>R.map(r=>r.predel?`<li class="predel">${r.co}</li>`:`<li class="t${r.t} ${r.kos?'kos':''}"><time>${hh(r.s)}</time><span class="klic"></span><span>${r.kdo?`<b>${r.kdo}</b> `:r.a==='substitution'?'':`<b>${esc(krat(r.t-1))}</b> `}<span class="${r.zle?'zle':''}">${r.co}</span>${r.kos?` <small>${bodu(r.b)}</small>`:''}${r.dal?`<small class="dop">${r.dal}</small>`:''}</span><span class="n">${r.kos?r.sk:''}</span></li>`).join('')
 function kresliTymy(n,c){const u=uplynulo(...c),A=D.akce.slice(0,n),P=Math.max(1,c[0]),L=p=>p>4?`P${p-4}`:`Q${p}`
  if(obd[0]==='q'&&+obd.slice(1)>P)obd='vse'
@@ -66,7 +71,8 @@ function kresliTymy(n,c){const u=uplynulo(...c),A=D.akce.slice(0,n),P=Math.max(1
  {const r=sk[0]-sk[1];if(r)ved[r>0?0:1]+=Math.max(0,u-t0)}
  $('skore').innerHTML=`${sk[0]}:${sk[1]}<small>${ctv(P)}, ${hh(c[1])}</small>`;$('skore').classList.remove('proti')
  $('ctvrtiny').innerHTML=`<table class="tab"><thead><tr><th></th>${Q.map((_,i)=>`<th>${L(i+1)}</th>`).join('')}<th>Celkem</th></tr></thead><tbody>${[0,1].map(t=>`<tr class="t${t+1}"><td class="vlevo"><span class="klic"></span>${esc(krat(t))}</td>${Q.map((q,i)=>`<td class="n ${i+1<=P&&q[t]>q[1-t]?'v':''}">${i+1<=P?q[t]:''}</td>`).join('')}<td class="n v">${sk[t]}</td></tr>`).join('')}</tbody></table>`
- $('deje').innerHTML=deje(n,u).concat(hlidane(S).filter(v=>!v.m||jeDD(v)).map(({t,p,co,stav,m})=>`<span><i class="klic t${t}"></i>${esc(p.jm)}, ${co}</span>${m&&!m.zbyva?`<small>${stav}</small>`:`<b class="${m?'':'zle'}">${stav}</b>`}`),posl5(A,u),`<span>Vedení se změnilo</span><b>${zm}×</b>`).map(x=>`<div>${x}</div>`).join('')
+ $('deje').innerHTML=deje(n,u).concat(hlidane(S).filter(v=>!v.m||jeDD(v)).map(({t,p,co,stav,m})=>`<span><i class="klic t${t}"></i>${esc(p.jm)}, ${co}</span>${m&&!m.zbyva?`<small>${stav}</small>`:`<b class="${m?'':'zle'}">${stav}</b>`}`)).map(x=>`<div>${x}</div>`).join('')
+ $('posl5').textContent=posl5(A,u)
  $('obdobi').innerHTML=[['vse','Zápas'],['5','Posledních 5'+N+'min'],...Array.from({length:P},(_,i)=>['q'+(i+1),L(i+1)])].map(([k,x])=>`<button data-o="${k}" aria-pressed="${k===obd}">${x}</button>`).join('')
  const E=obd==='vse'?A:obd==='5'?A.filter(e=>uplynulo(e[0],e[1])>=u-300):A.filter(e=>'q'+e[0]===obd),[a,b]=souhrn(E)
  const par=(x,p,q,h,mene)=>`<div class="par"><span class="n ${(mene?p<q:p>q)?'v':''}">${h(a,0)}</span><span>${x}</span><span class="n ${(mene?q<p:q>p)?'v':''}">${h(b,1)}</span></div>${p+q?`<div class="delic"><i class="t1" style="flex:${p}"></i><i class="t2" style="flex:${q}"></i></div>`:'<div class="delic"></div>'}`
@@ -74,7 +80,7 @@ function kresliTymy(n,c){const u=uplynulo(...c),A=D.akce.slice(0,n),P=Math.max(1
  $('tymstat').innerHTML=(obd==='vse'?'':ci('Body','pts'))+sk3('Střelba')+st('Z'+N+'pole','fg')+st('Dvojky','fg2')+st('Trojky','fg3')+st('Trestné hody','ft')
   +sk3('Míč')+ci('Doskoky','reb',0,c=>`${c.reb} <small>${c.oreb}+${c.reb-c.oreb}</small>`)+ci('Asistence','ast')+ci('Zisky','stl')+ci('Bloky','blk')+ci('Ztráty','tov',1)+ci('Osobní chyby','pf',1)
   +sk3('Odkud jsou body')+ci('Vymezené území','vym')+ci('Ze ztrát soupeře','ztr')+ci('Druhé šance','druhe')+ci('Protiútoky','proti')+ci('Lavička','lav')
-  +sk3('Průběh')+(obd==='vse'?par('Největší vedení',mx[0],mx[1],(c,t)=>mx[t])+par('Čas ve vedení',ved[0],ved[1],(c,t)=>hh(ved[t])):'')+ci('Nejdelší šňůra bodů','run')
+  +sk3('Průběh')+(obd==='vse'?par('Největší vedení',mx[0],mx[1],(c,t)=>mx[t])+par('Čas ve vedení',ved[0],ved[1],(c,t)=>hh(ved[t])):'')+ci('Nejdelší šňůra bodů','run')+(obd==='vse'?`<p class="napoveda">Vedení se změnilo ${zm}×.</p>`:'')
 }
 // vývoj skóre: nad osou vedou domácí, pod osou hosté
 function kresliVyvoj(n,c){const box=$('vgraf'),W=box.clientWidth,H=170,Lv=28,B=22,O=8;if(!W)return
@@ -92,14 +98,15 @@ function kresli(S){
  $('hriste').innerHTML=five(1)+five(2)
  const[a,b]=S.C,r=(n,f)=>`<div><b>${f(a)}</b><span>${n}</span><b>${f(b)}</b></div>`
  $('tymy').innerHTML=`<header><span>${esc(D.tymy[0].k)}</span><span></span><span>${esc(D.tymy[1].k)}</span></header>`+r('Z'+N+'pole',c=>pr(c.fgm,c.fga))+r('Trojky',c=>`${c.fg3m}/${c.fg3a}`)+r('Trestné hody',c=>`${c.ftm}/${c.fta}`)+r('Doskoky',c=>c.reb)+r('Útočné doskoky',c=>c.oreb)+r('Asistence',c=>c.ast)+r('Ztráty',c=>c.tov)
- $('box').innerHTML=[1,2].map(t=>{const x=D.tymy[t-1];return`<section class="t${t}"><h2><span class="klic"></span>${esc(x.n)}</h2><div class="posun"><table class="tab radky"><thead><tr><th class="vlevo">Hráč</th>${['MIN','PTS','REB','AST','STL','BLK','FG','3PT','FT','TO','PF','+/−'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${Object.entries(S.T[t-1]).sort(([,p],[,q])=>q.on-p.on||q.hral-p.hral||q.pts-p.pts).map(([k,p])=>`<tr class="${p.on?'on':''}"><td class="vlevo"><i class="nah" ${p.on?`role="img" aria-label="na${N}hřišti" title="na${N}hřišti"`:''}></i>${esc(p.jm)}</td><td class="n" ${p.hral?`data-m="${t}-${k}"`:''}>–</td>${(p.hral?[p.pts,p.reb,p.ast,p.stl,p.blk,`${p.fgm}/${p.fga}`,`${p.fg3m}/${p.fg3a}`,`${p.ftm}/${p.fta}`,p.tov,p.pf,p.pm>0?'+'+p.pm:p.pm<0?'−'+-p.pm:0]:Array(11).fill('')).map((v,i)=>`<td class="n ${i===9&&DEJE.problem(p,minuleC[0])?'zle':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.tr?`<p class="trener"><span>Trenér</span> <b>${esc(x.tr)}</b>${x.as?.length?` <span>${x.as.length>1?'asistenti':'asistent'}</span> ${x.as.map(esc).join(', ')}`:''}</p>`:''}</section>`}).join('')}
+ $('box').innerHTML=[1,2].map(t=>{const x=D.tymy[t-1];return`<section class="t${t}"><h2><span class="klic"></span>${esc(x.n)}</h2><div class="posun"><table class="tab radky"><thead><tr><th class="vlevo">Hráč</th>${['MIN','PTS','REB','AST','STL','BLK','FG','3PT','FT','TO','PF','+/−'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${Object.entries(S.T[t-1]).sort(([,p],[,q])=>q.on-p.on||q.hral-p.hral||q.pts-p.pts).map(([k,p])=>`<tr class="${p.on?'on':''}"><td class="vlevo"><i class="tecka" ${p.on?`role="img" aria-label="na${N}hřišti" title="na${N}hřišti"`:''}></i>${esc(p.jm)}</td><td class="n" ${p.hral?`data-m="${t}-${k}"`:''}>–</td>${(p.hral?[p.pts,p.reb,p.ast,p.stl,p.blk,`${p.fgm}/${p.fga}`,`${p.fg3m}/${p.fg3a}`,`${p.ftm}/${p.fta}`,p.tov,p.pf,p.pm>0?'+'+p.pm:p.pm<0?'−'+-p.pm:0]:Array(11).fill('')).map((v,i)=>`<td class="n ${i===9&&DEJE.problem(p,minuleC[0])?'zle':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.tr?`<p class="trener"><span>Trenér</span> <b>${esc(x.tr)}</b>${x.as?.length?` <span>${x.as.length>1?'asistenti':'asistent'}</span> ${x.as.map(esc).join(', ')}`:''}</p>`:''}</section>`}).join('')}
 // čas na hřišti běží po sekundách, přepisuje se jen text, ať tabulka neposkočí
 function kresliCasy(){document.querySelectorAll('[data-m]').forEach(e=>{const[t,k]=e.dataset.m.split('-'),p=S.T[t-1][k];if(p)e.textContent=hh(p.sek)})}
 let misto={}
 function kresliOzap(){const R=[['Hala',misto.hala],['Diváci',D.divaci?D.divaci.toLocaleString('cs-CZ'):''],['Rozhodčí',(D.rozhodci||[]).join(', ')],['Komisař',D.komisar]].filter(r=>r[1]);$('ozap').hidden=!R.length;$('ozap').lastElementChild.innerHTML=R.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}
 
 // co je právě v obraze: ručně zapnuté panely zůstávají, automatika je přidává, jen když hra stojí
-function kresliPanely(n,c,u){const V={...panel};if(autom&&!Object.values(panel).some(Boolean)){const p=DEJE.pauza(D.akce,n,c);const uzky=innerWidth<=700;if(!p||uzky&&karta)pauzaOd=0;else{pauzaOd||=Date.now();const R=p==='zacatek'?['hriste']:p==='konec'?['tymy']:['tymy',...(uzky?[]:['hriste']),...(hlidane(S).length?['hlid']:[])];V[R[Math.floor((Date.now()-pauzaOd)/SNIMEK)%R.length]]=true}}else pauzaOd=0
+function kresliPanely(n,c,u){const V={...panel};if(autom&&!Object.values(panel).some(Boolean)){const p=DEJE.pauza(D.akce,n,c);const uzky=innerWidth<=700;if(!p||uzky&&karta)pauzaOd=0;else{pauzaOd||=Date.now();const R=p==='zacatek'?['hriste']:p==='konec'?['tymy']:['tymy',...(uzky?[]:['hriste']),...(hlidMa?['hlid']:[])];V[R[Math.floor((Date.now()-pauzaOd)/SNIMEK)%R.length]]=true}}else pauzaOd=0
+ if(!hlidMa)V.hlid=false
  for(const k in V)if($(k).hidden===V[k])$(k).hidden=!V[k]}
 
 // zápas, který skončí během sledování, se dohraje v živém režimu
@@ -109,7 +116,7 @@ let sledovani=null,minuleC=[1,600]
 const PISKOT=new Set(['foul','timeout','jumpball','period'])
 function tik(){if(!D)return
  let c;if(zaznam()){const n=Date.now();if(bezi&&poz&&sledovani)poz=[poz[0],Math.max(0,poz[1]-(n-cas0)/1000)];else if(bezi&&poz){const nove=Math.max(0,poz[1]-(n-cas0)/1000),st=D.akce.slice(index).find(e=>e[0]===poz[0]&&e[1]<poz[1]&&PISKOT.has(e[4]));if(st&&nove<=st[1]){poz=[poz[0],st[1]];pust(false)}else poz=[poz[0],nove]}cas0=n;c=poz}
- else c=hodinyV(ted()-zpozdeni)||(hod[0]&&[hod[0][1],hod[0][2]])
+ else c=hodinyV(ted()-(video?zpozdeni:0))||(hod[0]&&[hod[0][1],hod[0][2]])
  if(!c)return
  const n=kolik(c[0],Math.ceil(c[1]-.01)),u=uplynulo(...c);const f=Math.floor(u);minuleC=c;if(n!==index||f!==sek||!S)S=DEJE.stav(D,n,u)
  // po skoku v záznamu nebo po sladění na jiné místo se karty zahodí, drobné posuny je nechají být
@@ -166,28 +173,37 @@ function precti(){const s=sledovani,w=s.w,W=w.videoWidth,H=w.videoHeight,n=Date.
  if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);if(s.odhady.length>7)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o)}
 function zpoz(v){zpozdeni=Math.max(0,v);ladeno=true;uloz('zpozdeni',zpozdeni.toFixed(1));minule=null}
 
-async function nacti(){let d;try{const r=await fetch(ZDROJ);d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return setTimeout(nacti,D?5000:20000)}
+let zacal=false,volil=false
+async function nacti(){let d
+ // dokud je do zápasu daleko, nemá smysl se ptát
+ if(PRED&&!D){const za=new Date(`${PRED.d}T${PRED.h}`)-Date.now()-20*6e4;if(za>0){$('stavd').textContent=video?'Statistiky se objeví, až zápas začne.':'';return setTimeout(nacti,Math.min(za,6e5))}}
+ try{const r=await fetch(ZDROJ);d=await r.json();if(!r.ok)throw Error(d.chyba)}catch(e){$('stavd').textContent=D?'Spojení s\u00a0daty vypadlo, zkouším znovu.':e.message==='Zápas zatím nemá data'?'Statistiky se objeví, až zápas začne.':'Statistiky teď nejdou načíst.';return setTimeout(nacti,D?5000:20000)}
  const prvni=!D;D=d;rozdil=d.cas-Date.now()/1000;const zn=hod.at(-1)?.[0]||0;hod.push(...d.hodiny.filter(h=>h[0]>zn));podpis='';kresliOzap()
- if(prvni){document.body.classList.add('data');$('stranou').hidden=$('vyvoj').hidden=false;$('t1').textContent=d.tymy[0].n;$('t2').textContent=d.tymy[1].n;document.title=`${d.tymy[0].n} – ${d.tymy[1].n}, přenos se statistikami`;document.body.classList.toggle('zaznam',d.konec)
-  zazn=d.konec;if(zazn){poz=[1,600];pust(false)}const m=Math.max(4,...d.akce.map(a=>a[0]));$('ctv').innerHTML=Array.from({length:Math.max(m,d.konec?m:6)},(_,i)=>`<option value="${i+1}">${i<4?i+1+'.\u00a0čtvrtina':i-3+'.\u00a0prodloužení'}</option>`).join('')}
+ if(prvni){document.body.classList.add('data');$('stranou').hidden=$('vyvoj').hidden=false;if(!PRED){$('t1').textContent=d.tymy[0].n;$('t2').textContent=d.tymy[1].n}if(!PRED)document.title=`${d.tymy[0].n} – ${d.tymy[1].n}, přenos se statistikami`;document.body.classList.toggle('zaznam',d.konec)
+  zazn=d.konec;if(zazn){const p=Math.max(...d.akce.map(a=>a[0]));poz=video?[1,600]:[p,0];pust(false)}const m=Math.max(4,...d.akce.map(a=>a[0]));$('ctv').innerHTML=Array.from({length:Math.max(m,d.konec?m:6)},(_,i)=>`<option value="${i+1}">${i<4?i+1+'.\u00a0čtvrtina':i-3+'.\u00a0prodloužení'}</option>`).join('')}
+ if(d.akce.length&&!zacal){zacal=true;if(!volil&&scrollY<innerHeight/2)cast('tymy')}
  $('stavd').textContent='';tik();if(!d.konec)setTimeout(nacti,5000)}
 
 $('obdobi').onclick=e=>{if(e.target.dataset.o){obd=e.target.dataset.o;sek=-1;tik()}}
 $('pvol').onclick=e=>{const b=e.target.dataset;if(b.q)pctv=+b.q===minuleC[0]?0:+b.q;else if('kose'in b)jenKose=!jenKose;else return;$('akce').scrollTop=0;podpis='';tik()}
-$('strany').onclick=e=>{const k=e.target.dataset.sl;if(!k)return;document.querySelector('main').dataset.sl=k;$('strany').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sl===k))}
-$('casti').onclick=e=>{const k=e.target.dataset.cast;if(!k)return;document.querySelector('main').dataset.cast=k;$('casti').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.cast===k));sek=-1;tik()}
+$('vic').onclick=()=>{cely=!cely;$('vic').textContent=cely?'Sbalit':'Zobrazit celý';$('vic').setAttribute('aria-expanded',cely);$('pvol').hidden=!cely;$('akce').classList.toggle('cely',cely);$('akce').scrollTop=0;podpis='';tik()}
+const cast=k=>{document.querySelector('main').dataset.cast=k;$('casti').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.cast===k));sek=-1;tik()}
+$('casti').onclick=e=>{const k=e.target.closest('button')?.dataset.cast;if(k){volil=true;cast(k)}}
 addEventListener('resize',()=>sek=-1)
-const scena=$('scena'),Z=ROZPIS.find(z=>z.i===ID);if(Z){$('t1').textContent=Z.a;$('t2').textContent=Z.b}
-if(TV)$('video').innerHTML=`<iframe src="https://embed.tvcom.cz/${TV}/" title="Přenos na TVCOM" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`
+const scena=$('scena'),Z=ROZPIS.find(z=>z.i===ID);if(Z&&!PRED){$('t1').textContent=Z.a;$('t2').textContent=Z.b}
+// na stránce zápasu se přehrávač načte až po klepnutí, do té doby se s tvcom.cz nic nevyměňuje
+function pustVideo(){video=true;document.body.classList.add('video');if(TV)$('video').innerHTML=`<iframe src="https://embed.tvcom.cz/${TV}/" title="Přenos na TVCOM" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`
+ if(D){if(zaznam())poz=[1,600];sek=-1;podpis='';tik()}}
+if(!PRED||TV&&location.hash==='#prenos')pustVideo();else if(TV){$('tv').innerHTML='<button class="tvb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Přenos na TVCOM</button>';$('tv').firstChild.onclick=pustVideo}
 $('ladit').onsubmit=nastav;$('beh').onclick=()=>pust(!bezi);$('padl').onclick=padlKos;{const jde=UMI&&!!TV,NAP='Aby statistiky seděly s\u00a0obrazem, klepni ve chvíli, kdy padne koš, nebo opiš čas z\u00a0grafiky.';$('cist').hidden=$('rucne').hidden=!jde;$('cist').onclick=sleduj;$('ladit').classList.toggle('autom',jde)
  $('zprava').textContent=jde?'Prohlížeč se zeptá na sdílení této karty a\u00a0statistiky se pak slaďují samy podle hodin v\u00a0obraze. Obraz zůstává v\u00a0tvém počítači.':NAP
  $('rucne').onclick=()=>{const r=$('ladit').classList.toggle('autom');$('rucne').setAttribute('aria-expanded',!r);if(!r)stavCteni(NAP)}}document.querySelectorAll('[data-kos]').forEach(b=>b.onclick=()=>{const k=kos.k+ +b.dataset.kos;if(k>=0&&k<kos.K.length){kos.k=k;ukazKos()}})
 document.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{const v=+b.dataset.pos;if(zaznam()){if(poz)poz=[poz[0],Math.min(delka(poz[0]),Math.max(0,poz[1]-v))];minule=null;tik()}else{zpoz(zpozdeni-v);$('zprava').textContent=`Zpoždění ${Math.round(zpozdeni)}${N}s.`}})
-// Automaticky a ruční panely: srovnání a Co sledovat sdílejí místo uprostřed
+// Automaticky a ruční panely: srovnání a přehled šňůr, faulů a milníků sdílejí místo uprostřed
 const ukaz=()=>{document.querySelectorAll('[data-panel]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.panel==='autom'?autom:panel[b.dataset.panel]));if(D)tik()}
 document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const k=b.dataset.panel;if(k==='autom'){autom=!autom;uloz('vrstva',autom?'auto':'rucne');if(autom)for(const x in panel)panel[x]=false;else{fronta=[];karta=null}}
  else{panel[k]=!panel[k];if(panel[k]&&k!=='hriste')panel[k==='tymy'?'hlid':'tymy']=false}
  ukaz()});ukaz();for(const k in panel)$(k).hidden=true
 // vlastní celá obrazovka: tlačítko v přehrávači by zvětšilo jen video bez vrstvy; iPhone ji pro stránku neumí, tam se scéna roztáhne přes okno
 $('cela').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(scena.requestFullscreen)scena.requestFullscreen().catch(()=>scena.classList.toggle('pres'));else scena.classList.toggle('pres')}
-window.milniky=(d,m)=>{KAR=d;misto=m||{};podpis='';if(D)kresliOzap()};if(ID){const m=document.createElement('script');m.src=`${U.data}milniky/${ID}.js`;document.head.append(m);nacti()}else $('stavd').textContent='Vyber zápas na úvodní stránce.';setInterval(tik,250)}
+const milNahled=window.milniky;window.milniky=(d,m)=>{milNahled?.(d);KAR=d;misto=m||{};podpis='';if(D)kresliOzap()};if(ID){if(!PRED){const m=document.createElement('script');m.src=`${U.data}milniky/${ID}.js`;document.head.append(m)}nacti()}else $('stavd').textContent='Vyber zápas na úvodní stránce.';setInterval(tik,250)}
