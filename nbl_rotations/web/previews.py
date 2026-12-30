@@ -53,15 +53,15 @@ def _klub(sezona,nazev):
 
 
 def _vzajemne(z,Z,stare):
-    """Letošní vzájemné zápasy a bilance domácí/hosté: [první sezóna, výhry a, výhry b, remízy, poslední sezóna] od 2017/18 a předtím"""
+    """Letošní vzájemné zápasy a bilance domácí/hosté: [první sezóna, výhry a, výhry b, remízy] od roku 1998"""
     a,b=_klub(z['s'],z['a']),_klub(z['s'],z['b']);V=[y for y in Z if not y.get('bar') and {_klub(y['s'],y['a']),_klub(y['s'],y['b'])}=={a,b}]
-    def bil(R): return [min(r[0] for r in R),*(sum(v==w for _,v in R) for w in(a,b,None)),max(r[0] for r in R)] if R else None
+    def bil(R): return [min(r[0] for r in R),*(sum(v==w for _,v in R) for w in(a,b,None))] if R else None
     vit=lambda k,l,x,y:k if x>y else l if y>x else None
     nove=[(y['s'],vit(_klub(y['s'],y['a']),_klub(y['s'],y['b']),y['x'],y['y'])) for y in V]
     drive=[(_date_to_season(d),vit(STARE[p],STARE[q],x,y)) for d,p,q,x,y in stare if {STARE.get(p),STARE.get(q)}=={a,b}]
     # kluby, které tehdy hrály pod názvem jiného města
     jina=sorted({players.mesto(y[t]) for y in V for t in'ab'}-{players.mesto(z['a']),players.mesto(z['b'])})
-    return dict(l=[[y['i'],y['d'],players.mesto(y['a']),players.mesto(y['b']),y['x'],y['y']] for y in V if y['s']==z['s']],n=bil(nove),d=bil(drive),j=jina)
+    return dict(l=[[y['i'],y['d'],players.mesto(y['a']),players.mesto(y['b']),y['x'],y['y']] for y in V if y['s']==z['s']],b=bil(nove+drive),j=jina)
 
 
 SKRIPTY='<script src="../data/web/rozpis.js"></script><script src="js/milniky.js"></script>{}<script src="js/obraz.js"></script><script src="js/deje.js"></script><script src="js/prenos.js"></script>'

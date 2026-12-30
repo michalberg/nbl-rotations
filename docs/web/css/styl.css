@@ -554,7 +554,7 @@ body:not(.mam) #ovladani,body:not(.vobraze) :is(#vobraze,.ovl2 [data-panel]),bod
 .proti2{grid-column:1/-1;display:grid;gap:12px;min-width:0}.proti2 .napoveda{margin:0;grid-column:1/-1}.proti h3{margin-top:10px}.proti h2+h3{border:0;padding-top:0;margin-top:4px}.hracstr.nahled .proti .vyk.vyk td:nth-child(2){font-weight:600}.hracstr.nahled .proti .strl.strl td:nth-child(3){font-weight:400}.hracstr.nahled .proti h2+h3+.strl.strl:not(.vyk) td:nth-child(3),.hracstr.nahled .proti .strl:not(.vyk) td:last-child:nth-child(4){font-weight:600}
 @media(min-width:760px){.proti2{grid-template-columns:repeat(2,minmax(0,600px))}}
 @media(max-width:600px){.hracstr .kar.kar.kar tbody tr:nth-child(odd)>:first-child{background:var(--pruh)}}
-.nahled .vzz h2+h3,.nahled .proti .vyk{margin-top:4px}.nahled .vzz h2+h3{border:0;padding-top:0}.nahled .vzz .celk{border-top:1px solid var(--ink);border-radius:0;font-weight:600}
+.nahled .vzz h2+h3,.nahled .proti .vyk{margin-top:4px}.nahled .vzz h2+h3{border:0;padding-top:0}
 @media(max-width:600px){.hracstr.nahled .proti .vyk.vyk :is(td){padding-left:4px;padding-right:4px}.hracstr.nahled .proti .vyk.vyk{table-layout:auto}.hracstr.nahled .proti .vyk.vyk td.vlevo{min-width:0;width:auto}.hracstr.nahled .proti .vyk.vyk td:first-child{padding-left:8px;width:99%}.hracstr.nahled .proti .vyk.vyk td:last-child{padding-right:8px}}
 .hracstr.nahled .miln.miln a{color:var(--ink);text-decoration:underline;text-decoration-color:#b8aa98;text-underline-offset:4px}
 /* zkušenosti týmu */

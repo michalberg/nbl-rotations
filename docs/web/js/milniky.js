@@ -23,10 +23,10 @@ function milnikyHrace(P,s){const V=[],hraje=!!s
   if(zb<=0)V.push({k:'max'+k,co:`osobní rekord ${odKdy(P)}, ${SLOVA[k][1]}`,zbyva:0,stav:`${s[k]}, dosud ${mx}`});else if(zb<=[4,2,2,1][i])V.push({k:'max'+k,co:`osobní rekord ${odKdy(P)}, ${SLOVA[k][1]}`,zbyva:zb,stav:`${chybi(zb,k)}, rekord ${mx}`,vaha:zb/4})})
  return V}
 // trenéři a rozhodčí. o: součty před zápasem, trenér má tým t, zkratku k a výhry v od sezóny 2017-18, rozhodčí zápasy od roku 1998
-const PO_ZAPASECH=50,PO_VYHRACH=25
+const PO=50
 // hraje: zápas už začal; vyhra: null dokud není rozhodnuto
 function milnikyOsoby(o,hraje=false,vyhra=null){const V=[],od=o.t?'od sezóny 2017\u201118':'v\u00a0NBL',z=o.z+1,v=o.v+1
- if(z%PO_ZAPASECH===0)V.push({k:'z'+z,co:`${tis(z)}.\u00a0zápas ${od}`,zbyva:hraje?0:1,stav:hraje?'dosaženo':'v\u00a0tomto zápase'})
- if(o.t&&v%PO_VYHRACH===0&&vyhra!==false)V.push({k:'v'+v,co:`${tis(v)}.\u00a0výhra ${od}`,zbyva:vyhra?0:1,stav:vyhra?'dosaženo':'když tým vyhraje'})
+ if(z%PO===0)V.push({k:'z'+z,co:`${tis(z)}.\u00a0zápas ${od}`,zbyva:hraje?0:1,stav:hraje?'dosaženo':'v\u00a0tomto zápase'})
+ if(o.t&&v%PO===0&&vyhra!==false)V.push({k:'v'+v,co:`${tis(v)}.\u00a0výhra ${od}`,zbyva:vyhra?0:1,stav:vyhra?'dosaženo':'když tým vyhraje'})
  return V}
 const roleOsoby=o=>o.t?`trenér, ${o.k}`:'rozhodčí',odkOsoby=o=>`${KOREN}liga/${o.t?'treneri':'rozhodci'}.html#${o.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}`
