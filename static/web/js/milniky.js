@@ -20,7 +20,7 @@ function milnikyHrace(P,s){const V=[],hraje=!!s
  if(n>=3)V.splice(V.findIndex(v=>v.k==='double-double'),1)
  // maximum má smysl hlídat až po dvaceti zápasech a od rozumné výše
  if(P&&P.z>=20)['pts','reb','ast','fg3m'].forEach((k,i)=>{const mx=P.m[i],zb=mx+1-s[k];if(mx<[15,8,6,4][i])return
-  if(zb<=0)V.push({k:'max'+k,co:`osobní rekord ${odKdy(P)}, ${SLOVA[k][1]}`,zbyva:0,stav:`${s[k]}, dosud ${mx}`});else if(zb<=[4,2,2,1][i])V.push({k:'max'+k,co:`osobní rekord ${odKdy(P)}, ${SLOVA[k][1]}`,zbyva:zb,stav:`${chybi(zb,k)}, rekord ${mx}`,vaha:zb/4})})
+  if(zb<=0)V.push({k:'max'+k,co:`osobní rekord ${odKdy(P)}, ${SLOVA[k][1]}`,zbyva:0,stav:`${s[k]}, dosud ${mx}`});else if(zb<=[4,2,2,1][i])V.push({k:'max'+k,co:`blízko osobního rekordu ${odKdy(P)}, ${SLOVA[k][1]}`,zbyva:zb,stav:`${chybi(zb,k)}, rekord ${mx}`,vaha:zb/4})})
  return V}
 // trenéři a rozhodčí. o: součty před zápasem, trenér má tým t, zkratku k a výhry v od sezóny 2017-18, rozhodčí zápasy od roku 1998
 const PO=50

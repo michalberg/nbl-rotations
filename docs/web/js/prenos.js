@@ -58,7 +58,7 @@ function rekordSnura(V,od,po){const r=DEJE.vRade(D.akce,po),r0=DEJE.vRade(D.akce
 // karty v obraze: každý koš, trestné hody, blok a faul od třetího, k tomu šňůry, období bez bodu a milníky. Důležitější jdou dřív, ostatní po chvíli propadnou
 function novinky(od,po,u0,u,c){if(!autom)return;let V=DEJE.karty(D,od,po,u0,u,c,krat);const S0=DEJE.stav(D,od,u0),drive=new Map(milT(S0).map(v=>[v.k,v.m]))
  for(const{t,p,m,k}of milT(S)){const d=drive.get(k),dd=/double$/.test(m.k);if(!m.zbyva&&d?.zbyva!==0)V.push({t,jm:p.jm,c:p.c,co:m.co,cis:m.stav==='dosaženo'?'milník':m.stav+(dd&&kariera(p,t)?` · ${kariera(p,t).lt[m.k==='triple-double'?4:3]+1}.${N}v${N}sezóně`:''),v:m.k==='double-double'?2:1,k})
-  else if(m.zbyva&&m.zbyva<=2&&!(d&&d.zbyva<=2))V.push({t,jm:p.jm,c:p.c,co:`${dd?'blízko ':''}${m.co}`,cis:m.stav,v:m.k==='triple-double'?2:3,k:k+'blizko'})}
+  else if(m.zbyva&&m.zbyva<=2&&!(d&&d.zbyva<=2))V.push({t,jm:p.jm,c:p.c,co:(m.co.startsWith('blízko')?'':'blízko ')+m.co,cis:m.stav,v:m.k==='triple-double'?2:3,k:k+'blizko'})}
  sezona(V,S0);V=rekordSnura(V,od,po)
  for(const k of V)if(k.co==='trestné hody'&&!k.sez){const s=sezTH(S.T[k.t-1][k.h],k.t);if(s)k.cis+=` · v${N}sezóně ${s}`}
  // bloky a zisky: součet v sezóně i s tímto zápasem
