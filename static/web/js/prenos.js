@@ -125,16 +125,22 @@ let zazn=false;const zaznam=()=>zazn
 // při hvizdu hodiny v obraze stojí, v záznamu je pak divák pustí znovu
 let sledovani=null,minuleC=[1,600]
 const PISKOT=new Set(['foul','timeout','jumpball','period'])
+// v datech bývá akce zapsaná až o dvě vteřiny dřív, než je vidět v záznamu, proto se vše ukáže později. Měří se skutečný čas, hodiny totiž při hvizdu stojí.
+// Po skoku na jiné místo se nečeká. Živě drží odstup zpoždění obrazu
+const POZDEJI=2500;let stopa=[]
+function pozdrz(c){if(!zaznam()||!video)return c;const n=Date.now(),l=stopa.at(-1);if(minule==null||!l||Math.abs(uplynulo(...c)-uplynulo(...l[1]))>5)stopa=[]
+ stopa.push([n,c]);while(stopa.length>1&&stopa[1][0]<=n-POZDEJI)stopa.shift();return stopa[0][1]}
 function tik(){if(!D)return
  let c;if(zaznam()){const n=Date.now();if(bezi&&poz&&sledovani)poz=[poz[0],Math.max(0,poz[1]-(n-cas0)/1000)];else if(bezi&&poz){const nove=Math.max(0,poz[1]-(n-cas0)/1000),st=D.akce.slice(index).find(e=>e[0]===poz[0]&&e[1]<poz[1]&&PISKOT.has(e[4]));if(st&&nove<=st[1]){poz=[poz[0],st[1]];pust(false)}else poz=[poz[0],nove]}cas0=n;c=poz}
  else c=hodinyV(ted()-(video?zpozdeni:0))||(hod[0]&&[hod[0][1],hod[0][2]])
  if(!c)return
+ const cv=c;c=pozdrz(c)
  const n=pockejNaTH(kolik(c[0],Math.ceil(c[1]-.01)),c),u=uplynulo(...c);const f=Math.floor(u);minuleC=c;if(n!==index||f!==sek||!S)S=DEJE.stav(D,n,u)
  // po skoku v záznamu nebo po sladění na jiné místo se karty zahodí, drobné posuny je nechají být
  if(!ku||u<ku[1]-5||u-ku[1]>=25){fronta=[];karta=null;uz.clear();ku=[n,u]}else if(n>ku[0]||f>Math.floor(ku[1])){novinky(ku[0],Math.max(n,ku[0]),ku[1],Math.max(u,ku[1]),c);ku=[Math.max(n,ku[0]),Math.max(u,ku[1])]}
- index=n;minule=u;$('cas').textContent=`${ctv(c[0])}, ${hh(c[1])}`
+ index=n;minule=u;$('cas').textContent=`${ctv(cv[0])}, ${hh(cv[1])}`
  const p=`${n}/${D.akce.length}`;if(p!==podpis){podpis=p;S=DEJE.stav(D,n,u);kresli(S);kresliPrubeh(n,c);sek=-1}
- if(f!==sek){sek=f;kresliTymy(n,c);kresliVyvoj(n,c);kresliCasy();kresliHlid(n,u)}kresliPanely(n,c,u);kresliKartu()}
+ if(f!==sek){sek=f;kresliTymy(n,c);kresliVyvoj(n,c);kresliCasy();kresliHlid(n,u)}$('skore').lastElementChild.textContent=$('cas').textContent;kresliPanely(n,c,u);kresliKartu()}
 function pust(b){bezi=b;cas0=Date.now();$('beh').textContent=b?'Zastavit hodiny':'Spustit hodiny';$('beh').setAttribute('aria-pressed',b)}
 
 function nastav(e){e.preventDefault();const p=+$('ctv').value,m=/^\s*(\d{1,2})[:.,](\d{2})\s*$/.exec($('hodiny').value),s=m?+m[1]*60+ +m[2]:NaN,z=x=>$('zprava').textContent=x
