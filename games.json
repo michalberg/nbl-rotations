@@ -22654,5 +22654,25 @@
     "score2": 61,
     "tvcom": "012172a6-fa19-4752-82b3-b967cb3c5881",
     "phase": "Základní část"
+  },
+  {
+    "game_id": "2963864",
+    "date": "2026-12-30",
+    "team1": "Sršni Photomate Písek",
+    "team2": "PUMPA Basket Brno",
+    "score1": 111,
+    "score2": 77,
+    "tvcom": "60d49baa-84aa-4eb3-828f-585ac5c4f7d4",
+    "phase": "Základní část"
+  },
+  {
+    "game_id": "2963867",
+    "date": "2026-12-30",
+    "team1": "SLUNETA Ústí nad Labem",
+    "team2": "NH Ostrava",
+    "score1": 103,
+    "score2": 94,
+    "tvcom": "88aca14c-1623-4e76-87ea-d1305b6686c7",
+    "phase": "Základní část"
   }
 ]
