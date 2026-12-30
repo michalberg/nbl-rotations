@@ -25,7 +25,14 @@ $('tym').onchange=e=>{tym=e.target.value;mes=tym?'all':'';kresli()}
 {const ted=Date.now(),zac=z=>+new Date(`${z.d}T${z.h}`),hotove=new Set(ZAPASY[SEZ[0]].map(z=>z.i)),R=ROZPIS.filter(z=>!hotove.has(z.i)&&zac(z)>ted-108e5),DN=['ne','po','út','st','čt','pá','so']
  // zápasy jednoho kola se hrají během několika dnů: seznam končí před pauzou delší než den a půl
  let n=1;while(n<R.length&&zac(R[n])-zac(R[n-1])<13e7)n++
- if(R.length){$('pristi').hidden=false;$('pristi').innerHTML=`<h2>Nejbližší zápasy</h2><div class="pris">${R.slice(0,n).map(z=>{const e=NAHLEDY.includes(z.i)?['a',` href="${U.zapas(z.i)}"`]:['div',''];return`<${e.join('')}><span class="kd">${zac(z)<ted?'hraje se':`${DN[new Date(z.d+'T12:00').getDay()]} ${+z.d.slice(8)}.\u00a0${+z.d.slice(5,7)}. ${z.h}`}</span><b>${esc(z.a)}</b><b>${esc(z.b)}</b></${e[0]}>`}).join('')}</div>`}}
+ if(R.length){$('pristi').hidden=false;$('pristi').innerHTML=`<h2>Nejbližší zápasy</h2><div class="pris">${R.slice(0,n).map(z=>{const e=NAHLEDY.includes(z.i)?['a',` href="${U.zapas(z.i)}"`]:['div',''];return`<${e.join('')}><span class="kd">${zac(z)<ted?'hraje se':`${DN[new Date(z.d+'T12:00').getDay()]} ${+z.d.slice(8)}.\u00a0${+z.d.slice(5,7)}. ${z.h}`}</span><b>${esc(z.a)}</b><b>${esc(z.b)}</b></${e[0]}>`}).join('')}</div>`
+ // hrané zápasy: skóre a čas z hostingu, zdroj je obnovuje po půl minutě; dokud data nejsou, zůstane „hraje se“
+ const N='\u00a0',karty=[...document.querySelectorAll('.pris>*')],hot={},MISTNI=['127.0.0.1','localhost'].includes(location.hostname)
+ const stav=({ted:[q,s],konec})=>{if(konec)return'konec';if(!q)return'hraje se';if(!s&&q<=4)return q===2?'poločas':`konec ${q}.${N}čtvrtiny`;return`${q>4?`${q-4}.${N}prodloužení`:`${q}.${N}čtvrtina`}, ${s/60|0}:${String(s%60).padStart(2,'0')}`}
+ const skore=async(z,k)=>{try{const r=await fetch(`${MISTNI?'/':'https://michalberg.savana-hosting.cz/'}nbl-zive.php?z=${z.i}&skore=1`,{signal:AbortSignal.timeout(12e3)});if(!r.ok)return;const d=await r.json();hot[z.i]=d.konec
+  k.classList.add('zive');k.querySelector('.kd').textContent=stav(d);k.querySelectorAll('b').forEach((b,i)=>{let x=b.nextElementSibling;if(x?.tagName!=='I'){x=document.createElement('i');b.after(x)}x.textContent=d.s[i]})}catch{}}
+ const obnov=()=>{if(!document.hidden)R.slice(0,n).forEach((z,i)=>{if(zac(z)<Date.now()&&!hot[z.i])skore(z,karty[i])})}
+ obnov();setInterval(obnov,3e4);document.addEventListener('visibilitychange',obnov)}}
 kresli()// klepnutí kamkoli do řádku otevře zápas, s Cmd/Ctrl v nové kartě
 $('seznam').addEventListener('click',e=>{const a=e.target.closest('.zr')?.querySelector('a');if(!a||e.target.closest('a')||String(getSelection()))return;if(e.metaKey||e.ctrlKey)window.open(a.href);else location.href=a.href})
 }

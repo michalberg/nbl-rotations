@@ -1,5 +1,5 @@
 <?php
-// Průběh jednoho zápasu z FIBA LiveStats pro vrstvu statistik přes přenos: ?z=ID.
+// Průběh jednoho zápasu z FIBA LiveStats pro vrstvu statistik přes přenos: ?z=ID, s &skore=1 jen skóre a čas.
 // Zdroj má půl megabajtu a nedovolí čtení z cizích stránek, proto ho hosting zeštíhlí a sdílí všem divákům.
 // Ke každé dávce dat si pamatuje, kdy ji zdroj zapsal a co ukazovaly hodiny, podle toho se vrstva zpozdí za obrazem.
 declare(strict_types=1);
@@ -164,6 +164,11 @@ if ($stare($z)) {
 if (empty($z['data'])) {
     http_response_code(404);
     exit('{"chyba":"Zápas zatím nemá data"}');
+}
+// Hlavní stránka chce u hraných zápasů jen skóre a čas, do počtu diváků se nepočítá
+if (isset($_GET['skore'])) {
+    $e = $z['data']['akce'] ? $z['data']['akce'][count($z['data']['akce']) - 1] : null;
+    exit(json_encode(['s' => $e ? [$e[7], $e[8]] : [0, 0], 'ted' => $z['data']['ted'], 'konec' => $z['data']['konec']]));
 }
 // Kolik lidí se dívá: počet dotazů v každé minutě živého zápasu, nic o návštěvnících. Jeden divák se ptá asi 12krát za minutu.
 if (!$z['data']['konec'] && ($p = fopen(SLOZKA . "/$id-divaci.json", 'c+')) && flock($p, LOCK_EX)) {

@@ -54,7 +54,7 @@ select{min-height:44px;padding:0 12px;border:1px solid #8c8276;border-radius:3px
 .zpet{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 .pozn{background:var(--drevo);padding:12px 16px;margin:16px 0 0;border-radius:3px;max-width:80ch}
 
-@media(min-width:981px){.zpet{position:absolute;left:var(--okraj);top:60px}.tabule{padding-top:8px}}
+@media(min-width:981px){.zpet{position:absolute;left:var(--okraj);top:60px;z-index:1}.tabule{padding-top:8px}}
 
 /* tabulka hracu s rotaci */
 .sekce{padding-top:32px}.sekce>h2{margin-bottom:10px}
@@ -505,7 +505,7 @@ main.zebstr small a[href*="team/"]:not(:hover){text-decoration:none!important}
 .tv{padding:16px 0 0}.tv.hraje{max-width:960px}.tv iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:4px;background:#000}.tvz{margin-top:8px;padding:0 12px;font-weight:500;color:var(--seda)}
 .tabule .cas{white-space:nowrap}.nahled .sloup{min-width:0}.nahled h3{font-size:14px;font-weight:600;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--linka)}.nahled .par{padding:5px 0}.nahled .par .n{font-size:15px}.nahled .par small{font-size:12.5px;display:inline-block;min-width:22px}.nahled .par>span:nth-child(2){font-size:14px}.nahled .par b{font-size:14px}.nahled table .v{font-weight:600}
 .hracstr.nahled .strl.strl td:nth-child(2){font-weight:400}.hracstr.nahled .strl.strl td:nth-child(3){font-weight:600}.nahled .nah{margin-top:18px;max-width:1212px}
-.pris{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding-top:10px}.pris>*{display:grid;gap:2px;border:1px solid var(--linka);border-radius:4px;padding:9px 12px;color:var(--ink);text-decoration:none;font-size:14.5px}.pris a:hover{border-color:var(--liga)}.pris b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pris .kd{color:var(--seda);font-size:13px}#pristi{padding-top:22px}#pristi h2{font-size:24px;margin:0}
+.pris{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding-top:10px}.pris>*{display:grid;gap:2px;border:1px solid var(--linka);border-radius:4px;padding:9px 12px;color:var(--ink);text-decoration:none;font-size:14.5px}.pris a:hover{border-color:var(--liga)}.pris b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pris .kd{color:var(--seda);font-size:13px}.pris .zive{grid-template-columns:minmax(0,1fr) auto;column-gap:10px}.pris .zive .kd{grid-column:1/-1;color:var(--liga);font-weight:600}.pris i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}#pristi{padding-top:22px}#pristi h2{font-size:24px;margin:0}
 @media(max-width:600px){.pris{grid-template-columns:1fr 1fr}.pris>*{padding:8px 9px;font-size:13.5px}#pristi h2{font-size:22px}.tvb{min-height:44px;width:100%;justify-content:center}.tvz{min-height:44px}.nahled .par{gap:0 6px}}
 .hracstr.nahled .vzaj.vzaj td{height:auto;padding:5px 8px;font-weight:400;white-space:normal;line-height:1.4}.hracstr.nahled .vzaj.vzaj td:last-child{white-space:nowrap}.hracstr.nahled .vzaj.vzaj a{color:var(--ink);text-decoration:none}.vzaj a:hover{text-decoration:underline}
 
