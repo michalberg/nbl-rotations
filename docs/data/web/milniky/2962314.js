@@ -1,1 +1,1 @@
-milniky([],{"hala": "STAREZ ARÉNA VODOVA hala 1"})
+milniky([],{"sn": [12, 21], "hala": "STAREZ ARÉNA VODOVA hala 1"})

@@ -38,6 +38,8 @@ function snura(A,n,u){let naj=null;const s=[0,0];let posl=null
   const a=s[t-1],b=s[2-t],sila=a-4*b;if(sila>=8&&(!naj||sila>=naj.sila))naj={t,a,b,sila,od:cas(e),trva:Math.max(1,u-cas(e))}
   if(s[0]>4&&s[1]>4)break}
  return naj&&u-posl<240?naj:null}
+// body v řadě bez jediného bodu soupeře
+function vRade(A,n){let t=0,b=0;for(let i=n-1;i>=0;i--){const v=body(A[i]);if(!v)continue;t||=A[i][2];if(A[i][2]!==t)break;b+=v}return{t,b}}
 // jak dlouho tým nedal bod a jak dlouho koš ze hry
 function sucho(A,n,u,t){let bod=null,kos=null,th=0;for(let i=n-1;i>=0&&kos==null;i--){const e=A[i],v=body(e);if(!v||e[2]!==t)continue;bod??=cas(e);if(strela(e))kos=cas(e);else th++}
  return{bod:u-(bod??0),kos:u-(kos??0),th}}
@@ -52,7 +54,7 @@ function karty(D,od,po,u0,u,c,kratce){const A=D.akce,V=[],S=stav(D,po,u),tym=t=>
   if(b.bod<a.bod){const e=A.slice(od,po).find(e=>e[2]===t&&body(e)),d=e?cas(e)-(u0-a.bod):0;if(d>=180)V.push({...tym(t),co:`první body po ${hh(d)}`,cis:'',v:3,k:'sucho'+t})}}
  // smazaná ztráta: vyrovnání poté, co tým prohrával aspoň o deset
  {let r=0,dno=[0,0];for(let i=0;i<po;i++){const v=body(A[i]);if(!v)continue;r+=A[i][2]===1?v:-v;for(const t of[0,1]){const m=t?-r:r;if(m>=0){if(i>=od&&dno[t]>=10)V.push({...tym(t+1),co:m?'jde do vedení':'vyrovnává',cis:`v${N}zápase prohrával tým už o${N}${dno[t]}`,v:1,k:'obrat'});dno[t]=0}else dno[t]=Math.max(dno[t],-m)}}}
- for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a,d]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k)=>V.push({t,h,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm})
+ for(let i=od;i<po;i++){const e=A[i],[p,,t,h,a,d]=e,x=t&&S.T[t-1][h];if(!x)continue;const pr=(co,cis,v,k,dal)=>V.push({t,h,jm:x.jm,c:x.c,co,cis,v,k:k+x.jm,...dal})
   if(a==='foul'&&x.pf>=3){if(x.pf>=5)pr('vyloučení pro 5'+N+'chyb',bodu(x.pts),1,'faul');else pr(`${x.pf}.${N}osobní chyba`,x.pf===4?'hrozí vyloučení':p<=2?'ještě v'+N+'1.'+N+'poločase':bodu(x.pts),problem(x,p)?2:3,'faul')}
   // karta ke každému koši a trestným hodům, zajímavost nahradí běžný druhý řádek
   const b=body(e),th=a==='freethrow'&&/^(\d)of\1$/.test(d);if(b||th){
@@ -60,7 +62,7 @@ function karty(D,od,po,u0,u,c,kratce){const A=D.akce,V=[],S=stav(D,po,u),tym=t=>
    rada=rada<0?-rada-1:rada
    const zaj=b&&(q>=10&&q-b<10?`${bodu(q)} ve${N}${p>4?'prodloužení':p+`.${N}čtvrtině`}`.replace(/ve(\u00a0[14])/,'v$1'):sam>=8&&sam-b<8?`posledních ${sam}${N}bodů týmu`:strela(e)&&rada>=4?`${rada}.${N}proměněná střela v${N}řadě`:'')
    if(strela(e)||th){const as=strela(e)&&A.slice(i+1,i+4).find(f=>f[4]==='assist'&&f[2]===t&&f[1]===e[1])
-    pr((th?'trestné hody':a==='3pt'?'trojka':/dunk/.test(d)?'smeč':'koš')+(as?`, asistence ${S.T[t-1][as[3]]?.jm||''}`:''),`<b>${x.pts}</b> b. · ${zaj||(th?`${x.ftm}/${x.fta} TH`:a==='3pt'?`${x.fg3m}/${x.fg3a} za tři`:`${x.fgm}/${x.fga} z${N}pole`)}`,zaj?2:3,'kos')}}
+    pr((th?'trestné hody':a==='3pt'?'trojka':/dunk/.test(d)?'smeč':'koš')+(as?`, asistence ${S.T[t-1][as[3]]?.jm||''}`:''),`<b>${x.pts}</b> b. · ${zaj||(th?`${x.ftm}/${x.fta} TH`:a==='3pt'?`${x.fg3m}/${x.fg3a} za tři`:`${x.fgm}/${x.fga} z${N}pole`)}`,zaj?2:3,'kos',{strela:th?'th':a,zaj:!!zaj})}}
   else if(a==='block')pr('blok',`<b>${x.blk}</b> ${x.blk===1?'blok':x.blk<5?'bloky':'bloků'} v${N}zápase`,3,'kos')
   else if(a==='steal')pr('zisk',`<b>${x.stl}</b> ${x.stl===1?'zisk':x.stl<5?'zisky':'zisků'} v${N}zápase`,3,'kos')}
  return V}
@@ -92,5 +94,5 @@ function prubeh(D,n,esc){const R=[],A=D.akce,P={},sk=[0,0],jm=(t,h)=>esc(D.tymy[
   else if(a==='period'&&d==='end')novy(`konec ${p>4?`${p-4}.${N}prodloužení`:`${p}.${N}čtvrtiny`}, ${sk.join(':')}`,{predel:1,t:0})}
  for(const q of R){if(q.a==='freethrow')q.co=`trestné hody ${q.m}/${q.z}`;if(q.a==='substitution')q.co=`střídání: ${[q.dovn.length?'na hřiště '+q.dovn.join(', '):'',q.ven.length?'z'+N+'hřiště '+q.ven.join(', '):''].filter(Boolean).join('; ')}`}
  return R.reverse()}
-return{poradi,minuty,delka,uplynulo,hh,body,stav,snura,sucho,problem,karty,pauza,prubeh,bodu}})()
+return{vRade,poradi,minuty,delka,uplynulo,hh,body,stav,snura,sucho,problem,karty,pauza,prubeh,bodu}})()
 if(typeof module!=='undefined')module.exports=DEJE

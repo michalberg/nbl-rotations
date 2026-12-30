@@ -50,14 +50,19 @@ def _vzajemne(z,Z):
 SKRIPTY='<script src="../data/web/rozpis.js"></script><script src="js/milniky.js"></script>{}<script src="js/obraz.js"></script><script src="js/deje.js"></script><script src="js/prenos.js"></script>'
 
 
+NAPOVEDA=('<h3>Jak to funguje</h3><p>Po zapnutí se prohlížeč zeptá, jestli může sdílet tuto kartu. Potvrď to, stránka si pak z&nbsp;obrazu čte skóre a&nbsp;čas a&nbsp;podle nich ukazuje statistiky ve správnou chvíli. Obraz se zpracuje jen ve tvém počítači a&nbsp;nikam se neposílá.</p>'
+  '<p>Události jsou karty u&nbsp;košů, bloků, zisků, faulů a&nbsp;šňůr. V&nbsp;přestávkách k&nbsp;nim přibude srovnání týmů a&nbsp;hráči na hřišti, které můžeš nechat zobrazené i&nbsp;trvale.</p>'
+  '<h3>Kdy to nefunguje</h3><ul><li>V&nbsp;jiném prohlížeči než Chrome nebo Edge a&nbsp;na mobilu.</li><li>Když v&nbsp;obraze není skóre a&nbsp;čas, třeba při opakovaném záběru. Jakmile se vrátí, statistiky se samy srovnají.</li><li>Když je obraz malý nebo rozmazaný. Pomůže větší okno a&nbsp;vyšší kvalita videa.</li><li>Když má přenos jinou grafiku než TVCOM nebo Česká televize.</li><li>Na celé obrazovce spuštěné tlačítkem v&nbsp;přehrávači, tam je vidět jen video. Použij tlačítko Celá obrazovka se statistikami.</li></ul>')
+
+
 def _telo(pred=''):
     """Přenos, statistiky a průběh; pred: srovnání před zápasem, které má u budoucích zápasů vlastní záložku"""
-    panely='<button type="button" data-panel="autom">Automaticky</button><button type="button" data-panel="hriste">Hráči na&nbsp;hřišti</button><button type="button" data-panel="tymy">Srovnání týmů</button>'
+    panely='<button type="button" data-panel="autom">Události</button><button type="button" data-panel="hriste">Hráči na&nbsp;hřišti</button><button type="button" data-panel="tymy">Srovnání týmů</button>'
     return (f'<main class="hracstr prenos{" mapred" if pred else ""}" data-cast="{"pred" if pred else "tymy"}"><div class="hlavni">'
       f'{"""<div class="tv" id="tv"></div>""" if pred else ""}<div id="scena"><div id="video"></div><div id="vrstva"><div id="hriste"></div><div id="tymy"></div><div id="karta" role="status"></div><div class="ovl2">{panely.replace("Hráči na&nbsp;hřišti","Hráči").replace("Srovnání týmů","Týmy")}<button id="zpet">Zmenšit</button></div></div></div>'
-      f'<div id="vobraze" role="group" aria-label="Statistiky v&nbsp;obraze"><span>V&nbsp;obraze</span>{panely}<button type="button" id="cela">Celá obrazovka se&nbsp;statistikami</button></div>'
-      '<p id="stavd"></p><form id="ladit"><div class="lhl"><button type="button" class="hl" id="cist" aria-pressed="false" hidden>Číst čas z&nbsp;obrazu</button><button type="button" id="rucne" aria-expanded="false" hidden>Sladit ručně</button><button type="button" id="padl">Teď padl koš</button></div><div id="kos" hidden><button type="button" data-kos="-1" aria-label="Předchozí koš">‹</button><span id="kosco"></span><button type="button" data-kos="1" aria-label="Další koš">›</button></div><label for="hodiny">Čas zápasu v&nbsp;obraze</label><select id="ctv" aria-label="Čtvrtina"></select><input id="hodiny" inputmode="numeric" placeholder="7:34" autocomplete="off" size="5"><button>Sladit</button>'
-      '<button type="button" id="beh" class="jen-zaz">Spustit hodiny</button><span class="posuny"><button type="button" data-pos="-1">Statistiky o&nbsp;1&nbsp;s později</button><button type="button" data-pos="1">o&nbsp;1&nbsp;s dřív</button></span><span id="cas"></span><span id="zprava" role="status"></span></form>'
+      '<p id="stavd"></p><div id="ovladani"><button type="button" id="cist" hidden>Zapnout statistiky v&nbsp;obraze</button><button type="button" id="info" aria-expanded="false" aria-controls="napov" aria-label="Jak statistiky v&nbsp;obraze fungují">i</button><span id="zprava" role="status"></span></div>'
+      f'<div id="napov" hidden>{NAPOVEDA}</div>'
+      f'<div id="vobraze" role="group" aria-label="Co ukazovat v&nbsp;obraze"><span>Ukazovat</span>{panely}<button type="button" id="cela">Celá obrazovka se&nbsp;statistikami</button></div>'
       '<section id="miln" hidden><h2>Milníky</h2><div></div></section><div class="zal" id="casti" role="tablist"><button role="tab" data-cast="tymy" aria-selected="false">Týmy</button><button role="tab" data-cast="hraci" data-po="box" aria-selected="true">Box&nbsp;score</button><button role="tab" data-cast="hraci" data-po="rot" aria-selected="false">Rotace</button>'
       f'{"""<button role="tab" data-cast="pred" aria-selected="false">Před&nbsp;zápasem</button>""" if pred else ""}</div>'
       '<div id="box" class="dva"></div><section id="vyvoj" hidden><h2>Vývoj skóre</h2><div id="vgraf"></div></section></div>'
