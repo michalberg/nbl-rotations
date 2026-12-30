@@ -24,8 +24,10 @@ function hlidane(S){const V=S.T.flatMap((T,t)=>Object.values(T).filter(p=>DEJE.p
  return V.sort((a,b)=>b.p.on-a.p.on||a.r-b.r)}
 const jeDD=v=>/double$/.test(v.m?.k||'')
 // milníky jsou pod videem, fauly a double-double vpravo u šňůr
-function kresliMil(S){const V=hlidane(S).filter(v=>v.m&&!jeDD(v));$('miln').hidden=!V.length
- $('miln').lastElementChild.innerHTML=`<table class="tab radky miln"><tbody>${V.map(({t,p,co,stav,hot})=>`<tr class="t${t} ${hot?'hotovo':''}"><td class="vlevo"><span class="klic"></span>${esc(p.kr?.jm||p.jm)}</td><td class="vlevo">${co}</td><td class="vlevo">${stav}</td></tr>`).join('')}</tbody></table>`}
+// trenér jen když ho uvádí i zápis utkání; výhra platí až po konci zápasu
+const osobyT=S=>{const[da,db]=S.T.map(T=>Object.values(T).reduce((x,p)=>x+p.pts,0)),kon=D.konec&&minuleC[0]>=4&&minuleC[1]<1&&da!==db;return(misto.lide||[]).filter(o=>!o.t||!D.tymy[o.t-1].tr||norm(D.tymy[o.t-1].tr)===norm(o.n)).flatMap(o=>milnikyOsoby(o,true,kon&&o.t?(da>db)===(o.t===1):null).map(m=>({o,m})))}
+function kresliMil(S){const V=hlidane(S).filter(v=>v.m&&!jeDD(v)),O=osobyT(S);$('miln').hidden=!V.length&&!O.length
+ $('miln').lastElementChild.innerHTML=`<table class="tab radky miln"><tbody>${V.map(({t,p,co,stav,hot})=>`<tr class="t${t} ${hot?'hotovo':''}"><td class="vlevo"><span class="klic"></span>${esc(p.kr?.jm||p.jm)}</td><td class="vlevo">${co}</td><td class="vlevo">${stav}</td></tr>`).join('')}${O.map(({o,m})=>`<tr class="${o.t?'t'+o.t:''} ${m.zbyva?'':'hotovo'}"><td class="vlevo">${o.t?'<span class="klic"></span>':''}${esc(o.n)}, ${o.t?'trenér':'rozhodčí'}</td><td class="vlevo">${m.co}</td><td class="vlevo">${m.stav}</td></tr>`).join('')}</tbody></table>`}
 // v přestávce se trvající šňůry, fauly a double-double připomenou kartami vlevo dole, jednou za přestávku a bez toho, co karta ukázala v poslední minutě
 let prehledV='';const videl=new Map()
 function prehled(n,u,klic){if(prehledV===klic)return;prehledV=klic;const R=[],tym=(t,co,cis='')=>R.push({t,jm:krat(t-1),c:'',co,cis}),s=DEJE.snura(D.akce,n,u);if(s)tym(s.t,`šňůra ${s.a}:${s.b}`,`za${N}${hh(s.trva)}`)
@@ -250,4 +252,4 @@ document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const k=b.da
  ukaz()});ukaz();for(const k in panel)$(k).hidden=true
 // vlastní celá obrazovka: tlačítko v přehrávači by zvětšilo jen video bez vrstvy; iPhone ji pro stránku neumí, tam se scéna roztáhne přes okno
 $('zpet').onclick=$('cela').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(scena.requestFullscreen)scena.requestFullscreen().catch(()=>scena.classList.toggle('pres'));else scena.classList.toggle('pres')}
-const milNahled=window.milniky;window.milniky=(d,m)=>{milNahled?.(d);KAR=d;misto=m||{};podpis='';if(D)kresliOzap()};if(ID){if(!PRED){const m=document.createElement('script');m.src=`${U.data}milniky/${ID}.js`;document.head.append(m)}nacti()}else $('stavd').textContent='Vyber zápas na úvodní stránce.';setInterval(tik,250)}
+const milNahled=window.milniky;window.milniky=(d,m)=>{milNahled?.(d,m);KAR=d;misto=m||{};podpis='';if(D)kresliOzap()};if(ID){if(!PRED){const m=document.createElement('script');m.src=`${U.data}milniky/${ID}.js`;document.head.append(m)}nacti()}else $('stavd').textContent='Vyber zápas na úvodní stránce.';setInterval(tik,250)}

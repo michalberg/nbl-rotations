@@ -1,1 +1,1 @@
-milniky([],{"sn": [12, 21], "hala": "STAREZ ARÉNA VODOVA hala 1"})
+milniky([],{"sn":[12,21],"lide":[{"t":1,"k":"Brno","n":"Jan Pavlík","z":20,"v":10},{"t":2,"k":"Opava","n":"David Zach","z":67,"v":30},{"n":"Jan Baloun","z":620},{"n":"Michal Scholze","z":276},{"n":"Jan Musil","z":49}],"hala":"STAREZ ARÉNA VODOVA hala 1"})

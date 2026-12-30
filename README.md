@@ -31,7 +31,7 @@ Vizualizace rotací hráčů a statistická analýza české basketbalové ligy 
 ### TOP stránky
 - **TOP zápasy** – rekordy zápasů (skóre, rozdíl, fauly, trojky, …)
 - **TOP výkony** – ligové TOP 5 v každé kategorii + přehled triple doubles
-- **Milníky** – hráči blízko kariérních milníků
+- **Milníky** – hráči blízko kariérních milníků, před zápasem i jubilejní zápasy a výhry trenérů a zápasy rozhodčích
 - **Ratings** – on/off statistiky a lineup analýza
 
 ### Srovnání sezón
@@ -72,6 +72,8 @@ Zápasy z rozpisu dostanou stránku asi dva týdny předem (srovnání soupeřů
 Přenos se statistikami (`prenos/`) kreslí přes přehrávač TVCOM vrstvu se statistikami. Sám ukazuje karty k událostem (koše, trestné hody, bloky, zisky, fauly od třetího, šňůry, období bez bodu, time-outy a kolik jich týmu zbývá, double-double, milníky), všechny vlevo dole. Srovnání týmů a hráče na hřišti si zapíná divák. Co se v zápase děje, počítá `js/deje.js`. Budoucí a právě hraný zápas má přenos, živé statistiky i srovnání před zápasem na jedné stránce `game/ID.html`, `prenos/?z=ID&tv=GUID` slouží záznamům. Průběh zápasu bere ze skriptu `hosting/nbl-zive.php`, který zeštíhlí data FIBA LiveStats. Přehrávač svou pozici nesděluje, proto si stránka po zapnutí statistik v obraze čte čas a skóre z grafiky přenosu (`js/obraz.js`, zná grafiku TVCOM a České televize). Umí to jen prohlížeče postavené na Chromiu (Chrome, Edge, Brave) na počítači a divák musí povolit sdílení karty. Bez toho se do obrazu nic nekreslí, u živého zápasu běží statistiky aspoň pod videem s odhadnutým zpožděním. Karty doplňují sezónní čísla hráčů a nejdelší šňůru týmu, počítá je `web/milestones.py` ke dni zápasu. Místní náhled: `ZIVE=$PWD/hosting/nbl-zive.php php -S 127.0.0.1:8014 -t docs hosting/mistni-nahled.php`.
 
 Halu, diváky, rozhodčí a trenéry zápasů drží `data/details.json`, stránky sekce Liga tvoří `web/league.py`. Trenéry má FIBA LiveStats, ostatní web ligy. U nových zápasů je doplní aktualizace přes `hosting/nbl-rozpis.php?zapas=…`, celé znovu je načte `python main.py --details` (jen z českého počítače). `data/history.json` obsahuje nominace rozhodčích od roku 1998 a návštěvnost před rokem 2017.
+
+Vzájemné bilance na stránkách před zápasem počítají výsledky od sezóny 1998/99. Ty před sezónou 2017/18 jsou v `data/old_results.json` z archivu na nbl.basketball a už se nemění (znovu je stáhne `python main.py --old-results`). Které dřívější názvy patří dnešním klubům, určuje `STARE` v `web/previews.py`.
 
 Milníky hráčů (`web/milestones.py`, `js/milniky.js`) sčítají celou kariéru v lize. Sezóny před rokem 2017 a zápasy, které LiveStats nemá celé, doplňuje `data/careers.json` z profilů na nbl.basketball. Soubor se obnovuje ručně příkazem `python main.py --careers`, hlavně když do ligy přijdou noví hráči.
 

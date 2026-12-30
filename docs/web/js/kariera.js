@@ -1,5 +1,4 @@
-// Kariéra hráče: sezóny pod sebou, vývoj zvolené statistiky a kariérní maxima
-const cipy=(el,Q,akt,fn)=>{el.innerHTML=Q.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===akt}">${n}</button>`).join('');el.onclick=e=>{const k=e.target.dataset.k;if(k!=null)fn(k)}}
+// Kariéra hráče: sezóny pod sebou, vývoj zvolené statistiky a kariérní maxima; bilance a průměry podle soupeřů
 function kariera(P,el){
  if(!P.kar.R.length){el.innerHTML='<p>V\u00a0datech od sezóny 2017/18 hráč v\u00a0lize nenastoupil.</p>';return}
  const{K,R,M}=P.kar,N='\u00a0',I=Object.fromEntries(K.map((k,i)=>[k,i+2])),MIN_Z=10
@@ -11,7 +10,7 @@ function kariera(P,el){
  const SL=[['pts','PTS','body'],['reb','REB','doskoky'],['ast','AST','asistence'],['stl','STL','zisky'],['blk','BLK','bloky'],['tov','TO','ztráty',1]].map(([k,n,t,l])=>[k,n,t,na(k),cis,l])
  const US=[['fg','FG%','úspěšnost střelby z'+N+'pole'],['fg3','3P%','úspěšnost trojek'],['ft','FT%','úspěšnost trestných hodů']].map(([k,n,t])=>[k,n,t,x=>pc(x[I[k+'m']],x[I[k+'a']]),des])
  const TS=['ts','TS%','úspěšnost střelby včetně trojek a'+N+'trestných hodů',x=>pc(x[I.pts]/2,x[I.fga]+.44*x[I.fta]),des]
- const PM=['pm','+/−','rozdíl skóre s'+N+'hráčem na hřišti',na('pm'),(v,r)=>`<span class="${tr(v)}">${r==='celkem'?zn(v):roz(v)}</span>`]
+ const PM=['pm','+/−','rozdíl skóre s'+N+'hráčem na hřišti',na('pm'),(v,r)=>r==='celkem'?zn(v):roz(v)]
  const MI=['sec','MIN','minuty',(t,r)=>r==='celkem'?t[I.sec]:t[I.sec]/t[I.z],(v,r)=>r==='celkem'?String(Math.round(v/60)):mmss(Math.floor(v))]
  const C=[MI,...SL,...US,TS,PM],G=[...SL.slice(0,5),MI,...US,TS]
  const S=R.map(([s,id,T])=>({s,id,T,u:soucet(T)})),celk=soucet(S.map(x=>x.u)),kluby=[...new Set(S.flatMap(x=>x.T.map(t=>t[1])))]
@@ -36,3 +35,18 @@ function kariera(P,el){
  el.querySelector('.krez').onclick=e=>{if(e.target.dataset.r){rezim=e.target.dataset.r;vse()}}
  const g=el.querySelector('.kgraf'),t=$('tip');if(g){const uk=e=>{const s=e.target.closest('[data-t]');if(!s){t.hidden=true;return}t.innerHTML=`<b>${esc(s.dataset.t)}</b>${s.querySelector('b').textContent} (${s.dataset.z}${N}zápasů)`;t.hidden=false;const r=s.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-t.offsetWidth-8,r.left+r.width/2-t.offsetWidth/2))+'px';t.style.top=Math.max(8,r.top-t.offsetHeight-6)+'px'};g.onpointermove=uk;g.onfocusin=uk;g.onpointerleave=g.onfocusout=()=>t.hidden=true}
  vse()}
+function souperi(P,el){
+ const{K,S:V}=P.sou,N='\u00a0',I=Object.fromEntries(K.map((k,i)=>[k,i+2])),q=(x,k)=>x[I[k]],na=k=>x=>q(x,k)/q(x,'z')
+ if(!V.length){el.innerHTML='<p>V\u00a0datech od sezóny 2017/18 hráč v\u00a0lize nenastoupil.</p>';return}
+ const us=(k,n,t)=>({n,t,f:x=>pc(q(x,k+'m'),q(x,k+'a'))})
+ const SL=[{n:'Soupeř',t:'řadit podle abecedy',v:1,f:x=>x[0],h:x=>odkTym(x[1],x[0])},{n:'Z',t:'odehrané zápasy',f:x=>q(x,'z'),h:x=>q(x,'z')},{n:'Bilance',t:'výhry a'+N+'prohry v'+N+'zápasech, kde hráč nastoupil, řadí se podle podílu výher',f:x=>q(x,'v')/q(x,'z'),h:x=>`${q(x,'v')}–${q(x,'p')}`},
+  {n:'MIN',t:'minuty na zápas',f:na('sec'),h:x=>mmss(Math.floor(na('sec')(x)))},...[['pts','PTS','body'],['reb','REB','doskoky'],['ast','AST','asistence'],['stl','STL','zisky'],['blk','BLK','bloky'],['tov','TO','ztráty',1]].map(([k,n,t,l])=>({n,t:t+' na zápas',f:na(k),l})),
+  us('fg','FG%','úspěšnost střelby z'+N+'pole'),us('fg3','3P%','úspěšnost trojek'),us('ft','FT%','úspěšnost trestných hodů'),{n:'TS%',t:'úspěšnost střelby včetně trojek a'+N+'trestných hodů',f:x=>pc(q(x,'pts')/2,q(x,'fga')+.44*q(x,'fta'))},{n:'+/−',t:'rozdíl skóre s'+N+'hráčem na hřišti na zápas',f:na('pm'),h:x=>zn1(+na('pm')(x).toFixed(1))}]
+ // řádky [soupeř, sezóna, součty]; za kariéru se sečtou, odkaz vede na poslední společnou sezónu
+ const kar=Object.values(V.reduce((a,x)=>{const y=a[x[0]];a[x[0]]=y?x.map((v,i)=>i<2?v:v+y[i]):x;return a},{})),sez=V.filter(x=>x[1]===P.s)
+ let vid='kar',raz=4,dolu=true
+ el.innerHTML='<div class="filtry krez"><div></div></div><div class="souk"></div><p class="napoveda">Průměry na zápas, jen zápasy, do kterých hráč nastoupil. Včetně play-off, bez baráže. Data začínají sezónou 2017\u201118.</p>'
+ const kresli=()=>{cipy(el.querySelector('.krez>div'),[['kar','Celá kariéra'],['sez',`Sezóna ${P.s}`]],vid,k=>{vid=k;kresli()})
+  const R=vid==='kar'?kar:sez,t=el.querySelector('.souk');if(!R.length){t.innerHTML='<p>V\u00a0této sezóně hráč nenastoupil.</p>';return}
+  tabulka(t,SL,R,{raz,dolu,cl:'kar',po:(r,d)=>{raz=r;dolu=d}})}
+ kresli()}

@@ -1,9 +1,11 @@
 """Milníky: součty a maxima hráčů před každým letošním zápasem, práh a dosažení počítá prohlížeč (milniky.js)."""
 import json,re
 from ..careers import load_careers
+from ..details import load_history
 from ..generator import player_key
 from . import previews
 from .paths import DATA
+from .league import klub
 from .players import mesto
 
 SOUCTY=['pts','reb','ast','fg3m','stl','blk']
@@ -40,6 +42,29 @@ def _pred(O,z,K):
         lt=[len(letos),*(round(x/max(1,len(letos)),1) for x in(sum(e.get('sec') or 0 for e in letos),sum(c(e,'pf') for e in letos))),*(sum(_desitky(e)>=n for e in letos) for n in(2,3)),*(sum(c(e,'pts')>=n for e in letos) for n in(20,30))],m=[max([rek(k)]+[c(e,k) for _,e in H]) for k in MAXIMA])
 
 
+def _souper(O,z,k):
+    """Zápasy hráče proti klubu k (i pod dřívějším názvem) před zápasem z, i za jiné týmy: počet, výhry, prohry, součty a nejlepší výkony [hodnota, zápas, datum]"""
+    H=[e for x in O for e in x['hry'] if not e.get('dnp') and previews._klub(x['s'],e['o'])==k and (e['d'],e['i'])<(z['d'],z['i'])];S=[[*map(int,e['sc'].split(':'))] for e in H];r=[len(H),sum(a>b for a,b in S),sum(a<b for a,b in S)]
+    return r+[sum(e['s'].get(q,0) for e in H) for q in('pts','reb','ast')]+[max(([e['s'].get(q,0),e['i'],e['d']] for e in H),key=lambda v:(v[0],v[2])) if H else None for q in('pts','reb','ast')]
+
+
+def _lide(Z,D):
+    """Trenéři a rozhodčí po zápasech v pořadí, jak se hrály. Vrací {zápas: osoby se součty před ním} a stav po posledním zápase"""
+    ro={};tr={};pred={};posl={}
+    for Q in load_history()['referees'].values():
+        for n,v in Q.items(): ro[n]=ro.get(n,0)+v[0]
+    def osoby(z,trenis,rozh):
+        return [dict(t=i+1,k=klub(z['s'],z['ab'[i]]),n=n,z=tr.get(n,[0,0])[0],v=tr.get(n,[0,0])[1]) for i,n in enumerate(trenis) if n]+[dict(n=n,z=ro.get(n,0)) for n in rozh]
+    for z in sorted((z for z in Z if not z.get('bar')),key=lambda z:(z['d'],z['i'])):
+        d=D.get(z['i'],{});T=(d.get('coaches') or ['',''])[:2];R=d.get('referees',[])[:3];pred[z['i']]=osoby(z,T,R)
+        for i,n in enumerate(T):
+            if n: v=tr.setdefault(n,[0,0]);v[0]+=1;v[1]+=z['x']!=z['y'] and (z['x']>z['y'])==(i==0)
+            posl[z['s'],z['ab'[i]]]=n
+        for n in R: ro[n]=ro.get(n,0)+1
+    # před zápasem je trenérem ten, kdo tým vedl naposledy
+    return pred,lambda z:osoby(z,[posl.get((z['s'],z[t]),'') for t in'ab'],D.get(z['i'],{}).get('referees',[])[:3])
+
+
 def _sezony(O,K):
     """Počet sezón, ve kterých hráč v lize nastoupil"""
     S={int(x['s'][:4]) for x in O if any(not e.get('dnp') for e in x['hry'])}
@@ -53,7 +78,7 @@ def zapis(Z,vse):
     for x in vse.values(): osoby.setdefault(player_key(x['jm'],''),[]).append(x)
     osoby=[(next(x for x in O if x['s']==s),O,kariery.get(k)) for k,O in osoby.items() if any(x['s']==s for x in O)]
     letos=[z for z in Z if z['s']==s and not z.get('bar')];znam={z['i'] for z in letos};D=previews.load_details()
-    d=DATA/'milniky';d.mkdir(parents=True,exist_ok=True);zapsane=set();snury={z['i']:_snury(z['i']) for z in letos}
+    d=DATA/'milniky';d.mkdir(parents=True,exist_ok=True);zapsane=set();snury={z['i']:_snury(z['i']) for z in letos};lide,lide_pred=_lide(Z,D)
     for z in [*letos,*(z for z in previews.rozpis() if z['s']==s and z['i'] not in znam)]:
         P=[];sn=[]
         for t,n in enumerate((z['a'],z['b'])):
@@ -64,8 +89,8 @@ def zapis(Z,vse):
                 drive=[e for e in x['hry'] if (e['d'],e['i'])<(z['d'],z['i'])]
                 # z odehraného zápasu známe soupisku přesně
                 if any(e['i']==z['i'] and e['t']==n for e in x['hry']) if z['i'] in znam else drive and drive[-1]['t']==n and any(e['i'] in posl for e in drive):
-                    P.append(dict(t=t+1,jm=x['jm'],id=x['id'],**_pred(O,z,K)))
-        (d/f"{z['i']}.js").write_text('milniky('+json.dumps(P,ensure_ascii=False,separators=(',',':'))+','+json.dumps({'sn':sn,**({'hala':h} if (h:=D.get(z['i'],{}).get('hall')) else {})},ensure_ascii=False)+')',encoding='utf-8');zapsane.add(z['i'])
+                    P.append(dict(t=t+1,jm=x['jm'],id=x['id'],**_pred(O,z,K),**({} if z['i'] in znam else {'so':_souper(O,z,previews._klub(s,z['b'] if t==0 else z['a']))})))
+        (d/f"{z['i']}.js").write_text('milniky('+json.dumps(P,ensure_ascii=False,separators=(',',':'))+','+json.dumps({'sn':sn,'lide':lide[z['i']] if z['i'] in znam else lide_pred(z),**({'hala':h} if (h:=D.get(z['i'],{}).get('hall')) else {})},ensure_ascii=False,separators=(',',':'))+')',encoding='utf-8');zapsane.add(z['i'])
     # stav po posledním zápase pro záložku Milníky v žebříčcích a Zkušenosti u týmu, jen hráči, kteří za tým v poslední době byli v zápise
     posl={n:{y['i'] for y in sorted((y for y in letos if n in(y['a'],y['b'])),key=lambda y:(y['d'],y['i']))[-POSLEDNICH:]} for z in letos for n in(z['a'],z['b'])}
     P=[dict(k=mesto(x['hry'][-1]['t']),jm=x['jm'],id=x['id'],sz=_sezony(O,K),sec=round(sum(e['sec'] for e in x['hry'] if not e.get('dnp') and e['t']==x['hry'][-1]['t'])),**_pred(O,dict(d='9999',i='',s=s),K)) for x,O,K in osoby if any(e['i'] in posl[x['hry'][-1]['t']] for e in x['hry'])]

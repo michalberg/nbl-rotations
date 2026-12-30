@@ -2,13 +2,23 @@
 import json
 from html import escape
 from ..details import load_details
+from ..archive import load_old_results
 from ..compare import TEAM_PREDECESSORS
 from ..generator import _date_to_season,_slugify
 from ..scraper import load_schedule_json
 from . import players
 from .paths import DATA
 
-VZAJEMNYCH=5
+# kluby před sezónou 2017/18 (názvy z archivu ligy) -> klub, jak ho vrací _klub
+STARE={k:v for v,N in {'usk-praha':['USK Praha'],'nh-ostrava':['NH Ostrava','Nová huť Ostrava','BK NH Ostrava'],'bk-opava':['Slovnaft Opava','BK Opava','BK B & W Opava'],
+    'cez-basketball-nymburk':['GA Nymburk','BK GA Nymburk','BK ECM Nymburk','ČEZ Basket Nymburk','ČEZ Basketball Nymburk','ERA Basketball Nymburk'],
+    'bk-jip-pardubice':['BK Pardubice','Syn. Pardubice','BK KVIS Pardubice'],'bk-armex-decin':['SČE Děčín','BK SČE Děčín','BK Děčín','BK ARMEX ENERGY Děčín'],
+    'sluneta-usti-nad-labem':['BKS Ústí n.L.','SČP Ústí n.L.','BK SČP Ústí n.L.','BK Ústí n.L.','SLUNETA Ústí nad Labem'],
+    'mmcite-brno':['Draci Brno','BVV Brno','BC BVV ŽS Brno','A Plus Brno BC','A Plus ŽS Brno BC','A Plus OHL ŽS Brno','Basketball Brno','mmcité Brno'],
+    'bk-loko-balimania-plzen':['BK Loko Interconex Plzeň'],'kingspan-kralovsti-sokoli':['Královští sokoli'],
+    'bc-geosan-kolin':['BC Kolín','BC UNIKOL Kolín','Farfallino Kolín','BC GEOSAN Kolín'],'dekstone-turi-svitavy':['Basketbal QANTO Svitavy','Tuři Svitavy','BOHEMILK Tuři Svitavy']}.items() for k in N}
+# klub, který se do ligy vrátil pod jiným názvem
+NAVRAT={'bk-gapa-hradec-kralove':'kingspan-kralovsti-sokoli'}
 DNY=['po','út','st','čt','pá','so','ne']
 VYSV=[('ORTG','body na 100&nbsp;útoků'),('DRTG','body soupeře na 100&nbsp;útoků, méně je lépe'),('NET','rozdíl ORTG a&nbsp;DRTG'),('Pace','útoky týmu za 40&nbsp;minut'),('eFG%','úspěšnost střelby z&nbsp;pole, trojka má váhu 1,5'),('Ztráty','podíl útoků, které skončily ztrátou'),('Útočný doskok','podíl doskočených míčů po vlastních nedaných střelách'),('Trestné hody','proměněné trestné hody na 100&nbsp;střel z&nbsp;pole')]
 
@@ -39,12 +49,19 @@ def _klub(sezona,nazev):
     sl=_slugify(nazev)
     for s in sorted(TEAM_PREDECESSORS,reverse=True):
         if s<=sezona: sl=TEAM_PREDECESSORS[s].get(sl,sl)
-    return sl
+    return NAVRAT.get(sl,sl)
 
 
-def _vzajemne(z,Z):
-    dv={_klub(z['s'],z['a']),_klub(z['s'],z['b'])}
-    return [[y['i'],y['d'],players.mesto(y['a']),players.mesto(y['b']),y['x'],y['y']] for y in Z if not y.get('bar') and {_klub(y['s'],y['a']),_klub(y['s'],y['b'])}==dv][:VZAJEMNYCH]
+def _vzajemne(z,Z,stare):
+    """Letošní vzájemné zápasy a bilance domácí/hosté: [první sezóna, výhry a, výhry b, remízy, poslední sezóna] od 2017/18 a předtím"""
+    a,b=_klub(z['s'],z['a']),_klub(z['s'],z['b']);V=[y for y in Z if not y.get('bar') and {_klub(y['s'],y['a']),_klub(y['s'],y['b'])}=={a,b}]
+    def bil(R): return [min(r[0] for r in R),*(sum(v==w for _,v in R) for w in(a,b,None)),max(r[0] for r in R)] if R else None
+    vit=lambda k,l,x,y:k if x>y else l if y>x else None
+    nove=[(y['s'],vit(_klub(y['s'],y['a']),_klub(y['s'],y['b']),y['x'],y['y'])) for y in V]
+    drive=[(_date_to_season(d),vit(STARE[p],STARE[q],x,y)) for d,p,q,x,y in stare if {STARE.get(p),STARE.get(q)}=={a,b}]
+    # kluby, které tehdy hrály pod názvem jiného města
+    jina=sorted({players.mesto(y[t]) for y in V for t in'ab'}-{players.mesto(z['a']),players.mesto(z['b'])})
+    return dict(l=[[y['i'],y['d'],players.mesto(y['a']),players.mesto(y['b']),y['x'],y['y']] for y in V if y['s']==z['s']],n=bil(nove),d=bil(drive),j=jina)
 
 
 SKRIPTY='<script src="../data/web/rozpis.js"></script><script src="js/milniky.js"></script>{}<script src="js/obraz.js"></script><script src="js/deje.js"></script><script src="js/prenos.js"></script>'
@@ -84,12 +101,12 @@ def stranky(stranka,Z,skupiny):
     # na začátku sezóny ještě není co srovnávat, takové zápasy stránku nemají
     R=[z for z in R if all(f"{z['s']}/{_slugify(z[t])}" in skupiny for t in'ab')]
     (DATA/'rozpis.js').write_text(_soubor(rozpis())+',NAHLEDY='+json.dumps([z['i'] for z in R]),encoding='utf-8')
-    _prenos(stranka);D=load_details()
+    _prenos(stranka);D=load_details();stare=load_old_results()
     for z in R:
         r,m,d=map(int,z['d'].split('-'));kdy=f'{d}.\u00a0{m}.\u00a0{r} v\u00a0{z["h"]}'
         stranka(f"game/{z['i']}.html",f"{z['a']} – {z['b']}",'zapasy',f'Srovnání soupeřů před zápasem NBL {kdy}: forma, útok, obrana, vzájemné zápasy a nejlepší střelci.',
           '<a class="zpet" href="../index.html">Všechny zápasy</a><div class="tabule"><div class="tym" id="t1"></div><div class="skore" id="skore"></div><div class="tym" id="t2"></div></div>',
           _telo('<div class="hracstr nahled" id="pred">'+(f'<p class="obd">Hala: {escape(h)}</p>' if (h:=D.get(z['i'],{}).get('hall')) else '')+'<div id="nahled"></div><details open><summary>Vysvětlení zkratek</summary><dl>'+''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in VYSV)+'</dl></details></div>'),
-          f'<script>const ZAPAS={json.dumps({**z,"vz":_vzajemne(z,Z)},ensure_ascii=False,separators=(",",":"))}</script>'+SKRIPTY.format('<script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/nahled.js"></script>'),
+          f'<script>const ZAPAS={json.dumps({**z,"vz":_vzajemne(z,Z,stare)},ensure_ascii=False,separators=(",",":"))}</script>'+SKRIPTY.format('<script src="js/tabulka.js"></script><script src="js/tymstat.js"></script><script src="js/nahled.js"></script>'),
           karta=f"game/{z['i']}",znaky=[f"{z['a']} – {z['b']}",kdy])
     return len(R)

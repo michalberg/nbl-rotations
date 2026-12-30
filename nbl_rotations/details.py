@@ -117,7 +117,7 @@ def update_recent(schedule: list[dict], new_raw: dict[str, dict]) -> bool:
     """Details of games around today through our hosting (the league site refuses GitHub).
 
     Reads finished games until the league publishes the attendance, at most two weeks,
-    and halls of games in the coming week. Returns whether anything changed.
+    and halls and referees of games in the coming week. Returns whether anything changed.
     """
     before = load_details()
     details = load_details()
@@ -125,7 +125,8 @@ def update_recent(schedule: list[dict], new_raw: dict[str, dict]) -> bool:
     for g in schedule:
         age = (today - date.fromisoformat(g["date"])).days
         entry = details.get(g["game_id"], {})
-        done = entry.get("league" if "score1" in g else "hall")
+        # Referees are named only a few days ahead, later than the hall
+        done = entry.get("league") if "score1" in g else entry.get("hall") and (entry.get("referees") or age < -4)
         if not g.get("liga") or done or not -7 <= age <= 14:
             continue
         try:

@@ -28,7 +28,7 @@ from nbl_rotations.stats import (
     add_result_only, empty_season_log, prune_season_logs, save_season_log, season_log_path, update_season_log,
 )
 from nbl_rotations.web import build_site, previews
-from nbl_rotations.archive import add_seasons
+from nbl_rotations.archive import add_seasons, update_old_results
 from nbl_rotations.careers import update_careers
 from nbl_rotations.details import add_livestats, fetch_league_pages, load_details, update_recent
 from nbl_rotations.scraper import (
@@ -125,6 +125,7 @@ def main():
                         help="Add past seasons by their starting years, e.g. 2017 2024")
     parser.add_argument("--all", action="store_true", help="Process all games from games.json")
     parser.add_argument("--details", action="store_true", help="Fetch halls, referees, coaches and attendance of all games")
+    parser.add_argument("--old-results", action="store_true", help="Fetch results from before 2017/18 for head-to-head records")
     parser.add_argument("--careers", action="store_true", help="Fetch pre-2017 career totals of current players")
     args = parser.parse_args()
 
@@ -182,6 +183,11 @@ def main():
         paths = {g["game_id"]: Path("cache") / f"{g['game_id']}.json" for g in games}
         add_livestats({i: json.loads(p.read_text()) for i, p in paths.items() if p.exists()})
         fill_phases([])
+        return
+
+    # --old-results mode: only saves data/old_results.json
+    if args.old_results:
+        print(f"Saved {update_old_results()} results")
         return
 
     # --careers mode: totals from before 2017/18 for players new in the league
