@@ -1,5 +1,5 @@
 {
- "stazeno": 1798593217,
+ "stazeno": 1798653658,
  "zapasy": [
   {
    "game_id": "2890468",
@@ -1288,6 +1288,8 @@
    "time": "15:30",
    "team1": "BK Loko BaliMania Plzeň",
    "team2": "BK KVIS Pardubice",
+   "score1": 86,
+   "score2": 93,
    "liga": "544663",
    "tvcom": "3c90f20b-17bb-4577-b55e-20491b00136d"
   },
