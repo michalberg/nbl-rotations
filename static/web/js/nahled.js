@@ -45,7 +45,7 @@ function kresli(){
   <h3>V${N}obraně, co dovolí soupeři</h3>${rad('eFG%','opp_efg',1)}${rad('Ztráty','opp_tovR')}${rad('Útočný doskok','opp_orebR',1)}${rad('Trestné hody','opp_ftR',1)}
   <p class="napoveda">Číslo za hodnotou je pořadí v${N}lize, tučně je lepší z${N}obou týmů.</p></section></div>
   <div class="nvz"><section class="vzz"><h2>Vzájemné zápasy</h2>${vzajemne()}</section><div class="nlet">${hraci(A,kA)}${hraci(B,kB)}</div></div>
-  ${pa1||pa2?`<div class="nhra proti2"><p class="napoveda">Jak se současným hráčům dařilo proti tomuto soupeři od sezóny 2017\u201118. Počítají se i${N}zápasy, které odehráli za jiné týmy. V${N}pořadí podle bodů a${N}výher jsou hráči s${N}aspoň ${MINP}${N}zápasy.</p>${pa1}${pa2}</div>`:''}</div>`
+  ${pa1||pa2?`<div class="nhra proti2"><div class="nhl"><h2>Hráči proti soupeři</h2><p class="napoveda">Jak se současným hráčům dařilo proti tomuto soupeři od sezóny 2017\u201118. Počítají se i${N}zápasy, které odehráli za jiné týmy. V${N}pořadí podle bodů a${N}výher jsou hráči s${N}aspoň ${MINP}${N}zápasy.</p></div>${pa1}${pa2}</div>`:''}</div>`
  const n=document.querySelector('.nah'),cast=()=>cipy($('ncast'),[['pre','Přehled'],['tym','Týmy'],['hra','Hráči']],n.dataset.cp,k=>{n.dataset.cp=k;cast()});cast()
  document.addEventListener('click',e=>{const z=e.target.closest('.fz');document.querySelectorAll('.fz.ote').forEach(x=>x!==z&&x.classList.remove('ote'));if(z&&!e.target.closest('a'))z.classList.toggle('ote')})}
 nacti(`${U.data}tymy/${Z.s}.js`);nacti(`${U.data}hraci-seznam-${Z.s}.js`);nacti(`${U.data}milniky/${Z.i}.js`,()=>milniky([]))}
