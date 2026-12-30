@@ -1,11 +1,11 @@
 <?php
 // Průběh jednoho zápasu z FIBA LiveStats pro vrstvu statistik přes přenos: ?z=ID.
 // Zdroj má půl megabajtu a nedovolí čtení z cizích stránek, proto ho hosting zeštíhlí a sdílí všem divákům.
-// Ke každému stažení si pamatuje, co ukazovaly hodiny, podle toho se vrstva zpozdí za obrazem.
+// Ke každé dávce dat si pamatuje, kdy ji zdroj zapsal a co ukazovaly hodiny, podle toho se vrstva zpozdí za obrazem.
 declare(strict_types=1);
 
 const SLOZKA = __DIR__ . '/nbl-zive-cache';
-const PLATNOST = 4;             // sekund mezi dotazy na zdroj, ať se dívá kdokoli
+const PLATNOST = 4;             // sekund mezi dotazy na zdroj, když neřekne, kdy bude mít nová data, nebo neodpoví
 const PLATNOST_KONEC = 86400;
 const SITUACE = ['fromturnover' => 'z', '2ndchance' => 'd', 'fastbreak' => 'r', 'pointsinthepaint' => 'v'];
 // Zpoždění obrazu: počítače, které čtou čas z přenosu, posílají naměřené sekundy, ostatním se vrací prostřední hodnota
@@ -21,16 +21,31 @@ function zdroj(string $id): string
     return (getenv('NBL_ZIVE_ZDROJ') ?: 'https://fibalivestats.dcd.shared.geniussports.com/data') . "/$id/data.json";
 }
 
+/** [data, kdy je zdroj zapsal, za kolik sekund má smysl ptát se znovu], null při chybě */
 function stahni(string $id): ?array
 {
+    $h = [];
     $c = curl_init(zdroj($id));
     curl_setopt_array($c, [
         CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 3,
         CURLOPT_TIMEOUT => 8, CURLOPT_ENCODING => '', CURLOPT_USERAGENT => 'nbldata.cz',
+        CURLOPT_HEADERFUNCTION => static function ($c, string $l) use (&$h): int {
+            $x = explode(':', $l, 2);
+            if (isset($x[1])) {
+                $h[strtolower(trim($x[0]))] = trim($x[1]);
+            }
+            return strlen($l);
+        },
     ]);
     $t = curl_exec($c);
     $d = curl_getinfo($c, CURLINFO_HTTP_CODE) === 200 ? json_decode((string) $t, true) : null;
-    return isset($d['tm']['1'], $d['tm']['2']) ? $d : null;
+    if (!isset($d['tm']['1'], $d['tm']['2'])) {
+        return null;
+    }
+    // Zdroj vydává data v dávkách, dávka platí max-age sekund a age z nich už uplynulo
+    $dalsi = preg_match('/max-age=(\d+)/', $h['cache-control'] ?? '', $m) ? max(1, min(30, $m[1] - (int) ($h['age'] ?? 0) + 0.3)) : PLATNOST;
+    $zapsano = strtotime($h['last-modified'] ?? '') ?: 0;
+    return [$d, $zapsano > time() - 86400 && $zapsano <= time() ? $zapsano : round(microtime(true), 1), $dalsi];
 }
 
 function sekundy(string $h): int
@@ -112,7 +127,7 @@ if ($rozpis && !in_array($id, array_column($rozpis['zapasy'], 'game_id'), true))
 is_dir(SLOZKA) || mkdir(SLOZKA);
 $soubor = SLOZKA . "/$id.json";
 $cti = static fn(): array => (is_file($soubor) ? json_decode((string) file_get_contents($soubor), true) : null) ?: ['pokus' => 0, 'hodiny' => []];
-$stare = static fn(array $z): bool => microtime(true) - $z['pokus'] >= (($z['data']['konec'] ?? false) ? PLATNOST_KONEC : PLATNOST);
+$stare = static fn(array $z): bool => microtime(true) >= (($z['data']['konec'] ?? false) ? $z['pokus'] + PLATNOST_KONEC : $z['dalsi'] ?? $z['pokus'] + PLATNOST);
 $z = $cti();
 // Zdroje se ptá jen jeden dotaz a drží přitom zámek. Ostatní na něj nečekají a hned dostanou poslední známý stav,
 // jen když ještě žádný není, počkají na první stažení.
@@ -121,17 +136,22 @@ if ($stare($z)) {
     if (flock($zamek, $z['pokus'] ? LOCK_EX | LOCK_NB : LOCK_EX)) {
         $z = $cti();
         if ($stare($z)) {
-            $d = stahni($id);
-            $z['pokus'] = $t = round(microtime(true), 1);
-            if ($d) {
+            $novy = stahni($id);
+            $z['pokus'] = round(microtime(true), 1);
+            $z['dalsi'] = $z['pokus'] + ($novy[2] ?? PLATNOST);
+            if ($novy) {
+                [$d, $zapsano] = $novy;
                 $z['data'] = zestihli($d);
                 [$p, $s] = $z['data']['ted'];
                 $n = count($z['hodiny']);
-                // když hodiny stojí, stačí první a poslední okamžik
-                if ($n > 1 && array_slice($z['hodiny'][$n - 1], 1) === [$p, $s] && array_slice($z['hodiny'][$n - 2], 1) === [$p, $s]) {
-                    array_pop($z['hodiny']);
+                // Hodiny platí k okamžiku, kdy je zdroj zapsal, k nám se dostanou až o půl minuty později
+                if (!$n || $zapsano > $z['hodiny'][$n - 1][0]) {
+                    // když hodiny stojí, stačí první a poslední okamžik
+                    if ($n > 1 && array_slice($z['hodiny'][$n - 1], 1) === [$p, $s] && array_slice($z['hodiny'][$n - 2], 1) === [$p, $s]) {
+                        array_pop($z['hodiny']);
+                    }
+                    $z['hodiny'][] = [$zapsano, $p, $s];
                 }
-                $z['hodiny'][] = [$t, $p, $s];
             }
             // přejmenování vymění soubor naráz, nikdo tak nepřečte rozepsaný
             if (file_put_contents("$soubor.novy", json_encode($z, JSON_UNESCAPED_UNICODE)) !== false) {
@@ -186,5 +206,6 @@ if (!$z['data']['konec']) {
 $od = microtime(true) - HISTORIE;
 ob_start('ob_gzhandler');
 echo json_encode(['cas' => round(microtime(true), 1), 'zpozdeni' => $zpozdeni,
+    'dalsi' => round(max(0, ($z['dalsi'] ?? 0) - microtime(true)), 1),
     'hodiny' => array_values(array_filter($z['hodiny'], static fn($h) => $h[0] >= $od))]
     + $z['data'], JSON_UNESCAPED_UNICODE);

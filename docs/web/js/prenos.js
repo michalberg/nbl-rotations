@@ -6,7 +6,7 @@ if(!PRED&&NAHLEDY.includes(ID))location.replace(U.zapas(ID)+'#prenos')
 let video=false // bez puštěného přenosu není co slaďovat, statistiky jedou bez zpoždění
 const ZDROJ=(['127.0.0.1','localhost'].includes(location.hostname)?'/':'https://michalberg.savana-hosting.cz/')+'nbl-zive.php?z='+ID
 const ODHAD=40,KARTA=7000,STOJI=4000,uloz=(k,v)=>{try{localStorage[k]=v}catch{}},cti=k=>{try{return localStorage[k]}catch{}}
-let D=null,hod=[],rozdil=0,zpozdeni=+(cti('zpozdeni')||ODHAD),poz=null,bezi=false,cas0=0,index=0,minule=null,fronta=[],karta=null,panel={hriste:false,tymy:false},podpis='',autom=cti('vrstva')!=='rucne',S=null,ku=null,uz=new Set(),kartaKonec=0
+let D=null,hod=[],rozdil=0,zpozdeni=+(cti('zpozdeni2')||ODHAD),poz=null,bezi=false,cas0=0,index=0,minule=null,fronta=[],karta=null,panel={hriste:false,tymy:false},podpis='',autom=cti('vrstva')!=='rucne',S=null,ku=null,uz=new Set(),kartaKonec=0
 const{delka,uplynulo,hh,body,bodu}=DEJE,ctv=p=>p>4?`${p-4}.${N}prodl.`:`${p}.${N}čtvrtina`
 const kolik=(p,s)=>{let n=0;for(const a of D.akce){if(a[0]>p||a[0]===p&&a[1]<s)break;n++}return n}
 
@@ -164,14 +164,17 @@ function kresliPanely(n,c,u){const V={...panel},p=autom&&DEJE.pauza(D.akce,n,c)
 let zazn=false;const zaznam=()=>zazn
 let sledovani=null,minuleC=[1,600]
 // v datech bývá akce zapsaná až o dvě vteřiny dřív, než je vidět v záznamu, proto se vše ukáže později. Měří se skutečný čas, hodiny totiž při hvizdu stojí.
-// Po skoku na jiné místo se nečeká. Živě drží odstup zpoždění obrazu
+// Po skoku na jiné místo se nečeká. Živě totéž platí při čtení času z obrazu, jinak drží odstup zpoždění obrazu
 const POZDEJI=2500;let stopa=[]
-function pozdrz(c){if(!zaznam()||!video)return c;const n=Date.now(),l=stopa.at(-1);if(minule==null||!l||Math.abs(uplynulo(...c)-uplynulo(...l[1]))>5)stopa=[]
+function pozdrz(c){if(!video||!zaznam()&&!sledovani?.over)return c;const n=Date.now(),l=stopa.at(-1);if(minule==null||!l||Math.abs(uplynulo(...c)-uplynulo(...l[1]))>5)stopa=[]
  stopa.push([n,c]);while(stopa.length>1&&stopa[1][0]<=n-POZDEJI)stopa.shift();return stopa[0][1]}
+// živě: kdo čte čas z obrazu, jede přímo podle něj. Když grafika zmizí, půl minuty se čeká a pak se pokračuje odhadem, nikdy ne zpátky
+function zive(){const o=hodinyV(ted()-(video?zpozdeni:0))||(hod[0]&&[hod[0][1],hod[0][2]]),v=video&&sledovani?.over;if(!v||!o)return o
+ const st=(Date.now()-v[2])/1e3,u=uplynulo(v[0],v[1]),w=uplynulo(...o);return st<30||w<=u?[v[0],v[1]]:w-u>st?[v[0],Math.max(0,v[1]-st)]:o}
 function tik(){if(!D)return
  let c;if(zaznam()){const n=Date.now();// hodiny se dopočítávají jen v rámci vteřiny, která v obraze svítí, po hvizdu by jinak předběhly
   if(bezi&&poz){const m=sledovani?.min,dno=m&&m[0]===poz[0]?m[1]-.95:0;poz=[poz[0],Math.min(poz[1],Math.max(0,dno,poz[1]-(n-cas0)/1000))]}cas0=n;c=poz}
- else c=hodinyV(ted()-(video?zpozdeni:0))||(hod[0]&&[hod[0][1],hod[0][2]])
+ else c=zive()
  if(!c)return
  const cv=c;c=pozdrz(c)
  const n=pockejNaTH(kolik(c[0],Math.ceil(c[1]-.01)),c),u=uplynulo(...c);const f=Math.floor(u);minuleC=c;if(n!==index||f!==sek||!S)S=DEJE.stav(D,n,u)
@@ -209,14 +212,14 @@ function precti(){const s=sledovani,w=s.w,W=w.videoWidth,H=w.videoHeight,n=Date.
  s.druh=r.druh;const m=s.min;s.min=[q,r.z,n];s.videt=n
  // jedno čtení nestačí, druhé musí navazovat
  if(!m||m[0]!==q||m[1]<r.z||m[1]-r.z>(n-m[2])/1000+1.5)return
- s.p=q;if(m[1]!==r.z)s.zmena=n
+ s.p=q;s.over=[q,r.z,n];if(m[1]!==r.z)s.zmena=n
  stavCteni('Statistiky běží podle obrazu.');document.body.classList.add('sedi')
  if(zaznam()){const jede=n-s.zmena<1600;if(!poz||poz[0]!==q||!jede||Math.abs(poz[1]-r.z)>1.2||m[1]!==r.z){poz=[q,r.z];cas0=n}if(bezi!==jede)pust(jede);return}
  // živě drží vrstvu zpoždění, aby jela i bez grafiky; mění se až podle víc čtení
- if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);s.odhadnuto=Date.now();if(s.odhady.length>7)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o);if(s.odhady.length>2)vlastni=true}
+ if(m[1]===r.z)return;const t=okamzik(q,r.z);if(t==null)return;s.odhady.push(ted()-t+1);s.odhadnuto=Date.now();if(s.odhady.length>30)s.odhady.shift();const o=[...s.odhady].sort((a,b)=>a-b)[s.odhady.length>>1];if(s.odhady.length>2&&Math.abs(o-zpozdeni)>1.2)zpoz(o);if(s.odhady.length>2)vlastni=true}
 // vlastní měření má přednost před společným
 let vlastni=false
-function zpoz(v){zpozdeni=Math.max(0,v);uloz('zpozdeni',zpozdeni.toFixed(1));minule=null}
+function zpoz(v){zpozdeni=Math.max(0,v);uloz('zpozdeni2',zpozdeni.toFixed(1));minule=null}
 
 let zacal=false,volil=false,chyb=0
 // kdo čte čas z obrazu, pošle jednou za půl minuty naměřené zpoždění, ostatní podle něj dostanou lepší odhad
@@ -233,7 +236,9 @@ async function nacti(){let d
  if(prvni){document.body.classList.add('mam');if(!PRED){$('t1').textContent=d.tymy[0].n;$('t2').textContent=d.tymy[1].n}if(!PRED)document.title=`${d.tymy[0].n} – ${d.tymy[1].n}, přenos se statistikami`;
   zazn=d.konec;if(zazn){const p=Math.max(...d.akce.map(a=>a[0]));if(!video)poz=[p,0]}ukazOvladani()}
  if(d.akce.length&&!zacal){zacal=true;if(!volil&&scrollY<innerHeight/2)cast('tymy')}
- $('stavd').textContent='';tik();if(!d.konec)setTimeout(nacti,5000)}
+ $('stavd').textContent='';tik();
+ // nejpozději po pěti sekundách, dřív, když má hosting co chvíli dostat novou dávku
+ if(!d.konec)setTimeout(nacti,Math.min(5,Math.max(1.5,(d.dalsi??5)+.5))*1e3+Math.random()*800)}
 
 $('obdobi').onclick=e=>{if(e.target.dataset.o){obd=e.target.dataset.o;sek=-1;tik()}}
 $('pvol').onclick=e=>{const b=e.target.dataset;if(b.q)pctv=+b.q===minuleC[0]?0:+b.q;else if('kose'in b)jenKose=!jenKose;else return;$('akce').scrollTop=0;podpis='';tik()}
