@@ -76,6 +76,7 @@ function zestihli(array $d): array
             'ted' => [ctvrtina(['period' => $d['period'] ?? 0, 'periodType' => $d['periodType'] ?? '']), sekundy((string) ($d['clock'] ?? '0:0'))]];
 }
 
+date_default_timezone_set('Europe/Prague');
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Cache-Control: no-store');
@@ -125,6 +126,16 @@ if ($stare($z)) {
 if (empty($z['data'])) {
     http_response_code(404);
     exit('{"chyba":"Zápas zatím nemá data"}');
+}
+// Kolik lidí se dívá: počet dotazů v každé minutě živého zápasu, nic o návštěvnících. Jeden divák se ptá asi 12krát za minutu.
+if (!$z['data']['konec'] && ($p = fopen(SLOZKA . "/$id-divaci.json", 'c+')) && flock($p, LOCK_EX)) {
+    $pocty = json_decode((string) stream_get_contents($p), true) ?: [];
+    $minuta = date('Y-m-d H:i');
+    $pocty[$minuta] = ($pocty[$minuta] ?? 0) + 1;
+    rewind($p);
+    ftruncate($p, 0);
+    fwrite($p, json_encode($pocty));
+    fclose($p);
 }
 $od = microtime(true) - HISTORIE;
 ob_start('ob_gzhandler');
