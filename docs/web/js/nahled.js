@@ -18,7 +18,7 @@ function kresli(){
  // forma: ikony posledních pěti zápasů, podrobnosti s odkazem po najetí myší nebo klepnutí
  const forma=p=>`<span class="fnah">${p.H.slice(-5).map(h=>{const s=`${h.h?'':'@'+N}${esc(L.tymy[h.o]?.k||h.o)}`;return`<span class="fz"><button type="button" class="vp ${h.w?'vy':'pr'}" aria-label="${h.w?'Výhra':'Prohra'} ${h.m}:${h.s}, ${s}, ${krd(h.d)}">${h.w?'V':'P'}</button><span class="fb"><a href="${U.zapas(h.i)}">${s} <b>${h.m}:${h.s}</b></a><small>${krd(h.d)}</small></span></span>`}).join('')}</span>`
  const hraci=(k,n)=>{const I=Object.fromEntries(H.K.map((x,i)=>[x,i])),kr=L.tymy[k].k,min=Math.max(1,V[k].gp*.25),X=H.P.filter(p=>p[I.teams].at(-1)===kr&&p[I.gp]>=min).sort((a,b)=>b[I.ptsPerGame]-a[I.ptsPerGame]).slice(0,5)
-  return`<section><h2>Nejlepší střelci, ${esc(n)}</h2><table class="tab radky strl"><thead><tr><th></th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG%</th></tr></thead><tbody>${X.map(p=>`<tr><td class="vlevo"><a href="${U.hrac(`${Z.s}/${p[I.slug]}`)}">${esc(p[I.jm])}</a></td><td class="n">${p[I.minPerGame]}</td><td class="n">${c1(p[I.ptsPerGame])}</td><td class="n">${c1(p[I.rebPerGame])}</td><td class="n">${c1(p[I.astPerGame])}</td><td class="n">${c1(p[I.fgPct])}</td></tr>`).join('')}</tbody></table></section>`}
+  return`<section><h2>Nejlepší střelci letos, ${esc(n)}</h2><table class="tab radky strl"><thead><tr><th></th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG%</th></tr></thead><tbody>${X.map(p=>`<tr><td class="vlevo"><a href="${U.hrac(`${Z.s}/${p[I.slug]}`)}">${esc(p[I.jm])}</a></td><td class="n">${p[I.minPerGame]}</td><td class="n">${c1(p[I.ptsPerGame])}</td><td class="n">${c1(p[I.rebPerGame])}</td><td class="n">${c1(p[I.astPerGame])}</td><td class="n">${c1(p[I.fgPct])}</td></tr>`).join('')}</tbody></table></section>`}
  const mil=()=>{const X=M.flatMap(p=>milnikyHrace(p).map(m=>({p,m}))).sort((a,b)=>a.m.vaha-b.m.vaha);const O=LIDE.flatMap(o=>milnikyOsoby(o).map(m=>({o,m})));const li=(od,n,kdo,m)=>`<li><span><a href="${od}">${esc(n)}</a><small>${esc(kdo)}</small></span><span>${m.co}<small>${m.stav}</small></span></li>`
   return X.length||O.length?`<div class="npre"><section><h2>Milníky</h2><ul class="mnah">${X.map(({p,m})=>li(U.hrac(p.id)+'#zal-kar',p.jm,L.tymy[p.t===1?A:B].k,m)).join('')}${O.map(({o,m})=>li(odkOsoby(o),o.n,roleOsoby(o),m)).join('')}</ul></section></div>`:''}
  // vzájemné zápasy: letošní jednotlivě, všechny od roku 1998 jako bilance b: [první sezóna, výhry domácích, výhry hostů, remízy]
@@ -35,7 +35,7 @@ function kresli(){
  const pa1=proti(1,L.tymy[A].k,L.tymy[B].k),pa2=proti(2,L.tymy[B].k,L.tymy[A].k)
  // tři části: přehled, týmy, hráči; na telefonu jsou z nich záložky
  const hl=`<div class="par hlav"><b>${esc(L.tymy[A].k)}</b><span></span><b>${esc(L.tymy[B].k)}</b></div>`,kA=L.tymy[A].k,kB=L.tymy[B].k
- $('nahled').innerHTML=`<div class="volba sk2 jen-mobil" id="ncast" role="group" aria-label="Část stránky"></div><div class="nah" data-cp="pre" data-hr="${pa1||pa2?'soup':'letos'}">
+ $('nahled').innerHTML=`<div class="volba sk2 jen-mobil" id="ncast" role="group" aria-label="Část stránky"></div><div class="nah" data-cp="pre">
   ${mil()}
   <div class="ntym"><section><h2>Srovnání týmů</h2>${hl}
   ${txt('Pořadí',pa.por+'.',pb.por+'.',lep(-pa.por,-pb.por))}${txt('Výhry a'+N+'prohry',`${pa.v}–${pa.p}`,`${pb.v}–${pb.p}`,lep(f(pa),f(pb)))}${txt(`${esc(kA)} doma, ${esc(kB)} venku`,`${pa.dv}–${pa.dp}`,`${pb.vv}–${pb.vp}`,lep(po(pa.dv,pa.dp),po(pb.vv,pb.vp)))}
@@ -44,9 +44,8 @@ function kresli(){
   <h3>V${N}útoku</h3>${rad('eFG%','efg')}${rad('Ztráty','tovR',1)}${rad('Útočný doskok','orebR')}${rad('Trestné hody','ftR')}
   <h3>V${N}obraně, co dovolí soupeři</h3>${rad('eFG%','opp_efg',1)}${rad('Ztráty','opp_tovR')}${rad('Útočný doskok','opp_orebR',1)}${rad('Trestné hody','opp_ftR',1)}
   <p class="napoveda">Číslo za hodnotou je pořadí v${N}lize, tučně je lepší z${N}obou týmů.</p></section></div>
-  <div class="nvz"><section class="vzz"><h2>Vzájemné zápasy</h2>${vzajemne()}</section></div>
-  <div class="nhra"><div class="nhl"><h2>Hráči</h2><div class="krez"><div id="nhr" role="group" aria-label="Období"></div></div></div><div class="proti2 letos">${hraci(A,kA)}${hraci(B,kB)}</div>
-  <div class="proti2 soup">${pa1||pa2?`<p class="napoveda">Jak se současným hráčům dařilo proti tomuto soupeři od sezóny 2017\u201118. Počítají se i${N}zápasy, které odehráli za jiné týmy. V${N}pořadí podle bodů a${N}výher jsou hráči s${N}aspoň ${MINP}${N}zápasy.</p>${pa1}${pa2}`:'<p>Současní hráči proti tomuto soupeři zatím nehráli.</p>'}</div></div></div>`
- const n=document.querySelector('.nah'),cast=()=>cipy($('ncast'),[['pre','Přehled'],['tym','Týmy'],['hra','Hráči']],n.dataset.cp,k=>{n.dataset.cp=k;cast()}),obd=()=>cipy($('nhr'),[['soup','Proti soupeři'],['letos','Letos']],n.dataset.hr,k=>{n.dataset.hr=k;obd()});cast();obd()
+  <div class="nvz"><section class="vzz"><h2>Vzájemné zápasy</h2>${vzajemne()}</section><div class="nlet">${hraci(A,kA)}${hraci(B,kB)}</div></div>
+  ${pa1||pa2?`<div class="nhra proti2"><p class="napoveda">Jak se současným hráčům dařilo proti tomuto soupeři od sezóny 2017\u201118. Počítají se i${N}zápasy, které odehráli za jiné týmy. V${N}pořadí podle bodů a${N}výher jsou hráči s${N}aspoň ${MINP}${N}zápasy.</p>${pa1}${pa2}</div>`:''}</div>`
+ const n=document.querySelector('.nah'),cast=()=>cipy($('ncast'),[['pre','Přehled'],['tym','Týmy'],['hra','Hráči']],n.dataset.cp,k=>{n.dataset.cp=k;cast()});cast()
  document.addEventListener('click',e=>{const z=e.target.closest('.fz');document.querySelectorAll('.fz.ote').forEach(x=>x!==z&&x.classList.remove('ote'));if(z&&!e.target.closest('a'))z.classList.toggle('ote')})}
 nacti(`${U.data}tymy/${Z.s}.js`);nacti(`${U.data}hraci-seznam-${Z.s}.js`);nacti(`${U.data}milniky/${Z.i}.js`,()=>milniky([]))}
