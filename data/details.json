@@ -2280,10 +2280,16 @@
 "2963866": {"hall": "SH Folimanka", "phase": "Základní část", "referees": ["Ivor Matějek", "Jakub Kremser", "František Syrovátka"], "commissioner": "Miroslav Macela", "coaches": ["Teo Hojč", "Peda Stamenkovic"], "assistants": [["Lukáš Feštr"], ["Chadwick Farrell Barnes"]], "attendance": 537, "league": 1},
 "2963867": {"hall": "Sportcentrum SLUNETA", "phase": "Základní část", "referees": ["Michal Scholze", "Jan Baloun", "Pavel Podhůrský"], "commissioner": "Roman Šikner", "coaches": ["Tomáš Reimer", "Adam Choleva"], "assistants": [["Jakub Gabriel"], ["Norbert Kalabiška"]], "attendance": 1049, "league": 1},
 "2963868": {"hall": "ARMEX ENERGY Sportcentrum", "phase": "Základní část", "referees": ["Rudolf Salvetr", "Petr Blahout", "Tomáš Linhart"], "commissioner": "Pavel Hlaváček", "coaches": ["Tomáš Grepl", "Oren Amiel"], "assistants": [[], ["Eduard Kotásek", "Grzegorz Kożan"]], "attendance": 1200, "league": 1},
-"2964622": {"hall": "SH Královka", "phase": "Základní část", "commissioner": "Pavel Volejník"},
-"2964623": {"hall": "hala Gymnázium", "phase": "Základní část", "commissioner": "Antonín Kapl"},
-"2964870": {"hall": "GAPA Arena", "phase": "Základní část", "commissioner": "Robert Paulík"},
+"2964622": {"hall": "SH Královka", "phase": "Základní část", "commissioner": "Pavel Volejník", "referees": ["Martin Kučírek", "Jonáš Kavan", "Jan Musil"]},
+"2964623": {"hall": "hala Gymnázium", "phase": "Základní část", "commissioner": "Antonín Kapl", "referees": ["Marek Vošahlík", "Jaroslav Pazourek", "Jan Renc"]},
+"2964870": {"hall": "GAPA Arena", "phase": "Základní část", "commissioner": "Robert Paulík", "referees": ["Petr Blahout", "Rudolf Salvetr", "Kamil Karafiát"]},
 "2965008": {"hall": "ARMEX ENERGY Sportcentrum", "phase": "Základní část", "commissioner": "Jan Hošek"},
 "2965009": {"hall": "Městská sportovní hala", "phase": "Základní část", "commissioner": "Roman Šikner"},
-"2965010": {"hall": "Sportcentrum DDM 1", "phase": "Základní část", "commissioner": "Pavel Večeřa"}
+"2965010": {"hall": "Sportcentrum DDM 1", "phase": "Základní část", "commissioner": "Pavel Večeřa"},
+"2967162": {"hall": "Sportovní hala Sokol", "phase": "Základní část", "commissioner": "Pavel Hlaváček"},
+"2967163": {"hall": "GAPA Arena", "phase": "Základní část", "commissioner": "Petr Andrle"},
+"2967164": {"hall": "Víceúčelová hala Opava", "phase": "Základní část", "commissioner": "Jakub Kmošek"},
+"2967165": {"hall": "SH Folimanka", "phase": "Základní část", "commissioner": "Jan Hošek"},
+"2967166": {"hall": "Městská sportovní hala", "phase": "Základní část", "commissioner": "Miroslav Macela"},
+"2967167": {"hall": "Sportcentrum SLUNETA", "phase": "Základní část", "commissioner": "Pavel Volejník"}
 }
